@@ -122,3 +122,39 @@ Speaker labels are inferred from the frames/voices. [ ] = SDH sound cues.
 8:16 FINN: Beemo! Jake's acting boonoonoonoos!
 8:19 BMO: Oh, no! Are you winning the game of Card Wars?   FINN: - Yeah!   BMO: - That's terrible!
 8:24 BMO: If Jake loses that game, he gets super depressed! When I beat him, he wouldn't talk to me for a month!
+8:30 FINN: What?! I only played so he wouldn't be bummed!
+8:34 BMO: Finn, you must take a dive.
+8:37 FINN: Okay, I'll try. But I'm a Card Wars super Amadeus.
+8:40 BMO: Whoop!   (BMO slides away)
+8:43 JAKE: Play... the... game.
+8:47 FINN [thinking]: Grob. Better make this look good. [breathes deeply]
+8:50 FINN: All right, Jake. Prepare for my ultimo-attack!
+8:54 JAKE: Well, I've still got my Wandering Bald Man.
+8:57 FINN: Oh, no.
+8:59 FINN [thinking]: I need to get rid of my pig so Jake can reconstitute his cornfields.
+9:04 FINN: I activate the pig to attack your Wandering Bald Man.
+9:09 JAKE: That's stupid. Just attack with Immortal Maize Walker and get the game over with!
+9:15 FINN: No way! You've underestimated me and my pig all day.
+9:22 FINN [thinking]: Please lose. Please lose.
+9:32 JAKE: No-o-o-o!  [grunts] [pig snorts] [pig squealing]
+9:42 JAKE: Oh-ho! Oh! Oh, yeah! Pigs can't leave mud landscapes once they're on them!
+9:48 JAKE: Ha ha ha! The pig is mine!
+9:51 JAKE: First, I'll play Reclaim Landscape.
+9:54 JAKE: Then I cast "Summon Archer Dan."
+10:02 FINN: Whoa, math...
+10:08 [grunts]  JAKE: M'boys!
+10:11 JAKE: You have no creatures left. That's the game, boy!
+10:15 JAKE: The five winds blow through cornfields once again for the glory of Jakoria!
+10:21 FINN: Heh. You got me.
+10:24 JAKE: In your face! It's time to drink up!
+10:29 JAKE: It looks like *you* are the dweeb and *I'm* the cool guy.
+10:34 [slurps] [sniffs] [gags]
+10:40 JAKE: Is it too gross for you, man?
+10:41 FINN: No, no. I got to take what's coming to me. [slurps] [gulps]
+10:48 FINN: Hey, it's not that bad! I like it!
+10:51 JAKE: - What?!   FINN: - You want a taste?
+10:54 [slurps]  JAKE: Ah, it's gross!
+10:58 FINN: [laughs] In your face, dweeb!
+11:03 [slurping] [both laugh] [slurping]
+11:12 (end credits song) Come along with me, and the butterflies and bees...
+11:39 FINN: This party is so crazy!
