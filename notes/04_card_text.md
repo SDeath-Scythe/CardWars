@@ -40,3 +40,21 @@ Card backs: red/orange with flames and a stylised "CW" logo (looks like "E3" sid
 ## Finn's Ancient Scholar activation (5:36.5 -> 5:37)
 When Finn activates the Ancient Scholar he physically TURNS the card sideways on the table (like "tapping" in
 Magic: The Gathering). Under/behind the Scholar sits another blue card with sparkle art (the learned enchantment?).
+| CASTLE | +30 | (no rules text): only card with a "+" number; likely a bonus/score/defense card. Jake's castle hologram sits in his lane 1. |
+| CEREBRAL BLOOD STORM | "1?" (partly covered by Jake's hand) | name visible as "...STORM", pink brain art |
+
+## BOARD LAYOUT (frames 4:03, 5:17, 10:02.5)
+- Each player has a mat with FOUR LANES (strips) running toward the opponent. The two mats meet in the middle, so
+  lanes face each other (Jake's lane 1 faces Finn's lane 4, etc.).
+- Lane terrain = the LAND card flooped for that lane:
+  - Jake: lane 1 corn (castle hologram), lane 2 corn (temple/"barn" building), lane 3 corn (stone-table ruins,
+    silo + dome on the boundary), lane 4 brown mud (= Useless Swamp, where the Maize Walker hid).
+  - Finn: blue terrain (Blue-ish "Plains"/"Empty Field"/"Wheat Field" lands): schoolhouse, empty blue lane,
+    blue grass lane, castle towers lane.
+- On the table in front of each mat the player's in-play cards sit in COLUMNS that line up with the lanes:
+  front row = land card for each lane; middle row = creatures; back row = buildings / spells.
+- Each player has TWO red decks, one at EACH END of their card row (draw pile + discard pile).
+- Jake's mat also has the Card Wars box beside it.
+- 10:02.5: Archer Dan's volley leaves FOUR black scorch marks on Finn's mat, one per lane, wiping out the
+  schoolhouse, castle and Spirit Tower holograms. Only the (blue) Maize Walker, the Cool Dog and the Ancient Scholar remain;
+  then those get taken too (10:08-10:10).
