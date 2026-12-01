@@ -192,3 +192,14 @@ Timestamps are approximate to the second.
 - 10:23-10:28 Jake grabs Finn's head across the table; Jake hands mugs: DWEEB to Finn, COOL GUY to himself.
 - 10:29-10:37 Finn holds the DWEEB mug with the gross drink. Jake drinks from the COOL GUY mug (green Total Soda).
   Jake's final board: castle, volcano, temple/barn, silo, dome, corn in strips, brown mud strip on the right.
+- 10:40-10:50 Jake worried; Finn sips, then smiles: "Hey, it's not that bad! I like it!"
+- 10:51 Jake's eyes turn into black discs with white PLUS signs (the "plus eyes" mentioned in the commentary).
+- 10:52-10:57 Jake grabs the DWEEB mug, drinks and spits it out pink: "Ah, it's gross!"
+- 10:58-10:59 Finn: "In your face, dweeb!" = Finn reverses the stakes (Jake drank from the dweeb mug, so HE is the dweeb).
+- 11:00-11:10 Both laughing, passing the mug; BMO skateboards in the background (7:58 / 11:07 BMO gags).
+- 11:11-11:35 End credits. Head of story Kent Osborne; staff writer Patrick McHale; lead character & prop designer Andy
+  Ristaino; voices: Jeremy Shada (Finn), John DiMaggio (Jake), Hynden Walch (PB), Donald Faison (Princess Cookie,
+  credited here although he isn't in this episode = generic season credits), Niki Yang (BMO). (c)2012.
+- 11:35-11:44 Frederator + Cartoon Network logos.
+
+## VISUAL PASS 1 COMPLETE
