@@ -22,7 +22,7 @@ Source codes are listed at the bottom.
 1. ✅ Each player places **4 landscape cards**, one per lane (any order; a few cards care about order, e.g. Travelin' Farmer).
 2. ✅ A spinner decides who goes first (⚠️ the graphic changed between versions: a **pizza** in 2014, **fish bones** later; cosmetic only).
 3. ✅ **Going second is better**: you see where the opponent placed creatures, and ☑️ the first player can't attack on turn 1 [GZ].
-4. You start with a hand of cards drawn from your deck (exact hand size not found in any source).
+4. ✅ **Opening hand = 5 cards; draw 1 at the start of each of your turns.** The first player gets no battle phase on turn 1 (verified on screen).
 
 ### 2.2 The six landscapes ✅ [PP, SB1, SB17, SB37]
 | Landscape | Style |
@@ -76,7 +76,7 @@ Source codes are listed at the bottom.
 
 | Hero | Power (from sources) |
 |---|---|
-| Jake | After 3 turns: all **corn** creatures get +attack. ⚠️ **+1** (SB1, early 2014) vs **+3** (PP); probably scales with level or was buffed |
+| Jake | After 3 turns: all **corn** creatures get +attack. ✅ **Scales with hero level**: the card reads +1 at Lvl 2 and +3 at Lvl 11 (seen on screen) |
 | Finn | Gain extra magic for a turn (+2 per fan wiki) [SB1] |
 | BMO | Like Finn's but charges sooner [SB17] |
 | Cake (F&C) | Extra magic [PC-F&C] |
@@ -146,7 +146,8 @@ Fill all 4 lanes on turn 1–2: run 4 landscape types → **Witch Way** gives �
 - **Redeem codes** (Settings ⚙ → Redeem Code): `P1GGY1` Pig · `C3R3BL` Cerebral Bloodstorm · `BRIEF` Brief Power · `LUMPS` Lumpy Space Princess · `MINSTR3L` Embarrassing Bard (5★) [ChapterCheats, SB1, PP].
 - **Known exploits**: changing the phone's date for unlimited daily gifts/keys; Candy Igloo + Throne of Gloom stat doubling (user-reported) ☑️.
 
-## PART 5 — PvP: "DECK WARS" (June 2014 → Jan 2020) ✅ [SB27, PP, PC]
+## PART 5 — PvP: "DECK WARS" (full details + footage proof in HOW_IT_PLAYED_PVP_AND_CPU.md). ❗ PvP was ASYNCHRONOUS: you fought other players' saved decks played by the CPU. Brackets of 100, 2-week tournaments, #1 wins a Black Card, #2–10 a Gold Card.
+## (older notes) (June 2014 → Jan 2020) ✅ [SB27, PP, PC]
 - Online battles vs real players. Fighting one enters you into a **100-player tournament** lasting days.
 - Wins earn **trophies** (+1 bonus for win streaks); a leaderboard ranks players; top finishers win **coins, gems, gold cards and exclusive black cards** (plus a "black chest").
 - PvP costs hearts. Matchmaking roughly by level/deck. New arenas (Battle Arena, Coliseum).
