@@ -65,3 +65,27 @@ Timestamps are approximate to the second.
 - 5:16-5:18 WIDE OVERHEAD of the whole board: the two mats meet in the middle. Jake's half has several coloured strips
   (yellow-green corn / orange / brown) with buildings; Finn's half blue with castle + towers. Cards sit along each player's edge.
   (Need full-res check of how many lanes/strips.)
+- 5:20-5:24 Jake taunting ("babe in the woods"), hand of 4.
+- 5:25-5:27 Finn reaches to his DECK (red-backed draw pile at the right end of his card row, near the schoolhouse) and
+  takes the top card (5:27 close-up: hand drawing from a thick red deck; face-up card beside it). = the draw step.
+- 5:28-5:29 Finn lays cards; a PINK HALO RING appears over his blue land (Spirit Tower effect marker); pig + dog + scholar
+  visible as tiny holograms. Blue castle bottom-left.
+- 5:30-5:33 Jake gasps (Spirit Tower! Cave of Solitude?!).
+- 5:34-5:35 Finn's side: a dark red/black rocky CAVE hologram (Cave of Solitude), pig, schoolhouse, dog, scholar.
+- 5:36-5:41 Overhead of Finn's table cards (blue-bordered/icy art): one with a purple pig (the PIG card), cave card,
+  dark-tower card, etc. Finn taps cards. 5:37 Finn touches a card with a hooded figure (Ancient Scholar).
+- 5:38-5:39 Ancient Scholar hologram glows/vibrates (= activated: "begin studying"), then dims.
+- 5:42-5:44 Finn taps the pig card -> pig glows, walks INTO the Cave of Solitude and disappears inside.
+- 5:45-5:51 Jake annoyed ("That's it? You're not attacking?"). Jake's mug says DWEEB facing him.
+- 5:52-5:54 Jake arms raised ("the seas have aligned...").
+- 5:55-5:59 Jake taps a card in his row; his land hologram: corn sprouts + a red/brown TEMPLE building;
+  green ooze/fog spreads over the field (FIELD OF NIGHTMARES).
+- 6:00-6:01 Two yellow corn-creatures with corn-cob ears dancing (LEGION OF EAR-LINGS) sing "La la la la".
+  NOTE: corn is back on Jake's field here: Field of Nightmares seems to restore/cover his land.
+- 6:02-6:03 Finn smug: pig is in the dark cave hologram (safe).
+- 6:04-6:05 Jake chews on his own card (nervous habit / looking for a way).
+- 6:06-6:09 Jake holds a card up (brown/orange art). Jake: "I cast Teleport...".
+- 6:10-6:12 Finn: "wouldn't Teleport only work on your own creatures?"
+- 6:13-6:15 Jake points at Finn's side.
+- 6:16-6:22 Finn's exaggerated smug faces (Bert faces) "Face it man, I'm the cool guy".
+- 6:23 Jake thinking; his hand ~4 cards; DWEEB mug now has pink drink in it.
