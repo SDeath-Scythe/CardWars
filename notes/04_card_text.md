@@ -58,3 +58,18 @@ Magic: The Gathering). Under/behind the Scholar sits another blue card with spar
 - 10:02.5: Archer Dan's volley leaves FOUR black scorch marks on Finn's mat, one per lane, wiping out the
   schoolhouse, castle and Spirit Tower holograms. Only the (blue) Maize Walker, the Cool Dog and the Ancient Scholar remain;
   then those get taken too (10:08-10:10).
+
+## SILO OF TRUTH reveal: Finn's hand at 3:45 (5 cards, shown to Jake in a yellow burst)
+1. CEREBRAL BLOOD STORM (pink brain raining blood), corner number "10"  <-- THE CARD JAKE STEALS
+2. SPIRIT TOWER (pink tower in swirls)
+3. CAVE OF SOLITUDE (pink rock arch)
+4. "STRINGLAK..."? (horned one-eyed ogre), corner "3/3" (creature, name blurry)
+5. "...ELDER"? (hunched green figure), corner "3/3" (creature, name blurry)
+HIDDEN DETAIL: Cerebral Blood Storm was FINN's card. Jake steals it with the Silo and immediately casts it against
+Finn, and it backfires because the pig makes Jake's attack "not an attack". Jake also SAW Spirit Tower and Cave of
+Solitude in Finn's hand and still called them "really lame cards", and those exact two cards beat him later.
+
+## Cards already on the table at 3:53 (Finn's side, before his first real turn)
+Spirit Tower art card (top-left), Pig, School House, Ancient Scholar (+ card under it), Plains, etc. So the
+"kingdom setup" during the 2-hour rules explanation put many cards face-up on the table already; FLOOPING = triggering
+an in-play card's ability (Finn "floops" the Spirit Tower/Cave later; they produce holograms when flooped).
