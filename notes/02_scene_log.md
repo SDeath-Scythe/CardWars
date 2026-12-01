@@ -164,3 +164,31 @@ Timestamps are approximate to the second.
 - 9:28-9:30 Jake holds up one card then slaps a card down onto his red deck/pile (full-res check: draw or discard?).
 - 9:31-9:33 Finn: "Please lose".
 - 9:34-9:35 Jake glaring ("No-o-o-o!").
+- 9:36-9:41 The pig wallows down into a MUD puddle on Jake's land; the beaten Bald Man lies in the mud nearby. At 9:41 the
+  pig turns GOLD/YELLOW (Jake's colour) = control switches to Jake. "Pigs can't leave mud landscapes once they're on
+  them! The pig is mine!" (The muddy terrain was there because the pig had eaten the corn: bare dirt + puddles.)
+- 9:42-9:49 Jake gleeful, lays cards down; the tiny gold pig is visible on his brown land.
+- 9:50-9:51 Jake stands, arms up.
+- 9:52-9:53 Jake plays RECLAIM LANDSCAPE: a bare dirt lane bursts back into tall corn (close-up of cards: corn field
+  cards, a card with a brown/dirt art = Reclaim Landscape).
+- 9:54-9:56 Jake holds up a card: green figure in a corn field (SUMMON ARCHER DAN).
+- 9:57-9:59 Hologram: ARCHER DAN, a green archer with a corn-cob head and feathered cap, draws a bow with a corn-cob arrow.
+- 10:00 Corn-cob arrows fly in a volley toward Finn's side; Jake's land: volcano, temple/barn, silo, dome, Archer Dan, corn.
+- 10:01 FOUR mushroom-cloud explosions on Finn's side, one per lane. Finn: "Whoa, math..." (the damage calculation).
+- 10:02-10:03 FOUR black scorch splats on Finn's blue mat = Finn's board has FOUR LANES/zones; each got blasted.
+  Remaining on Finn's side: the blue Maize Walker and the Scholar/dog area.
+- 10:04 Jake plays another card (holding 1-2 cards).
+- 10:05-10:06 Red hologram: a hulking red figure (bear/ogre) then a red farmer-reaper in a wide hat with two SCYTHES/sickles
+  rising from the corn (unnamed in dialogue; a Cornfield creature).
+- 10:07 The red reaper swings at Finn's Ancient Scholar and Cool Dog (both stand at the edge of Finn's blue land).
+- 10:08 The Maize Walker on Finn's side turns back from blue to ORANGE/RED (back under Jake's control), with a little
+  white wisp above it.
+- 10:09-10:10 Three ORANGE/GREEN creatures (Maize Walker, a hooded figure = Ancient Scholar recoloured, and the Cool Dog
+  recoloured green) march off the edge of the board toward Jake: Jake: "M'boys!" => they have all switched to Jake.
+- 10:11-10:12 Jake: "You have no creatures left. That's the game, boy!" WIN CONDITION = opponent has no creatures left.
+- 10:13-10:14 Jake points at Finn across the board.
+- 10:15-10:20 Rainbow burst background; Jake triumphant: "...for the glory of Jakoria!" (Jake names his kingdom JAKORIA.)
+- 10:21-10:22 Finn: "Heh. You got me." Finn's mat: 4 black scorch marks (one per lane), only some cards left.
+- 10:23-10:28 Jake grabs Finn's head across the table; Jake hands mugs: DWEEB to Finn, COOL GUY to himself.
+- 10:29-10:37 Finn holds the DWEEB mug with the gross drink. Jake drinks from the COOL GUY mug (green Total Soda).
+  Jake's final board: castle, volcano, temple/barn, silo, dome, corn in strips, brown mud strip on the right.
