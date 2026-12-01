@@ -243,3 +243,14 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - (Jake went first here and DID attack? → check) "Now it's your opponent's turn. They can do everything you can, but better! … Aha! Just kidding, dude.
   But seriously, your opponent will play Creature cards in their lanes to attack and defend their territory."
 - Opening hand for the player going first in the tutorial: 6 cards visible (scripted tutorial hand), deck 6.
+- **FIRST PLAYER SKIPS COMBAT ON TURN 1 (verified):** Jake went first, played cards, pressed Battle → went straight to "Opponent's Turn"
+  (no attack phase). Confirms Gamezebo.
+- Defend tutorial: "Wake the Math up! It's Battle Time! You have to defend your lanes. You feel me?" "Time your TAP and get the [sword in the
+  Defend zone]… If you TAP [in the small zone you Counter]… Master the Bat[tle wheel]". Wheel labels: **Miss! (big red) / Defend! (green) / Counter! (small bright green)**.
+- Floop tutorial: "You just FLOOPED a creature! You've got some rad strategies, boi!" "**FLOOP's are special abilities that cost Magic Points to activate.
+  Every Creature has a cool [one]**." "**You can only activate a FLOOP ability on a creature once per [turn]**."
+- Attack tutorial: "Alright, bread and butter time. This is the ATTACK P[hase]". "**Time your TAP and get the sword in the large HIT Zone, you'll attack your
+  opponent or your creature.**" "**If you TAP and get the sword in the small Critical Hit Zone, you'll do increased damage!**" Labels: **Hit! / Critical Hit! / (red = miss)**.
+- "Your creature defeated an opposing creature and it dropped a loot chest!" "If you beat this quest, you'll be able to open the chest and claim the [reward]"
+  → chests dropped mid-battle are only kept if you WIN.
+- Creatures attack ONE AT A TIME, lane by lane, each with its own wheel; lanes with no attacker are skipped.
