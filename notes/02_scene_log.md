@@ -118,3 +118,26 @@ Timestamps are approximate to the second.
 - 7:22 Jake: "So what?"
 - 7:23-7:26 Ancient Scholar glows and shoots blue magic sparkles at the rubble/tombstone (RAISE THE DEAD).
 - 7:27 The pig (small purple, one-eyed/ghostly?) pops up next to the RIP tombstone: the pig is back.
+- 7:28 Revived pig (small purple) stands on the rubble next to the RIP stone; Scholar + Cool Dog by schoolhouse.
+- 7:29-7:30 Jake screams (Finn: "I floop the pig").
+- 7:31 The pig is in Jake's (revived) cornfield, eating the corn.
+- 7:32 Husker Knights collapse AGAIN (corn gone).
+- 7:33-7:34 Finn: "Look. My tower's doing a thing." A blue SPIRIT TOWER hologram (tall tower with a spiky glowing orb
+  on top) emits blue lightning/wave arcs.
+- 7:35 The Immortal Maize Walker (orange spiky creature) stands amid Jake's corn.
+- 7:36 Blue wave arcs sweep over the orange Maize Walker (it chants "Hominy-hominy-hominy!").
+- 7:37-7:39 The Maize Walker now appears on FINN's side in BLUE (converted), next to Finn's blue castle and Spirit
+  Tower. => SPIRIT TOWER STEALS / CONVERTS an enemy creature to your side. Jake: "You ganked my Spirit Walker!"
+  (both the audio, via Whisper, and the SDH say "Spirit Walker": either Jake's slip, or the converted Maize Walker
+  becomes a "Spirit Walker").
+- 7:40-7:46 Jake screams, clutches his head, storms away from the table, mumbling angrily.
+- 7:47-7:48 Wide of Finn's side: blue castle, Spirit Tower, blue Maize Walker, rubble, schoolhouse, Cool Dog.
+  Finn: "maybe we should take a break?"
+- 7:49-7:52 Jake comes back, slams his hand down (cards in hand).
+- 7:53 Finn worried (2 cards in hand).
+- 7:54-7:57 Jake stretches a huge arm to drag Finn, who'd tried to slip away, back to his chair: "You play!"
+- 7:58-8:04 Finn ("Oh, zang") sees BMO ride past on a skateboard (transparent / ghost-like layer: BMO passing in the
+  foreground): "I do not play such games... with Jake."
+- 8:05-8:08 Finn: "I gotta use the boy style room", runs off through the doorway.
+- 8:09-8:31 Dark hallway: BMO karate-chops Finn ("Beemo chop!"). BMO explains Jake gets super depressed if he loses
+  and wouldn't talk to BMO for a month after BMO beat him. => BMO is (secretly) a Card Wars player who has BEATEN Jake.
