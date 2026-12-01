@@ -18,12 +18,12 @@ Tags: ✅ confirmed by 2+ sources · ☑️ one source · ⚠️ sources disagre
 - ✅ The board has **4 lanes per player**. Each player first lays down **4 landscape cards**, one per lane.
 - ✅ Then a **spin decides who goes first**. ☑️ The first player can play cards but **can't attack on turn 1**, so
   going second is often better (Gamezebo).
-- ✅ You play as a **hero** (Finn, Jake, Princess Bubblegum, Marceline, etc.) with a deck of cards.
+- ✅ You play as a **hero** (Finn, Jake, Princess Bubblegum and others) with a deck of cards.
 
 ### Landscapes (the colour system)
 - ✅ Every creature has a landscape type/colour and **can only be placed on a matching landscape**.
 - ✅ **Rainbow** creatures can go on **any** landscape.
-- Landscape types (from the Card Wars universe): **Cornfield** (Jake's), **Blue Plains**, **Useless Swamp**,
+- ⚠️ Landscape types (Cornfield and Useless Swamp are confirmed; the others are from general knowledge of the Card Wars franchise, not found in a source): **Cornfield** (Jake's), **Blue Plains**, **Useless Swamp**,
   **SandyLands**, **NiceLands**, plus Rainbow. ☑️ Gamezebo recommends at least **2 Cornfields** in an early deck.
 - ☑️ Some cards care about landscape order (e.g. Travelin' Farmer).
 
