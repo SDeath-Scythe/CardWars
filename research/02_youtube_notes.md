@@ -254,3 +254,18 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - "Your creature defeated an opposing creature and it dropped a loot chest!" "If you beat this quest, you'll be able to open the chest and claim the [reward]"
   → chests dropped mid-battle are only kept if you WIN.
 - Creatures attack ONE AT A TIME, lane by lane, each with its own wheel; lanes with no attacker are skipped.
+
+### theheartben Deck Wars (hb.mp4) + Phonecats Rank 9 (pc9.mp4): FRAME-VERIFIED
+- hb: PvP intro shows both names over hero art ("theheartben" vs "Stefano"); spinner = ketchup bottle (another random object).
+  Opponent turns again play out instantly; the human gets the "DEFEND!" wheel ("Missed!" on a failed defence). Deck at Lvl ~?: 24 cards.
+  Cards: Teeth Leaf (Swamp 5/3: "Deal 2 Damage to the opposing Hero"), Corn Dog ("Adjacent creatures gain +4 Attack", 9/11),
+  Temporal Wisp (Blue Plains 9/17: "Opposing creature cannot attack on opponent's next Battle Phase").
+- pc9 Black Card Tournament bracket (4d 3h left; he is rank 9): each row = rank, **arrow + number = places moved up/down**, name,
+  **Wars won / Wars lost**, trophies. #1 GODAVE 18W/1L = 233; #2 Beaver 16/0 = 207; #3 Awave 20/0 = 167; Jake 10/0 = 70;
+  Phonecats 5/0 = 60; john vela 7/0 = 59; Card lord 8/7 = 58. => **Trophies per win VARY (≈7–13): stronger/higher opponents give more**
+  (the lobby's "Available Loot" number shows it before you fight). Losses lower your trophies (Card lord: 8 wins but lower score).
+- Daily Gift: a 4×4 board of hidden prizes ("Every day get a free gift from the Daily Gift Box!"): hearts, gems (5, 50), coins (100 → 1,000,000),
+  "?" mystery; "Free gift in: 23:59:59". Menu also: **Daily Dungeons of Doom**.
+- Black-card one-turn-kill deck (Phonecats as Dr. Donut Lvl 34, 45 hearts, 209/220 cards): Door of Strength "Opponent cannot summon Creatures next turn",
+  Crystal Ball "Shuffle your hand back into your Deck and draw 5 new cards", Brief Power "Every card cast this turn costs 1 less Magic Point",
+  Portal to Nowhere "Return all of your creatures… to your hand(?)". Witch Way took magic 1 → 6 → 11 on one turn (screen shows 11).
