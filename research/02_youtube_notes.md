@@ -121,3 +121,27 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - **Dungeons** (unlocked mid-game): special battles that cost lots of hearts (one Marceline battle = 15 hearts); you can bring a helper/partner.
 - Leveling: feed creatures **"cake" pieces** of their own landscape (Corn Cake, etc.) + gold. Currencies: gold, gems (premium chest),
   **wishbones** (standard chest), daily chest, mission rewards, inventory limit. Magic attacks vs drag attacks are separate stats. Hand size has a max.
+
+## Round 3: PvP (Deck Wars) videos
+### theheartben "DECK WARS – Stefano & Quique" (sisSxeXV12I, Jun 20 2014)
+- Mirror match allowed in PvP: "Dr. Donut against Dr. Donut" (in the campaign you can't use the same hero as your opponent).
+- **White flag button = surrender/concede** during battle.
+- Win streaks (he hit 5 in a row) → collect trophies; Leaderboards / Tournament / "How to play" screens.
+- ❗ "Has anyone won any trophies when they're not actually playing? If the person playing you loses, I think you're supposed to get a
+  trophy" → suggests **ASYNCHRONOUS PvP**: you fight OTHER PLAYERS' DECKS played by the AI, and your deck defends when others pick you.
+  He also says "I wish it said the player's name". (VERIFY WITH FOOTAGE.)
+### Phonecats "Deck Wars Tourny Gameplay" (Zh-kzVGlfuU, Jan 2 2015; auto-captions came back in Bengali, read in translation)
+- An "Adventure Calendar" daily login event (Dec 2014) gave a card each day; **different players got different cards**
+  (Gold Archer Dan, Gold Fairy Shepherd, Gold Immortal Maize Walker, Gold Corn Ronin, Lime Slimy 12/12 for 2 mana).
+- Leaderboard: he was 5th with ~200 trophies; 1st had 1000+ (another time "2,000+").
+- **You can't floop a creature that has already flooped this turn** (once per turn), BUT you can return it to your hand and
+  re-summon it to floop again ("I flooped one creature max four times in one turn").
+- He conceded (surrender button) when the game froze after Dr. Donut's hero ability.
+- Opponents' decks used gold & black cards; "this guy has more HP than me" (HP depends on the opponent's hero level).
+### Phonecats "Rank 9 in Tourny" (q7OlwYOS_yU, May 2015)
+- Tournaments run in **brackets**: joining mid-tournament put him in a weak bracket: 9th place with 60 trophies, top player 233.
+- He has **at least 5 saved deck slots** ("deck five… deck four is all my best cards, the pay-to-win deck").
+- Best record: about a **100-game win streak**.
+- Black-card one-turn-kill combo deck; card effects seen: "can't play creatures next turn" lock, Door of Strengths, Portal to Nowhere,
+  Scroll of Bad Breath (return a card), unsummon (bounce) effects. Witch Way: "go down to one, up to six for a turn".
+- Claims: black cards from the time glitch / daily gift are probably fake ("the chances are zero").
