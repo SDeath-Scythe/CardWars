@@ -1,0 +1,14 @@
+# Card Wars analysis: progress log
+
+Source: Google Drive > CardWars > "Adventure Time (2010) - S04E14 - Card Wars [Bluray-1080p Remux]...mkv"
+(Drive ID 1q-BQMSJI9CMMfgby5A8FFVUx6oxrHGJT, link-shared, so it can be downloaded with curl)
+Length 11:44.93, 23.976 fps. Tracks: main audio, commentary audio, SDH PGS subtitles. 3 chapters.
+
+## Steps
+- [x] Locate & download episode
+- [ ] Transcribe main audio (timestamped) -> notes/01_transcript.md
+- [ ] OCR/compare SDH subtitles
+- [ ] Extract frames, catalogue each scene/card -> notes/02_scene_log.md
+- [ ] Transcribe commentary track -> notes/03_commentary.md
+- [ ] Write the full rules/mechanics guide -> CARD_WARS_GUIDE.md
+- [ ] Second full verification pass
