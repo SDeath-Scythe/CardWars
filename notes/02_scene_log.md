@@ -44,3 +44,24 @@ Timestamps are approximate to the second.
 - 4:10-4:12 Husker Knights hologram charging with corn-cob lances; the brain is in the sky behind them.
 - 4:13-4:15 Finn's side: blue hologram of a SCHOOLHOUSE (blue building with a bell/door), a blue dog (COOL DOG) and a
   hooded robed figure (ANCIENT SCHOLAR). Finn has 4 cards in hand.
+- 4:16-4:17 Finn reaches toward his table cards; Cool Dog + Ancient Scholar holograms stand by the blue schoolhouse.
+- 4:18-4:20 Jake laughs ("Of course not!"). Jake's side: castle hologram + barn + corn holograms; his cards in rows.
+- 4:21-4:23 Finn thinking, 4 cards in hand -> "Then I floop the pig..."
+- 4:24-4:32 Jake laughs, explains "you activate a creature" (hand gestures). 4:26 wide shot of Finn's side: blue
+  holographic castle (left), blue field with tiny blue figures/grass, schoolhouse (right), Cool Dog + Scholar.
+- 4:33-4:38 Finn points at a card ON THE TABLE (already in play) and taps it -> a small PURPLE PIG hologram appears on
+  his blue land. => The pig was ALREADY on the field. "Flooping" a creature = triggering its card's special ability.
+- 4:39-4:46 The purple pig trots across into Jake's CORNFIELD; the brain storm is overhead; pig eats the corn.
+  Jake's barn and corn behind him.
+- 4:47-4:49 Husker Knights hologram collapse into a heap (they lose their corn energy).
+- 4:50-4:55 Finn smug, explaining.
+- 4:56 The brain's lightning strikes down onto Jake's OWN side (blue-green shock burst on his corn/knights area).
+  Jake's lane now brown dirt (corn gone). Tiny orange figure near the dome (a Jake creature).
+- 4:57-5:00 Jake shocked ("You just wiped out my entire attack!").
+- 5:01-5:06 Finn: "Pigs eat corn, dude" (Bert-style weird faces at 5:04-5:06).
+- 5:07-5:11 Wide: Jake yelling and pointing.
+- 5:13-5:14 Jake's side close-up: brown, mostly-empty dirt landscape, a small orange humanoid hologram walking.
+- 5:15 Finn's side: blue castle (left), blue field, schoolhouse (right). Finn holds 4 cards.
+- 5:16-5:18 WIDE OVERHEAD of the whole board: the two mats meet in the middle. Jake's half has several coloured strips
+  (yellow-green corn / orange / brown) with buildings; Finn's half blue with castle + towers. Cards sit along each player's edge.
+  (Need full-res check of how many lanes/strips.)
