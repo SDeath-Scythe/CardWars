@@ -186,3 +186,23 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - Win screen: "YOU'RE THE COOL GUY – YOU WIN!" → "K.O." → Quest Rewards (coins 57, XP 78, Quest Star Awarded) → "Loot" chests
   ("TAP chests to unlock!", e.g. a "Cool Card!" chest gave Cerebral Bloodstorm 3-cost spell). Hearts 3/5 → 2/5 per battle; 8:54 refill timer.
   "Jake's Pro Tip" popups. Card inventory 17/50 → 18/50.
+
+### Swimming Bird ep.27 PvP (sb27.mp4): FRAME-VERIFIED
+- Main menu after the update: board shows **Deck Wars** (coliseum) | **Quests** (map) | **Leaderboards** (trophy).
+  "Tap to continue your quest or challenge people online!"
+- Deck Wars lobby: "Welcome to Deck Wars! Ready to win super awesome amazing incredible prizes in the ultimate tournament of righteousness".
+  Shows your hero (Jake Lvl 11, shield 65), your deck slot ("Deck 3", landscape icons), **Available Loot: 4 trophies**,
+  **"Search" button costs 300 coins** (re-roll opponent), **"PLAY!" costs 5 hearts** (campaign = 1 heart), a **"Battle Begins in: 30"
+  countdown** (auto-starts). "Searching for another Warrior worthy of your skill and awesomeness…" → opponent card appears:
+  name **"Widow maker"** (auto-generated nickname), hero Dr. Donut Lvl 11, shield 65, and their 4 landscape icons.
+  Matched at the SAME LEVEL (11 vs 11). Hearts 21/21 at level 11.
+- Battle in a **stadium arena** with a SCORE board. Names shown under each player at the hand tray ("SwimmingBird | Widow maker").
+  Same setup: place landscapes, spin (fish bones), "Widow maker goes first!".
+- ❗ **PvP IS ASYNCHRONOUS (AI plays the other player's deck):** "Opponent's Turn" banner (skull & crossbones) → the opponent plays
+  Earl and attacks in ~8 seconds, no thinking time → the HUMAN gets "Tap to Defend!" wheels against those attacks
+  (a live opponent would need to tap their own attack wheel). Matches the transcript hints ("trophies when not playing",
+  "always single player"). So "PvP" = you fight another player's saved deck + hero, controlled by the computer.
+- Cards seen: Husker Knight (app version 3-cost?: "Adjacent creatures gain +2 Attack"), Witch Way spell "Gain 1 Magic Point for every
+  different landscape on the field", Corn Ronin "+3 Attack for every card in your hand", Earl "Adjacent creatures gain +3 Attack",
+  Sand Jackal "Lower the Defense of the opposing creature equal to this creature's Attack", Sandfoot "Gain +4 Defense for each of your
+  creatures", Sand Castle building "+4 Attack and +4 Defense". "Good!" = normal hit text; "Missed!" on the defend wheel.
