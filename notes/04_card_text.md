@@ -73,3 +73,13 @@ Solitude in Finn's hand and still called them "really lame cards", and those exa
 Spirit Tower art card (top-left), Pig, School House, Ancient Scholar (+ card under it), Plains, etc. So the
 "kingdom setup" during the 2-hour rules explanation put many cards face-up on the table already; FLOOPING = triggering
 an in-play card's ability (Finn "floops" the Spirit Tower/Cave later; they produce holograms when flooped).
+
+## Finn's other cards (frame 5:27)
+| CASTLE (Finn's, purple/blue) | +30 | (no text): both players own a Castle +30 |
+| MEADOW | 3 | "All plant life costs (1) less to play." => a resource/COST system exists |
+| SPIRIT TOWER | (on Finn's table, confirmed) | |
+Card back: orange-red with flames and a stylised "CW" (Card Wars) logo. Decks are thick (~20+ cards each).
+
+## 9:29: Jake's draw
+Jake takes a card from his left-hand red deck (draw). His table now has a second deck at the far right (discard pile).
+Jake has 3 cards in hand. The pig (purple) and the beaten Bald Man are visible in his mud lane (lane 4).
