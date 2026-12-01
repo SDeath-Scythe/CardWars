@@ -89,3 +89,32 @@ Timestamps are approximate to the second.
 - 6:13-6:15 Jake points at Finn's side.
 - 6:16-6:22 Finn's exaggerated smug faces (Bert faces) "Face it man, I'm the cool guy".
 - 6:23 Jake thinking; his hand ~4 cards; DWEEB mug now has pink drink in it.
+- 6:24-6:26 Jake gasps with an idea.
+- 6:27-6:30 Close-up of Jake's table cards (cream cards with art, a number in a corner circle top and a value at bottom):
+  2x CORN FIELD (green corn), a pink card with green plant (Field of Nightmares?), a green/orange creature (Husker
+  Knight/Ear-lings), a brown figure card, a VOLCANO card (orange erupting volcano), a stack (3 cards) with brown art.
+  Jake picks the volcano card off the table (it was already in play = flooping a card already on the table).
+- 6:31-6:32 Jake's side: a temple hologram; a big red VOLCANO hologram rises.
+- 6:33-6:35 Room goes red; volcano smoking in the MIDDLE of the board between both players.
+- 6:36-6:37 Volcano erupts (lava, shrieking faces in the lava spurts).
+- 6:38-6:40 Lava hits Finn's Cave of Solitude: the cave crumbles to rubble and a small "RIP" TOMBSTONE appears in
+  the rubble (6:40) => the pig, hiding in the cave, is killed.
+- 6:41-6:43 Jake's own Legion of Ear-lings are engulfed by lava and burn up.
+- 6:44-6:47 BOTH sides on fire: lava and fire across the whole board (Jake's side too: "That'll destroy your kingdom too").
+  Total Soda bottle looks red-tinted in the lava light.
+- 6:48-6:52 Jake holds up a card (Reclaim Landscape) and plays it.
+- 6:53-6:55 Hologram: corn grows back tall, collapsed Husker Knights stand back up (revived).
+- 6:56-6:58 Jake grins, gesturing "still have my battle phase".
+- 6:59-7:03 IMPORTANT HIDDEN MECHANIC: Jake slides away a brown "swamp" card (USELESS SWAMP land, near the silo
+  hologram) and underneath it is a card with orange/red spiky art: the IMMORTAL MAIZE WALKER was hidden UNDER the land
+  card. Jake's deck (red-backed, "E3"-style logo) sits on the right.
+- 7:04-7:06 Hologram: a big orange spiky ball-creature with a jagged mouth (Immortal Maize Walker) rises out of the
+  brown swampy ground near the dome; small orange figure next to it.
+- 7:07 Finn scared.
+- 7:08-7:10 Jake's face against the Maize Walker; Maize Walker glows/zaps (triple damage via cornfields).
+- 7:12-7:17 Maize Walker charges with the revived Husker Knights through the corn; Jake shouting.
+- 7:18 The Maize Walker rolls toward Finn; Jake's silo & dome in the background.
+- 7:19-7:21 Finn's side: cave rubble with RIP tombstone, schoolhouse, Ancient Scholar inside the doorway, Cool Dog.
+- 7:22 Jake: "So what?"
+- 7:23-7:26 Ancient Scholar glows and shoots blue magic sparkles at the rubble/tombstone (RAISE THE DEAD).
+- 7:27 The pig (small purple, one-eyed/ghostly?) pops up next to the RIP tombstone: the pig is back.
