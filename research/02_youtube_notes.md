@@ -206,3 +206,18 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
   different landscape on the field", Corn Ronin "+3 Attack for every card in your hand", Earl "Adjacent creatures gain +3 Attack",
   Sand Jackal "Lower the Defense of the opposing creature equal to this creature's Attack", Sandfoot "Gain +4 Defense for each of your
   creatures", Sand Castle building "+4 Attack and +4 Defense". "Good!" = normal hit text; "Missed!" on the defend wheel.
+- **Jake's power at Lvl 11 reads "(3 Turns) All your Corn creatures gain +3 Attack"** (Lvl 2: +1). => hero powers scale with hero level. CONFLICT RESOLVED.
+- After a PvP win: "YOU'RE THE COOL GUY – YOU WIN!" → **"Victory! 4 Trophies Earned!! Streak Bonus: +0 → Collect!"**.
+  The next opponent ("Leon") was **Lvl 2 vs his Lvl 11** => matchmaking is NOT strictly level-based; the trophy reward shown before the
+  fight ("Available Loot: 4") is the same either way.
+- Top-left HUD gains a **trophy counter** (9 after a few wins). XP at Lvl 11: 35263/42166. Card inventory 175/185.
+- ❗ OFFICIAL TOURNAMENT RULES (Leaderboards → "Prizes" tab; tabs: Prizes / Tournament / Global / How To Play):
+  "Attack any player to enter the Tournament! Win Trophies to rank up! You'll win a prize at any level and your final trophy count
+  determines your prize! And only 100 players are ever in your bracket! **Each Tournament lasts for two weeks.**"
+  DECK WARS PRIZE LEVELS: **#51–#100 → coins · #26–#50 → coins (bigger bag) · #11–#25 → gems · #2–#10 → a Gold Card · #1 → a Black Card**.
+- "Tournament" tab: **"Black Card Tournament" with a countdown (5d 18h 30m)**, "You are currently ranked 37" (in bracket).
+- "Global" tab: worldwide leaderboard. "You are currently ranked 104545" (so ≥100k players). Top: #1 Beast 551 wars won/20 lost, 4166 trophies;
+  #2 1DMonsterBe 422/58, 3168; #3 Time Lord 357/20, 2788; #4 Elsie 282/39, 2115.
+- Chest screen (Jun 2014): **Cool Chest = 10,000 coins** ("Only 10000 coins to open the Normal chest! It's a great chance to get a rare card!")
+  [Apr 2014 = 25,000 coins per Phonecats → price changed again]. **Algebraic Chest: "3x chance for rarity 4 and 5 star cards"**; includes
+  creatures, buildings & spells; "Top notch cards like: Corn Lord, Woadic Chief, Mother Fluff Bucket, Pieclops, Rainbow Barfer, The Mariachi".
