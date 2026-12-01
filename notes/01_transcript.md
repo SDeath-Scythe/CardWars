@@ -81,3 +81,44 @@ Speaker labels are inferred from the frames/voices. [ ] = SDH sound cues.
 5:45 JAKE: That's it? You're not attacking?
 5:48 FINN: I'll attack on a different turn.
 5:49 JAKE: Ha! Then the seas have aligned ...
+5:51 JAKE: ...and the five winds waft the smell of victory to my palace doors!
+5:55 JAKE: I cast "Field of Nightmares" and activate my legion of ear-lings to scare your pig to death!
+6:01 FINN: (sings) La, la, la, la. My pig's in the Cave of Solitude.
+6:04 JAKE: Um... I cast "Teleport" to move your pig to the empty field so I can attack him!
+6:10 FINN: Uh... wouldn't "Teleport" only work on your own creatures?
+6:12 JAKE: You're right. I'm gonna slay that pig, though.
+6:16 FINN: How? You don't have any creatures that can touch him.
+6:18 JAKE: Ugh!
+6:20 FINN: Face it, man. I'm the cool guy.
+6:23 JAKE: Hmm... [gasps] You're the cool guy, huh? Well, let me make it a little hot for you, then. [chuckles]
+6:31 JAKE: I floop the volcano.
+6:33 FINN: What?! That'll destroy your kingdom, too, won't it?!
+6:36 JAKE: Hmph! Maybe.   FINN: Oh! Aah! My pig!
+6:41 JAKE: (sings) La, la.   FINN: Aah!
+6:44 JAKE: [chuckles evilly] The pig is dead.
+6:48 JAKE: Now I reconstitute my cornfields using the "Reclaim Landscape" spell. My Husker Knights, revive! [horse snorts]
+6:56 JAKE: And I still have my battle phase.
+6:59 JAKE: Hiding in the useless swamp, the Immortal Maize Walker!
+7:03 JAKE: I love corn!   FINN: Ah!
+7:08 JAKE: Cornfields give the immortal maize walker triple damage.
+7:11 FINN: Uh...
+7:12 JAKE: I told you cornfields are awesome! Your Ancient Scholar and Cool Dog won't survive this time.
+7:18 FINN: Actually, my Ancient Scholar's been studying the "Raise the Dead" ability.
+7:22 JAKE: - So what?   FINN: - So...
+7:24 FINN: My Ancient Scholar raises the dead. [pig snorts]
+7:28 FINN: I floop the pig.
+7:29 JAKE: No-o-o-o-o-o!
+7:33 FINN: Look. My tower's doing a thing.   (Spirit Tower)
+7:36 MAIZE WALKER / JAKE: Hominy-hominy-hominy!
+7:39 JAKE: You ganked my Spirit Walker!   (likely "Maize Walker": check audio)
+7:42 FINN: Ah!  [mumbling angrily]
+7:46 FINN: Uh, maybe we should take a break?  [groans]
+7:51 JAKE: Your turn.  FINN: Huh?  JAKE: You play!   (Jake is talking to BMO? check frames)
+7:58 FINN: Oh, zang.
+7:59 BMO: I do not play such games... ...with Jake.
+8:05 FINN: Sorry! I gotta use the boy style room.
+8:09 FINN: Beemo! Beemo!
+8:12 BMO: Beemo chop! If this were a real attack, you'd be dead.
+8:16 FINN: Beemo! Jake's acting boonoonoonoos!
+8:19 BMO: Oh, no! Are you winning the game of Card Wars?   FINN: - Yeah!   BMO: - That's terrible!
+8:24 BMO: If Jake loses that game, he gets super depressed! When I beat him, he wouldn't talk to me for a month!
