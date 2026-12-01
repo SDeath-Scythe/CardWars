@@ -221,3 +221,25 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - Chest screen (Jun 2014): **Cool Chest = 10,000 coins** ("Only 10000 coins to open the Normal chest! It's a great chance to get a rare card!")
   [Apr 2014 = 25,000 coins per Phonecats → price changed again]. **Algebraic Chest: "3x chance for rarity 4 and 5 star cards"**; includes
   creatures, buildings & spells; "Top notch cards like: Corn Lord, Woadic Chief, Mother Fluff Bucket, Pieclops, Rainbow Barfer, The Mariachi".
+
+### Quick Gamer tutorial (qg.mp4): OFFICIAL IN-GAME TUTORIAL TEXT (Jake vs Finn, battle 1)
+- Logos: Cartoon Network, **D3Publisher**, "Developed by Kung Fu Factory". New account: Lvl 1, hearts 5/5, cards 12/50, gems 5.
+- "Welcome to Card Wars! TAP the BATTLE button below!" → map "tap the map to continue your quest!" → Level 1 Jake (Lvl 1, shield 10) vs Finn (Lvl 1, shield 10).
+- "These are your landscape cards. Use your best finger to drag your landscape cards onto the game board… Don't use your elbow! That's considered cheating."
+- "**There are 5 different** [landscapes]: Nice Lands, Sandy Lands, … Corn…" (Rainbow is a card colour, not a landscape: 5 landscapes + rainbow cards).
+- Spin = pizza. "Jake goes first!"
+- "**This is the Setup Phase! This is when you get to summon creatures, build buildings, and cast Spells!**"
+- "**You gotta knock your opponent's health to 0** if y[ou want to win]". "At the top left…" (health bars).
+- "You can tap your portrait or your opponent's portrait to see your special ability info. You can activate it after a few turns, once it says READY!"
+- "At the bottom of the screen, you can see all of the cards that you currently have in your hand."
+- "**Cards are placed on landscapes. Corn Creatures on Corn, Swamp on Swamp – you get it!**"
+- "**You begin every turn with 5 Magic Points.** Let's use your points to summon a creature!"  ← OFFICIAL CONFIRMATION
+- Card anatomy screen: "These are the different parts of a card!": MAGIC COST (top-left), LANDSCAPE TYPE (top-right icon), ATTACK (bottom-left),
+  DEFENSE (bottom-right), stars = "More Stars means more Rare!"
+- "You can see your creature ATTACK strength and HEALTH Bar floating above it."
+- "**Creatures Attack and Defend the lane they are placed in.**"
+- "**When a creature's health reaches 0, it gets sent to the discard pile and the lane is no longer defended.** Not cool."
+- "Ahh, toots! You just ran out of stuff to do! Press the Battle Button to let your opponent take their turn!"
+- (Jake went first here and DID attack? → check) "Now it's your opponent's turn. They can do everything you can, but better! … Aha! Just kidding, dude.
+  But seriously, your opponent will play Creature cards in their lanes to attack and defend their territory."
+- Opening hand for the player going first in the tutorial: 6 cards visible (scripted tutorial hand), deck 6.
