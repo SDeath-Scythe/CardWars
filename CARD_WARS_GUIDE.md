@@ -42,7 +42,7 @@ Card Wars is a **two-player fantasy card game**. Jake calls it "super-complicate
 Every card has artwork on top. Below that is a beige box with the **NAME** and **rules text**, plus a **number in a white circle** in the bottom-left corner.
 - **Lands, buildings and spells** have **one number** (Corn Field 5, Plains 3, Empty Field 1, Wheat Field 2, School House 4, Spirit Tower 5, Silo of Truth 8, Volcano 22, Cerebral Blood Storm 10, Castle **+30**).
 - **Creatures** have **two numbers, X/Y** (Pig 2/2, Wandering Bald Man 1/1, Ear-lings 4/2, Archer Dan 5/3, Immortal Maize Walker 15/5, Husker Knights 6/?).
-- 🔍 **The two numbers work like attack / hit points.** We can see this in the pig fight (9:20–9:27): the Bald Man (1/1) hits the pig and **"-1 hp"** floats up; the pig (2/2) hits back, **"-2 hp"** floats over the Bald Man, and he goes down. Each side dealt damage equal to its first number, and the 1/1 Bald Man died while the 2/2 pig survived.
+- 🔍 **There are hit points and damage numbers.** The pig fight (9:20–9:27, checked frame by frame) shows floating text: **"-1 hp"** over the Bald Man (9:21.5), then the Bald Man slaps the pig and **"-1 hp"** appears over the pig (9:25), then the pig charges and **"-2 hp"** appears over the Bald Man (9:26.5). The Bald Man loses his orange hologram colour and lies defeated in the mud, and the pig survives. The hits of 1 and 2 match the Bald Man's **1/1** and the Pig's **2/2**, so the numbers act like **attack / hit points**. 🤔 The extra first "-1" on the Bald Man is never explained.
 
 ---
 
@@ -159,7 +159,7 @@ What the characters say and do adds up to this:
 20. Finn: *"Prepare for my ultimo-attack!"* Jake: *"Well, I've still got my **Wandering Bald Man**."* (A weak 1/1.)
 21. Finn thinks: *"I need to get rid of my pig so Jake can reconstitute his cornfields."* 🔍 **This proves Finn understands the whole engine:** as long as the pig is alive, Jake's corn deck can't work.
 22. *"I activate the pig to attack your Wandering Bald Man."* Jake, genuinely confused: *"That's stupid. Just attack with Immortal Maize Walker and get the game over with!"* (Finn controls the ganked Walker and could have won right there.)
-23. The fight happens in Jake's **mud lane**: Bald Man hits the pig, **"-1 hp"**; pig hits back, **"-2 hp"**, and the Bald Man goes down.
+23. The fight happens in Jake's **mud lane**: "-1 hp" over the Bald Man; Bald Man slaps the pig, **"-1 hp"**; pig charges, **"-2 hp"**, and the Bald Man drops (loses his hologram colour). The pig wins.
 24. The pig rolls into the **mud** and turns **gold** (Jake's colour). Jake: ***"Pigs can't leave mud landscapes once they're on them! The pig is mine!"***
     - 🔍 **Where the mud came from:** the pig's corn-eating turned Jake's lanes into bare dirt with puddles, so the pig walked into a trap that it made.
     - 🤔 This rule appears only now, conveniently for Jake. It could be real (Jake knows the 2-hour rulebook), or another bit of Jake bending the rules. Either way, Finn lets it happen.
@@ -179,7 +179,7 @@ What the characters say and do adds up to this:
 
 1. **The hologram board** beeps and projects the kingdoms in 3D, colour-coded per player.
 2. **Four lanes per player**, proved by the four scorch marks.
-3. **Creature numbers are attack/health**, shown by the floating "-1 hp" and "-2 hp" in the pig fight.
+3. **Creatures have hit points**, shown by the floating "-1 hp", "-1 hp", "-2 hp" text in the pig vs Bald Man fight. The damage matches their printed 1/1 and 2/2.
 4. **Husker Knights' health equals the number of cornfields** ("6/?"), which is why they collapse every time the pig eats the corn and revive with Reclaim Landscape.
 5. **Flooping a creature is not attacking.** This is the rule that makes Jake's stolen Blood Storm hit his own troops.
 6. **The Pig "cannot be attacked when flooped"**, which is why Jake has to use the Volcano (destroys *lands*) instead of attacking it.

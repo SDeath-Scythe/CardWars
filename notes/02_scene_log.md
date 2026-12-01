@@ -211,3 +211,5 @@ Timestamps are approximate to the second.
   swings at Finn's Scholar (purple) + Cool Dog (blue) (10:06.75-10:07.25) -> WHITE SOUL WISPS float up out of each
   (10:07.5-10:07.75) -> they recolour orange/green -> Maize Walker (blue) gets a wisp too (10:08.0-10:08.25), goes grey,
   then orange (10:08.5) -> all three walk off toward Jake (10:08.75-10:10.25).
+- 9:19.5-9:27 (2 fps): "-1 hp" floats above the Bald Man at 9:21.5; Bald Man slaps the pig at 9:24 -> "-1 hp" above the pig 9:25;
+  pig charges 9:25.5 -> Bald Man turns pink (loses hologram colour), "-2 hp" above him 9:26.5; he lies in the mud. Pig survives.
