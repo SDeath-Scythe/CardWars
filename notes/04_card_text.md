@@ -19,3 +19,11 @@ Card backs: red/orange with flames and a stylised "CW" logo (looks like "E3" sid
 | Card | Corner number | Printed text |
 |---|---|---|
 | PIG | 2/2 | "-1 to all corn fields when flooped. Pig cannot be attacked when flooped." |
+| SCHOOL HOUSE | 4 | "Select creature learns one enchantment." (=> why the Ancient Scholar can "study" Raise the Dead) |
+| CAVE OF SOLITUDE | 8/2 | "Remove target creature from next attack phase." (=> the pig napping in it can't be attacked) |
+| SPIRIT TOWER | 5 | "Gank enemy creature." (=> steals an opposing creature: "You GANKED my Spirit Walker!") |
+| WHEAT FIELD | 2 | "If opponent has gluten allergy, all enemy creatures cost (1) more to activate." (joke card, BUT it shows that ACTIVATING CREATURES COSTS something) |
+| EMPTY FIELD | 1 | (land, no text): the "empty field" Jake tries to teleport the pig to |
+| PLAINS | 3 | (land, no text) |
+| ANCIENT SCHOLAR | 6/4 (or 4/6; seen upside down) | text mostly scribbled: "Ancient Scholar ... ability" |
+| (card behind Scholar) | 1/5 | probably COOL DOG (check) |
