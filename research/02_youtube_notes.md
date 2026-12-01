@@ -46,3 +46,26 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
   Witch Way spell: +1 mana per different landscape on the field; Crystal Ball: shuffle hand into deck, draw 5;
   Brief Power: all cards cost 1 less this turn; Cough Syrup: swap a creature's attack & defense; Kung Fu Power: destroy
   all creatures rarity 4+; Black Hole Pendant: -50% defense to all creatures; Herculei floop: 2 dmg per card in hand.
+
+## Round 2 of videos
+### Swimming Bird ep.27 "PVP Update! Deck Wars" (7dgPW-2u-AY, Jun 15 2014)
+- The "Deck Wars" update added PLAYER VS PLAYER. Entering a battle puts you into a **100-person tournament**; prizes = coins, gems,
+  gold cards, and exclusive **black cards** (only obtainable in tournaments). There's a leaderboard, stats, and a "black chest".
+- PvP battles **cost hearts** ("cost a lot of hearts"; "our hearts are running out super quick").
+- Currency/score in PvP = **trophies** (a win gave 4 trophies; a **win streak** gave an extra trophy).
+- Matchmaking seemed to pair by level/deck (though he once got a level-2 opponent). Opponents get auto nicknames ("The Widowmaker").
+- Same update: new arenas (Battle Arena, Coliseum), new buildings/spells/creatures for every landscape, faster game engine
+  (floops no longer zoom in), new heroes **Banana Guard** and **Cinnamon Bun**. Events like "Rare Card Carnival" (better 4-5 star odds).
+- He "sacrificed" a Husker Knight to lay more cards, and "sacrificed a little health to get [Cornlord] down". Seems some cards
+  let you trade creatures/health for magic (exact card unclear). Replacing a creature in an occupied lane is allowed (PP did it too).
+- Mother Fluff Bucket (5-star Algebraic Rare NiceLands) can heal your hero.
+### Phonecats stream "All Swamp Deck on Campaign" (sbtdFsGXWos, Mar 2015)
+- Says the game "always is single player" (campaign context), so you have unlimited time per turn.
+- Ash's hero ability needs a card in your discard pile ("graveyard"), then pulls one back (he revives Chest Burster / Dr. Death and floops it).
+- Talks like Hearthstone: "three drop", "no two drops", "Eight mana… we need to block both lanes", "this deck is too slow… if it can
+  survive [the early turns] it'll build momentum". Deck list sorted by cost: mostly 5s and 4s, a few 3s, one 2, one 1.
+  => SUGGESTS MAGIC POINTS RAMP UP over the turns. CONFLICTS with "flat 5". NEEDS VISUAL CHECK.
+- Floop animation: the creature gets "hit with a hammer". Price "four bucks". Swamp heroes/cards: Dr. Death, Chest Burster, Gloop, Red Eye.
+- Turning off the Battle Wheel: he disliked it at first, then kept it once the game got hard (it's needed for crits/blocks).
+### OfficialLXAnder "Most Lethal and Quick Deck (OHOTK)" (yt7ZR3aQ5_M, 2015): no captions. Description: "destroy any Level 50 players in one turn";
+  adding a 4th creature slows it by a turn. => Hero level cap ≥ 50; one-turn-kill combo decks existed.
