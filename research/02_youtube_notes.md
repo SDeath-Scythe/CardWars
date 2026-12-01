@@ -180,3 +180,9 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - Ending a turn with magic left → popup "You have not spent all of your Magic Points, Battle anyway? No / Yes".
 - Killing a creature can drop a treasure chest on the board: "Tap the chest to collect" (chest counter +1).
 - Ethan Allfire 5/1: "Lower the Attack of the opposing creature by 3 and destroy this creature."
+- Battle 2 (5:34): "Jake goes first!" (spinner was a HOT DOG this time: the spinner object is random: pizza, hot dog, fish bones…).
+  Player going FIRST: **5 cards in hand, 10 in deck** (5:38). => **Opening hand = 5; draw 1 at the start of each of your turns
+  (the player going 2nd draws on turn 1 → 6).** 16-card deck at Jake level 2.
+- Win screen: "YOU'RE THE COOL GUY – YOU WIN!" → "K.O." → Quest Rewards (coins 57, XP 78, Quest Star Awarded) → "Loot" chests
+  ("TAP chests to unlock!", e.g. a "Cool Card!" chest gave Cerebral Bloodstorm 3-cost spell). Hearts 3/5 → 2/5 per battle; 8:54 refill timer.
+  "Jake's Pro Tip" popups. Card inventory 17/50 → 18/50.
