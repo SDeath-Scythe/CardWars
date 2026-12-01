@@ -166,3 +166,17 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
   2 dmg to opposing creature), Mouthball (3/2 Rainbow: "Creature in opposing lane cannot use its Floop ability next turn"),
   Corn Dome (building: "Creature in this lane gets +2 Attack"; tutorial: "Even if your creature goes kaput, they'll continue to buff the lane").
 - Battle: "ATTACK!" banner, then a **pie-shaped wheel: big green wedge + small bright-green wedge + the rest grey**; "Tap to Attack!"
+- **TURN STRUCTURE VERIFIED FROM THE HUD:** turn 1 (going 2nd): hand 6, deck 10 → turn 2: magic back to **5**, hand +1, deck 9 →
+  turn 3: magic 5, hand +1, deck 8. => **Magic refills to a flat 5 every turn; you draw exactly 1 card per turn.**
+  Opening hand when going second = 6 (probably 5 + the turn's 1 draw; not yet seen for the player going first).
+- **Enemy (CPU) turn:** its creatures attack and the PLAYER gets a **"Tap to Defend!" wheel** (big red = hit, green = block,
+  small bright green = counter; "CRITICAL x2" text on a counter). So the AI never crits/blocks because the player controls BOTH wheels.
+- **Attack wheel:** mostly green with a small bright-green crit wedge and a small red wedge (red exists even in battle 1, but tiny).
+  Result banner "ATTACK x1" (normal) / "CRITICAL x2".
+- CPU uses floops & spells with on-screen banners ("Cool Dog – Floop Ability", "Cerebral Bloodstorm – Spell Ability: Choose an opposing
+  creature and deal Damage equal to its own Attack"). A disabled floop shows a red padlock on the FLOOP button.
+- Floop: tap the green FLOOP button under a creature → "Floop the Cornball? No / Yes" with the magic cost (2) shown.
+- Hero power: when the countdown finishes the portrait shows "READY!"; tap → "Activate? No / Yes"; banner shows the power text and cost 0.
+- Ending a turn with magic left → popup "You have not spent all of your Magic Points, Battle anyway? No / Yes".
+- Killing a creature can drop a treasure chest on the board: "Tap the chest to collect" (chest counter +1).
+- Ethan Allfire 5/1: "Lower the Attack of the opposing creature by 3 and destroy this creature."
