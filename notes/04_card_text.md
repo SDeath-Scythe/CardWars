@@ -25,7 +25,7 @@ Card backs: red/orange with flames and a stylised "CW" logo (looks like "E3" sid
 | WHEAT FIELD | 2 | "If opponent has gluten allergy, all enemy creatures cost (1) more to activate." (joke card, BUT it shows that ACTIVATING CREATURES COSTS something) |
 | EMPTY FIELD | 1 | (land, no text): the "empty field" Jake tries to teleport the pig to |
 | PLAINS | 3 | (land, no text) |
-| ANCIENT SCHOLAR | 6/4 (or 4/6; seen upside down) | text mostly scribbled: "Ancient Scholar ... ability" |
+| ANCIENT SCHOLAR | 2/9 (re-read right side up in the verification pass) | text mostly scribbled: "Ancient Scholar ... ability" |
 | (card behind Scholar) | 1/5 | probably COOL DOG (check) |
 
 ## More of Jake's cards (frames 7:01, 9:55)

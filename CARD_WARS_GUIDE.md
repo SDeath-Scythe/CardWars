@@ -94,14 +94,14 @@ What the characters say and do adds up to this:
 | **Summon Archer Dan** (spell → creature) | Archer Dan 5/3 | A corn-headed green archer. Text unreadable (ends with something like "…1 life"). His volley blasts all four of Finn's lanes. |
 | **Cerebral Blood Storm** (spell) | 10 | Stolen from **Finn**. A floating brain that rains blood and lightning. Hurts troops during an attack (see the backfire below). |
 | **Castle** | **+30** | No text. The only card with a "+" number. 🤔 Probably a points/defense bonus. Jake's castle hologram stands in his lane 1. |
-| Unnamed red reaper (creature) | n/a | A hulking red farmer with two scythes, rising from the corn at 10:05. |
+| Unnamed red reaper (creature/spell) | n/a | A hulking red farmer with two scythes, rising from the corn at 10:05. 🔍 Its scythes pull a white soul-wisp out of each of Finn's remaining creatures and **convert them to Jake's side**. This is the move that wins Jake the game. |
 
 ### Finn's deck (theme: blue / ice / scholarly)
 | Card | Number | Printed text / what it does |
 |---|---|---|
 | **Pig** (creature) | **2/2** | ✅ ***"-1 to all corn fields when flooped. Pig cannot be attacked when flooped."*** The MVP of the game. 🔍 The card text explains everything it does: it "eats" the corn, and Jake can't target it. |
-| **Cool Dog** (creature) | (1/5?) | A blue dog. Jake: "Your Ancient Scholar and Cool Dog won't survive this time." |
-| **Ancient Scholar** (creature) | 6/4 (seen upside down; could be 4/6) | A hooded robed figure. Studies abilities. ✅ Learns **Raise the Dead** and revives the pig. |
+| **Cool Dog** (creature) | ?/5 (the card tucked behind the Scholar; first digit unclear) | A blue dog. Jake: "Your Ancient Scholar and Cool Dog won't survive this time." |
+| **Ancient Scholar** (creature) | **2/9** (weak hitter, very tough) | A hooded robed figure. Studies abilities. ✅ Learns **Raise the Dead** and revives the pig. |
 | **School House** (building) | 4 | ✅ *"Select creature learns one enchantment."* (This is how the Scholar learns Raise the Dead.) |
 | **Spirit Tower** (building) | 5 | ✅ *"Gank enemy creature."* Steals the Immortal Maize Walker (it turns from orange to blue). |
 | **Cave of Solitude** (building) | 8/2 | ✅ *"Remove target creature from next attack phase."* The pig "takes a nap" in it so it can't be attacked. |
@@ -136,7 +136,7 @@ What the characters say and do adds up to this:
 
 ### Round 2: Jake's turn
 10. Jake **casts Field of Nightmares** and activates his **Legion of Ear-lings** to "scare your pig to death". It fails because the pig is in the Cave ("La la la… my pig's in the Cave of Solitude").
-    - 🤔 The corn is back on Jake's land here. The episode never says how. Possibly Field of Nightmares restores/covers the field, or the pig's "-1" lasts only one turn.
+    - 🔍 Checked frame by frame: when Jake's turn starts (5:55.5) the corn has **already regrown as small sprouts**, before Field of Nightmares is cast. So the pig's "-1 to all corn fields" isn't permanent: the corn grows back between turns (or the effect only lasts while the pig is flooped). That's why the pig has to be flooped **again** after it's revived.
 11. Jake **casts Teleport** to drag the pig onto the empty field. Finn corrects him: Teleport **only works on your own creatures**. Jake admits it: *"You're right."* 🔍 This is a running joke: **Jake bends rules when he's losing, and Finn, the beginner, catches him.**
 12. **Jake floops the Volcano.** ✅ *"Destroy all lands."* Finn: *"That'll destroy your kingdom, too, won't it?!"* Jake: *"Maybe."*
     - 🔍 **The loophole Jake uses:** the pig "cannot be attacked when flooped" and is hiding in the Cave, but the Volcano **destroys lands, not creatures**. The Cave crumbles, an **"RIP" tombstone** appears, and the pig dies. Jake's own Ear-lings burn too.
@@ -165,7 +165,7 @@ What the characters say and do adds up to this:
     - 🤔 This rule appears only now, conveniently for Jake. It could be real (Jake knows the 2-hour rulebook), or another bit of Jake bending the rules. Either way, Finn lets it happen.
 25. Jake **plays Reclaim Landscape** again (corn returns, with no pig to eat it now), then **casts Summon Archer Dan**. Archer Dan fires corn-cob arrows: **four mushroom-cloud explosions, one per lane**, and four scorch marks on Finn's mat. Finn: *"Whoa, math…"* (the damage calculation is huge).
 26. A red scythe-wielding reaper rises. The Maize Walker turns **back to orange**, and the Maize Walker, Ancient Scholar and Cool Dog all march over to Jake's side, recoloured: *"M'boys!"*
-    - 🤔 The episode never explains why each creature switches sides. Finn's "whoa, math" covers it. The most likely reading: Archer Dan's blast destroys Finn's **Spirit Tower**, so the ganked Walker returns to Jake, and the reaper's attack takes out or claims the last two.
+    - 🔍 **Checked frame by frame (10:07.5–10:08.5):** as the red reaper swings its two scythes, a **little white soul-wisp floats out of each** of Finn's three creatures (Ancient Scholar, Cool Dog, Maize Walker). Each one then fades to grey and **recolours to Jake's orange/green**, and they walk off Finn's mat to Jake's side. So the reaper **reaps their souls and converts them**, the opposite of the Spirit Tower's gank. Archer Dan's volley has already wiped out Finn's buildings in all four lanes (including the Spirit Tower), so nothing is left to protect them.
 27. ✅ ***"You have no creatures left. That's the game, boy!"*** Jake wins: *"The five winds blow through cornfields once again for the glory of **Jakoria**!"* (Jakoria is the name of his kingdom.)
 
 ### The ending: winning the stakes
@@ -196,7 +196,9 @@ What the characters say and do adds up to this:
 17. **The stakes are reversed:** whoever drinks from the DWEEB mug is the dweeb, and Jake ends up drinking from it.
 18. **Card backs say "CW"** (Card Wars).
 19. **Jake's kingdom is "Jakoria"**, and his victory cries are about "the five winds" and "the seas have aligned".
-20. **Background gags:** BMO skateboarding past in the background (Adam Muto drew a lot of it; Nate Cash, a real skater, posed the moves realistically), and many exaggerated "weird Bert faces" drawn by storyboard artist Bert Youn.
+20. **The reaper's soul-wisps:** the final win is a *soul-reaping conversion*, not plain damage. White wisps leave Finn's last three creatures before they switch colour (10:07.5).
+21. **Corn regrows between turns**, so the pig's corn-eating has to be repeated (it's re-flooped after Raise the Dead).
+22. **Background gags:** BMO skateboarding past in the background (Adam Muto drew a lot of it; Nate Cash, a real skater, posed the moves realistically), and many exaggerated "weird Bert faces" drawn by storyboard artist Bert Youn.
 
 ---
 

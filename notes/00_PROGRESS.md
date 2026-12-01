@@ -11,4 +11,4 @@ Length 11:44.93, 23.976 fps. Tracks: main audio, commentary audio, SDH PGS subti
 - [x] Visual pass 1 complete (all 705 seconds, contact sheets) -> notes/02_scene_log.md
 - [x] Commentary transcribed + summarised -> notes/03_commentary.md
 - [x] Guide written -> CARD_WARS_GUIDE.md
-- [ ] Second full verification pass
+- [x] Verification pass done (corn regrowth, ending conversion, Scholar 2/9 corrected)

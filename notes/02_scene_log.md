@@ -203,3 +203,11 @@ Timestamps are approximate to the second.
 - 11:35-11:44 Frederator + Cartoon Network logos.
 
 ## VISUAL PASS 1 COMPLETE
+
+## VERIFICATION PASS (4 fps re-watch of uncertain moments)
+- 5:53-6:01: corn sprouts are ALREADY back at 5:55.5, before Field of Nightmares (green-yellow ooze) spreads at 5:58.
+  So corn regrows between turns; FoN doesn't restore it. Ear-lings are yellow corn-eared imps.
+- 10:03.5-10:10: red bear-like shape rises -> becomes a red farmer/reaper with two scythes (10:05.5-10:06.5) ->
+  swings at Finn's Scholar (purple) + Cool Dog (blue) (10:06.75-10:07.25) -> WHITE SOUL WISPS float up out of each
+  (10:07.5-10:07.75) -> they recolour orange/green -> Maize Walker (blue) gets a wisp too (10:08.0-10:08.25), goes grey,
+  then orange (10:08.5) -> all three walk off toward Jake (10:08.75-10:10.25).
