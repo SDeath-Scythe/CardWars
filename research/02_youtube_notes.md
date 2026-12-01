@@ -145,3 +145,24 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - Black-card one-turn-kill combo deck; card effects seen: "can't play creatures next turn" lock, Door of Strengths, Portal to Nowhere,
   Scroll of Bad Breath (return a card), unsummon (bounce) effects. Witch Way: "go down to one, up to six for a turn".
 - Claims: black cards from the time glitch / daily gift are probably fake ("the chances are zero").
+
+## FOOTAGE ANALYSIS (videos uploaded by the user to Drive)
+### Swimming Bird ep.1 (sb1.mp4, 360p): frame-verified
+- Level-select popup (0:20): hero cards show LEVEL, HP shield and the power text:
+  **Jake Lvl 2, shield 15: "(3 Turns) All your Corn creatures gain +1 Attack."** **Finn Lvl 1, shield 10: "(4 Turns) Gain 2 extra Magic Points for 1 turn."**
+  "Beat your opponent to win a star!" (3 star slots). Deck slot "Deck 1" with landscape icons. PLAY button costs **1 heart**.
+  => Jake's +1 vs +3 conflict = level scaling (PP's Jake was much higher level).
+- Top bar (map screen): XP bar "Lvl 2, 2/395"; **hearts 3/5 with a refill countdown (13:13 ticking)**; card inventory **17/50**; gems 3; coins 329.
+- Setup: "Place Your Landscapes" (drag 4 cards: 3 Corn Fields + 1 Useless Swamp), then "Swipe Finger to Spin" a PIZZA slice → "Finn goes first!"
+- BATTLE HUD (1:19): hero HP bar + shield number at the top corners (Jake 15, Finn 10). Purple circle = magic (5 each).
+  "X TURNS" under each portrait = hero power countdown. Bottom-left counters: chests won this battle, coins won, **cards left in deck (red)**,
+  **discard pile (blue)**. Bottom right: big purple magic counter + green BATTLE! button. Star button (left), pause (right).
+- **Turn 1 (player going second): 6 cards in hand, 10 in deck** → 16-card deck at hero level 2.
+- Card face: magic cost (purple circle, top-left), name, type (Creature/Building/Spell), text incl. "FLOOP (2 Magic): …", attack (bottom-left), HP (bottom-right), rarity stars.
+- Magic counter fell 5→4→3→2→1→0 as 1-cost cards were played (Cornball, Mouthball ×2, Corn Dome ×2, Wandering Bald Man).
+- Board: each creature shows ATTACK number + HP bar "x/y"; a green FLOOP button appears under creatures that can floop.
+- Cards seen: Cool Dog (3/7: "Creature in opposing lane cannot use its Floop ability next turn"), Heavenly Gazer (1/6: "Draw 1 card"),
+  The Pig (1/4: "Decrease the Attack of all Corn creatures by 1"), Cornball (2/5: "+1 Attack"), Wandering Bald Man (2/5 floop 2 magic:
+  2 dmg to opposing creature), Mouthball (3/2 Rainbow: "Creature in opposing lane cannot use its Floop ability next turn"),
+  Corn Dome (building: "Creature in this lane gets +2 Attack"; tutorial: "Even if your creature goes kaput, they'll continue to buff the lane").
+- Battle: "ATTACK!" banner, then a **pie-shaped wheel: big green wedge + small bright-green wedge + the rest grey**; "Tap to Attack!"
