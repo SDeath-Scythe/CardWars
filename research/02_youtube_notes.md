@@ -69,3 +69,28 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - Turning off the Battle Wheel: he disliked it at first, then kept it once the game got hard (it's needed for crits/blocks).
 ### OfficialLXAnder "Most Lethal and Quick Deck (OHOTK)" (yt7ZR3aQ5_M, 2015): no captions. Description: "destroy any Level 50 players in one turn";
   adding a 4th creature slows it by a turn. => Hero level cap ≥ 50; one-turn-kill combo decks existed.
+
+### Swimming Bird ep.17 "Candy Kingdom Battle" (CZvxBxvBZBo, May 2014)
+- **Deck size AND health depend on each hero's own level**: a fresh Dr. Donut "can only have an 18-card deck… only 25 HP, half of
+  what Jake has" (Jake ≈ 50 HP). Each hero levels separately.
+- Rare Card Carnival event: higher chance of 4-5 star cards from gem chests.
+- BMO's power is "like Finn's but better, it activates sooner" (extra magic). Dr. Donut's power = resurrect a creature (like Ancient Scholar).
+- Cards: Earl (floop costs 1, boosts attack like Husker Knight's floop but cheaper); Wodic Time Walker floop hits the hero directly;
+  Corn Ronin floop: up to 33 attack, "double-edged" (leaves you exposed); Punk Cat: lets an adjacent creature floop TWICE in one turn;
+  Future Scholar: gives extra magic; Pickler floop: 5 damage to (all?) enemies; Corn Pantheon (4-star building): +1 attack per
+  different landscape on the field; Porcelain Guardian (5-star, special animation); Sandy Knight: boosts everyone's defense.
+- Deckbuilding tip: 4 landscape types is risky ("you might not get the right cards"); use Rainbow to compensate; 3 types is comfortable.
+  Add some 1-cost cards because powerful cards cost a lot of magic.
+
+## Web pages (via fetch)
+- Cult of Mac (Feb 18 2014): price $3.99 (body text says $2.99; a reader corrects it to $3.99). Energy meter = hearts.
+  A reader comment: crafting needs "2-6 specific cards plus a little money (50-5500)".
+- ChapterCheats (user-submitted tips, release date listed Feb 13 2014):
+  - REDEEM CODES (Settings gear → Redeem Code): P1GGY1 (free Pig), C3R3BL (Cerebral Blood Storm), BRIEF (Brief Power spell),
+    LUMPS (Lumpy Space Princess), MINSTR3L (5-star Embarrassing Bard).
+  - Clock-change exploits (airplane mode + change the date): free daily gifts/gems/hearts, reset holiday keys for free chests, "Gold Gala" event (Halloween 2015).
+  - Chest farming: keep the enemy hero at low HP and kill their creatures for chest drops; reportedly only 1 chest or money bag per turn.
+  - Candy Igloo + Throne of Gloom / replacing the creature: roughly doubles attack & defense (glitch). Woad Mobile Home: +3 defense per creature on the field.
+- GamerDad (via search snippet): "each turn you have five magic points to spend".
+- MAGIC VERDICT: flat **5 per turn** (Gamezebo, GamerDad, Swimming Bird, PP), boosted by cards/powers (Witch Way, Future Scholar,
+  Finn/BMO powers, Brief Power cost reduction). Phonecats' "eight mana" fits that (boosted turns); "three drop" is just CCG slang.
