@@ -49,3 +49,10 @@ original world is also what makes it *ours* and lets us actually publish it. Eve
 - Business model (free, paid, cosmetics)
 - PvP style (real-time vs async vs both)
 - Magic system (growing vs flat 5 + bank)
+
+## 5. Decisions made (owner, 2026-12-01)
+- Platform: **web browser first** (phone + PC via a link)
+- PvP: **both live real-time 1v1 and ghost-deck mode**
+- Magic: **grows each turn** (start ~3, +1 per turn, cap ~10)
+- Theme: owner wanted Adventure Time itself. Claude will build the mechanics and the feel, but with an original cartoon world,
+  not Adventure Time / Card Wars characters, names or art. Theme direction still to be chosen.
