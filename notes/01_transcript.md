@@ -38,3 +38,46 @@ Speaker labels are inferred from the frames/voices. [ ] = SDH sound cues.
 3:05 FINN: Doesn't matter. Let's just play.
 3:07 JAKE: But if you don't know the rules, then you're gonna lose in the first couple rounds, like Lady always does.
 3:12 JAKE: And then you'll hate the game. And then you'll hate *me*!
+3:15 JAKE: And then, and then --
+3:16 FINN: Pfft! You think you're gonna win? I'm gonna crush you -- party-dance style, dweeb!
+3:21 JAKE: [laughs triumphantly] Bring it!
+3:23 FINN: So, how do I get my land on the map?
+3:25 JAKE: Oh. You, uh, floop your land cards.
+3:29 [electronic beeping]   FINN: Uh...
+3:34 JAKE: Keep those honeys hidden, or I'll get a strategic advantage!   (Finn was showing his hand)
+3:37 FINN: Oh! Hmm...
+3:39 JAKE: Okay, I go first. I floop the Silo of Truth!
+3:44 [whirring]  3:45 [gasps] FINN: Hey!
+3:47 JAKE: Pfft! You got really lame cards.   (Silo of Truth reveals Finn's hand to Jake)
+3:49 JAKE: Hmm... I'll take the Cerebral Blood Storm, though.   (Silo also lets Jake TAKE a card from Finn's hand)
+3:53 [whirs]  FINN: Huh?
+3:56 JAKE: Okay, now it's the battle phase.
+3:58 JAKE: I'm attacking your schoolhouse with my Husker Knights. [horse snorts]
+4:03 JAKE: And, I'm casting Cerebral Blood Storm. [shimmer!]
+4:08 JAKE: So, what do you use to defend? [horse whinnies]
+4:13 FINN: Uh... can my Cool Dog and Ancient Scholar defeat your Husker Knights?
+4:18 JAKE: [laughs] Of course not!
+4:21 FINN: Hmm. Then I floop the pig...
+4:24 JAKE: What?! [laughs]   FINN: - What?   JAKE: - Okay, okay.
+4:28 JAKE: First of all, you don't floop a creature to make it fight. You activate a creature.
+4:33 FINN: Hmm. No! It says I can floop the pig. See?
+4:38 [pig snorting]  4:42 [gasps] JAKE: No!
+4:44 JAKE: He's eating all my cornfields! My Husker Knights draw energy from corn!
+4:49 FINN: And since I'm not actually attacking, your Cerebral Blood Storm only does damage to your own kingdom's troops.
+4:56 [thunder crashes] [gasps]
+4:58 JAKE: You just wiped out my entire attack!
+5:01 FINN: What do you expect if all your power units come from corn? Pigs eat corn, dude. Cornfields stink.
+5:07 JAKE: Cornfields are awesome! What makes you think you know so much about Card Wars?!
+5:12 FINN: It's just logic.   JAKE: Your turn.
+5:15 FINN: Hmm...
+5:16 JAKE: You're supposed to discard a card and pick up a new one first.
+5:19 FINN: Oh, right.
+5:20 JAKE: Look at you. You're a babe in the woods. Your beginner's luck ends this round!
+5:25 FINN: Hmm.
+5:30 JAKE: Spirit Tower! And the Cave of Solitude?!   (Finn flooped these lands/buildings)
+5:34 FINN: Now my battle phase begins.
+5:36 FINN: I activate my ancient scholar to begin studying.
+5:40 FINN: And I also move my pig to the Cave of Solitude so he can take a nap.
+5:45 JAKE: That's it? You're not attacking?
+5:48 FINN: I'll attack on a different turn.
+5:49 JAKE: Ha! Then the seas have aligned ...
