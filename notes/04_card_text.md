@@ -27,3 +27,16 @@ Card backs: red/orange with flames and a stylised "CW" logo (looks like "E3" sid
 | PLAINS | 3 | (land, no text) |
 | ANCIENT SCHOLAR | 6/4 (or 4/6; seen upside down) | text mostly scribbled: "Ancient Scholar ... ability" |
 | (card behind Scholar) | 1/5 | probably COOL DOG (check) |
+
+## More of Jake's cards (frames 7:01, 9:55)
+| Card | Corner number | Printed text |
+|---|---|---|
+| IMMORTAL MAIZE WALKER | 15/5 | "Triple damage when corn field is in play." |
+| WANDERING BALD MAN | 1/1 | "Discard if flooped." |
+| ARCHER DAN | 5/3 | text too small to read in any frame (≈3 short lines, last word looks like "...1 life") |
+| USELESS SWAMP (land the Maize Walker was hidden under) | 1 | partially covered ("US..."), no rules text |
+| HUSKER KNIGHTS | 6/? | (confirmed again at 7:01) |
+
+## Finn's Ancient Scholar activation (5:36.5 -> 5:37)
+When Finn activates the Ancient Scholar he physically TURNS the card sideways on the table (like "tapping" in
+Magic: The Gathering). Under/behind the Scholar sits another blue card with sparkle art (the learned enchantment?).
