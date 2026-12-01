@@ -5,9 +5,10 @@ Tags: ✅ confirmed by 2+ sources · ☑️ one source · ⚠️ sources disagre
 ## 1. What it was
 - ✅ **Card Wars – Adventure Time**: a mobile card battle game based on the episode. Made by **Kung Fu Factory**,
   published by **Cartoon Network**. Released **Feb 16, 2014** on iOS, then Android.
-- ✅ **Paid app** (☑️ $4.45 on Google Play in Australia, per ZedGames) **plus** in-app purchases (gems).
+- ✅ **Paid app** ($3.99 US; about $4.45 AUD on Google Play) **plus** in-app purchases (gems).
   Hit **#1 top paid app**; Metacritic **73**. ☑️ The **Fionna & Cake** expansion came out June 18, 2015.
-- ✅ Single-player only: a campaign across the map of Ooo, against AI versions of show characters. No PvP.
+- ✅ Single-player campaign (~120 battles, final boss Ice King) across the map of Ooo. ❗ At launch there was no PvP, but a later
+  update added **"Deck Wars" PvP / online tournaments (the Arena)**, which gave exclusive 0-cost **black cards**.
 - ✅ **Sequel: Card Wars Kingdom** (free-to-play; Metacritic lists the release as **Jul 14, 2016**).
 - ✅ **Gone:** Cartoon Network announced on **Dec 11, 2019** that BOTH games were ending. In-app purchases stopped
   **Dec 16, 2019**; both were **removed from the App Store and Google Play on Dec 19, 2019**; servers shut down
@@ -18,13 +19,13 @@ Tags: ✅ confirmed by 2+ sources · ☑️ one source · ⚠️ sources disagre
 - ✅ The board has **4 lanes per player**. Each player first lays down **4 landscape cards**, one per lane.
 - ✅ Then a **spin decides who goes first**. ☑️ The first player can play cards but **can't attack on turn 1**, so
   going second is often better (Gamezebo).
-- ✅ You play as a **hero** (Finn, Jake, Princess Bubblegum and others) with a deck of cards.
+- ✅ You play as a **hero** (Finn, Jake, BMO, Princess Bubblegum, Marceline, Flame Princess, Ash, Ricardio, Princess Cookie, and more; you can't pick the same hero as your opponent, and BMO refuses to play Jake) with a deck of cards.
 
 ### Landscapes (the colour system)
 - ✅ Every creature has a landscape type/colour and **can only be placed on a matching landscape**.
 - ✅ **Rainbow** creatures can go on **any** landscape.
-- ⚠️ Landscape types (Cornfield and Useless Swamp are confirmed; the others are from general knowledge of the Card Wars franchise, not found in a source): **Cornfield** (Jake's), **Blue Plains**, **Useless Swamp**,
-  **SandyLands**, **NiceLands**, plus Rainbow. ☑️ Gamezebo recommends at least **2 Cornfields** in an early deck.
+- ✅ **6 landscape types** (confirmed by YouTube guides): **Cornfield** (attack), **Blue Plains** (defense), **SandyLands** (balanced),
+  **Useless Swamp** (high attack, low HP), **NiceLands** (defense + healing), **Rainbow** (goes anywhere, weaker for its cost). ☑️ Gamezebo recommends at least **2 Cornfields** in an early deck.
 - ☑️ Some cards care about landscape order (e.g. Travelin' Farmer).
 
 ### Card types
@@ -74,12 +75,21 @@ Tags: ✅ confirmed by 2+ sources · ☑️ one source · ⚠️ sources disagre
 Husker Knight (defense based on how many Cornfields you control), Immortal Maize Walker, Pig, Cool Dog,
 Archer Dan, Silo of Truth, Spirit Tower, Ancient Scholar, Wandering Bald Man, Cornball, Green Mermaid,
 Heavenly Gazer, Ethan Allfire, Travelin' Farmer.
-- ⚠️ **Volcano:** reviewers disagree on whether it wipes one lane on both sides or more.
+- ✅ **Volcano:** wipes out **one entire lane on both sides** (your own cards too). Confirmed by 3 sources.
 - ☑️ **Cerebral Bloodstorm** (Princess Bubblegum's deck) makes an enemy creature hit itself.
+
+## 2b. Extra mechanics confirmed by YouTube guides
+- **Battle Wheel on DEFENSE:** red = you get hit; green = blocked; light green = **counterattack** (you hit them, they miss).
+- **The AI can't crit or block.** Only the player uses the wheel (Perpetual Prince).
+- The wheel's red zone appears later in the campaign, and the needle speeds up.
+- **Jake's power:** the 3-turn charge is confirmed, but sources say +1 (2014) or +3 attack to corn creatures (probably scales with level or was changed).
+- **Max 4 copies** of one card in a deck. Gems also **expand how many cards you can carry**.
+- **Gold cards** = +50% stats (golden border). Rarity runs 1–5 stars; 5-star = "Algebraic Rare".
+- **Daily Dungeons of Doom** (a different landscape's cards each day) and a daily gift. Redeem codes existed (e.g. a free Pig and Cerebral Bloodstorm).
 
 ## 3. Collecting & progression (outside battles)
 - ✅ **Rarity:** Common → "Cool" → rarer tiers. Better cards come from **chests** and **crafting**.
-- ☑️ **Chests:** "Cool Chest" = **1 gem** for a random card; "Algebraic Chest" = **3 gems**, guaranteed rarer.
+- ✅ **Chests:** "Cool Chest" = opened with **coins** (one 2014 guide said 1 gem; later videos show coins); "Algebraic Chest" = **3 gems**, guaranteed rarer.
 - ✅ **Crafting:** combine **gold + cards you don't need** using recipes earned in battles.
 - ✅ **Currencies:** **gems** (premium, real money) and **gold** (from replaying missions and selling cards).
 - ✅ **Hearts:** each battle costs a heart; hearts refill over time; beating bosses raises the maximum; gems refill them.
