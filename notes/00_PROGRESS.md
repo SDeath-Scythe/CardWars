@@ -6,9 +6,9 @@ Length 11:44.93, 23.976 fps. Tracks: main audio, commentary audio, SDH PGS subti
 
 ## Steps
 - [x] Locate & download episode
-- [ ] Transcribe main audio (timestamped) -> notes/01_transcript.md
+- [x] Transcript complete -> notes/01_transcript.md
 - [x] SDH subtitles read in full (transcript complete)
 - [ ] Extract frames, catalogue each scene/card -> notes/02_scene_log.md
-- [ ] Transcribe commentary track -> notes/03_commentary.md
+- [x] Commentary transcribed + summarised -> notes/03_commentary.md
 - [ ] Write the full rules/mechanics guide -> CARD_WARS_GUIDE.md
 - [ ] Second full verification pass
