@@ -141,3 +141,26 @@ Timestamps are approximate to the second.
 - 8:05-8:08 Finn: "I gotta use the boy style room", runs off through the doorway.
 - 8:09-8:31 Dark hallway: BMO karate-chops Finn ("Beemo chop!"). BMO explains Jake gets super depressed if he loses
   and wouldn't talk to BMO for a month after BMO beat him. => BMO is (secretly) a Card Wars player who has BEATEN Jake.
+- 8:32-8:41 BMO: "Finn, you must take a dive." Finn: "Okay, I'll try. But I'm a Card Wars super Amadeus."
+  Jake's stretchy arm reaches into the hallway and yanks Finn back.
+- 8:42-8:46 Finn dragged back to the table, wrapped in Jake's arm.
+- 8:47-8:49 Finn steels himself ("Better make this look good").
+- 8:50-8:53 Finn's side now: blue castle, blue (converted) Maize Walker, purple pig, Cool Dog, cave rubble, Ancient
+  Scholar, schoolhouse. Finn: "Prepare for my ultimo-attack!"
+- 8:54-8:58 Jake's side: brown dirt again (no corn: pig ate it), silo, dome, a small orange humanoid (the WANDERING BALD
+  MAN), a dead tree, muddy puddle patches. Jake has 2 cards in hand + 1 card on the table.
+- 8:59-9:02 Finn thinking: get rid of the pig so Jake can reconstitute his cornfields.
+- 9:03-9:05 Overhead: Finn's board: castle, Spirit Tower, blue Maize Walker, pig, rubble, schoolhouse.
+- 9:06-9:08 The pig hops off the blue land / across toward Jake's side.
+- 9:09-9:14 Jake's side: corn sprouts visible in some strips, castle, volcano cone, barn, silo, dome; Jake sweating.
+  A bowl of snacks and the soda (lightning-bolt logo bottle) on his left.
+- 9:15-9:17 Finn: "No way! You've underestimated me and my pig all day."
+- 9:18-9:19 Overhead of centre: Finn's blue land meets Jake's BROWN MUDDY land (puddles, dead trees, yellow corn
+  strip at the far right). The tiny pig crosses into the mud. Tiny orange Bald Man on the mud.
+- 9:20-9:21 Close-up: purple pig faces the WANDERING BALD MAN (bald brown man in a loincloth). The Bald Man slaps the pig ->
+  floating text "-1 hp" (HIT POINTS / DAMAGE NUMBERS are a hidden mechanic shown on screen).
+- 9:24-9:27 The Bald Man swings; then the Bald Man is knocked down into the mud ("-2 hp" floats over him). (The pig
+  is still standing.)
+- 9:28-9:30 Jake holds up one card then slaps a card down onto his red deck/pile (full-res check: draw or discard?).
+- 9:31-9:33 Finn: "Please lose".
+- 9:34-9:35 Jake glaring ("No-o-o-o!").
