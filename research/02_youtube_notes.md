@@ -94,3 +94,30 @@ PHYSICAL CARD GAME (NOT the app; keep separate): R23lcSX9qPA Here Be Games; kf_h
 - GamerDad (via search snippet): "each turn you have five magic points to spend".
 - MAGIC VERDICT: flat **5 per turn** (Gamezebo, GamerDad, Swimming Bird, PP), boosted by cards/powers (Witch Way, Future Scholar,
   Finn/BMO powers, Brief Power cost reduction). Phonecats' "eight mana" fits that (boosted turns); "three drop" is just CCG slang.
+
+### Phonecats "Adventure Time Card Wars UPDATE FINALLY!" (Runi6NTPPys, Apr 5 2014): update 1.04 (Android got it first)
+- **Cool Chests can now be bought with COINS: 25,000 coins each.** (So at launch = 1 gem per Gamezebo; from 1.04 = coins. Both were right for their version.)
+- Card drop rates were raised. Inventory is limited ("13 card spaces available… until I hit max"). Gems expand it.
+- **Carnivals**: e.g. a "Blue Plains Carnival" makes that landscape's cards drop ~5× more often.
+- No multiplayer yet in April 2014 ("rumors… if this game is even going to get multiplayer"). It arrived in June 2014 (Deck Wars).
+- Crafting chains: e.g. Mama Spider needs Mint Snakes, which need Green Snakies.
+### Phonecats "Fionna & Cake Big Update #2" (BfBdrs3yl2E, Aug 2015)
+- Base game $4 ("four bucks"); **Fionna & Cake expansion $3** (official listing: "Play the FREE demo, or buy the Season Pass for full access, including updates all year long"). v1.5.0, June 2015.
+- F&C adds its own map ("Witch Garden" etc.), new enemies with huge HP (260), quests such as "defeat at least 10 creatures",
+  side quests (a mole guy's lost legs, one leg per match), the Treasure Cat, new cards (Banshee Princess 7/2: 4 dmg to opposing creature;
+  Furious Hen 6/24; Music Mallet heals a creature + adjacent 5; Auto Plucker: 5 dmg to the enemy hero when a creature in its lane dies; Brain Gooey sets enemies' attack to 0?).
+- **Cake's hero power gives extra magic**: "Cake's ability… get us up to six mana, seven" => base 5 confirmed.
+- Tournament **black card** example: costs 0 mana; deals 3 damage to the opposing hero for every creature you floop this turn.
+  Tournaments last days; he had 780 trophies. **Gold Dr. Death** = "one of the best cards in the game".
+- You can deliberately miss with the wheel (let it run out) to avoid killing the hero while farming creature kills/chests.
+
+### Swimming Bird Card Wars Kingdom pt.6 (cJLENh5ae58, Sep 2016)
+- The resource is called **ENERGY** in Kingdom ("it was magic at one point"). Attacks cost energy (e.g. King Fluff's 4-energy attack does 74).
+- **Status effects**: poison (% damage per turn), blind (miss next attack), attack down (X turns), slow, confused (drag attacks hit a
+  random target), shield, **haste** (attack twice; stacking extends the duration), block ("next drag attack will not yield a card").
+- **Landscapes have trade-offs** (single-target or area versions):
+  Blue Plains = +1 energy every turn but -10% floop meter every turn; NiceLands = heal at turn start but confused;
+  Useless Swamp = when attacked, blind + 3% poison the attacker, but drag attacks cost +1; Cornfield = attack boost (pt.1: "attacks x2").
+- **Dungeons** (unlocked mid-game): special battles that cost lots of hearts (one Marceline battle = 15 hearts); you can bring a helper/partner.
+- Leveling: feed creatures **"cake" pieces** of their own landscape (Corn Cake, etc.) + gold. Currencies: gold, gems (premium chest),
+  **wishbones** (standard chest), daily chest, mission rewards, inventory limit. Magic attacks vs drag attacks are separate stats. Hand size has a max.
