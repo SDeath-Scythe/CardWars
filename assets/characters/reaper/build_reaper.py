@@ -232,72 +232,46 @@ for row, z in (("U", -0.068), ("L", -0.083)):  # two curved rows of teeth
         p = HEAD + Vector((math.sin(a) * 0.036, -0.06 - math.cos(a) * 0.036, z))
         box(p, (0.008, 0.006, 0.013), M["bone"], f"SM_Reaper_Tooth{row}{k}", rot=(0, 0, -a), bevel=0.0015)
 
-# Hood DOWN: bunched cowl around the neck + empty hood hanging on the upper back (point drooping down)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.05, major_segments=40, minor_segments=14, location=(0, 0.015, 1.53))
-cowl = active(); cowl.name = "SM_Reaper_HoodCowl"; cowl.scale = (1.15, 1.0, 0.75)
-d = cowl.modifiers.new("Wrinkles", "DISPLACE"); t = bpy.data.textures.new("cowl_tex", "CLOUDS"); t.noise_scale = 0.05
-d.texture = t; d.strength = 0.025
-finish(cowl, M["cloth_dark"], sub=1)
-
-bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=1, location=(0, 0, 0))
-hood = active(); hood.name = "SM_Reaper_HoodDown"
-bm = bmesh.new(); bm.from_mesh(hood.data)
-bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > 0.45], context="VERTS")  # the face opening, now pointing up
-for v in bm.verts:
-    x, y, z = v.co
-    if z < -0.2:  # the hood's peak hangs down as a droopy point
-        k = (-0.2 - z)
-        x *= 1 - 0.55 * k; y *= 1 - 0.4 * k; z -= 0.9 * k * k
-    y = y * (0.45 if y < 0 else 0.6)  # flattened against the back
-    v.co = Vector((x * 0.22, y * 0.2, z * 0.22))
-bm.to_mesh(hood.data); bm.free()
-hood.location = (0, 0.33, 1.46)
-hood.rotation_euler = (math.radians(-28), 0, 0)  # opening tips forward toward the neck
-sol = hood.modifiers.new("Solidify", "SOLIDIFY"); sol.thickness = 0.016
-d = hood.modifiers.new("Wrinkles", "DISPLACE"); t = bpy.data.textures.new("hood_tex", "CLOUDS"); t.noise_scale = 0.06
-d.texture = t; d.strength = 0.02
-finish(hood, M["cloth_dark"], sub=2)
-
 # Neck / spine
 cyl_between(HEAD + Vector((0, 0.02, -0.12)), (0, 0.02, 1.5), 0.035, M["bone"], name="SM_Reaper_Neck")
 
 # Torso core + lamellar chest bands (tier-2 panel breaks)
-torso = cyl_between((0, 0, 1.02), (0, 0.01, 1.50), 0.17, M["cloth_dark"], r2=0.2, verts=24, name="SM_Reaper_Torso", sub=1)
-torso.scale = (1.15, 0.72, 1)
+torso = cyl_between((0, 0, 1.02), (0, 0.01, 1.50), 0.135, M["cloth_dark"], r2=0.165, verts=24, name="SM_Reaper_Torso", sub=1)
+torso.scale = (1.0, 0.68, 1)
 for k in range(6):
     z = 1.13 + k * 0.058
-    rr = 0.205 + 0.012 * math.sin(k * 0.9)
+    rr = 0.168 + 0.012 * math.sin(k * 0.9) - 0.012 * (k < 2)
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rr, depth=0.05, location=(0, 0.0, z))
-    band = active(); band.scale = (1.18, 0.76, 1)
+    band = active(); band.scale = (1.05, 0.72, 1)
     finish(band, M["steel"] if k % 2 == 0 else M["steel_edge"] if k == 5 else M["steel"], bevel=0.008, name=f"SM_Reaper_ChestBand{k}")
 # chest plate with engraved rim
-bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.2, location=(0, -0.07, 1.36))
+bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.165, location=(0, -0.055, 1.37))
 cp = active(); cp.scale = (1.0, 0.55, 0.85); finish(cp, M["steel"], sub=1, name="SM_Reaper_ChestPlate")
-box((0, -0.175, 1.37), (0.02, 0.02, 0.2), M["steel_edge"], "SM_Reaper_ChestRidge", bevel=0.006)
+box((0, -0.143, 1.38), (0.018, 0.018, 0.17), M["steel_edge"], "SM_Reaper_ChestRidge", bevel=0.006)
 for k in range(3):  # rune strip on the chest
-    box((-0.04 + k * 0.04, -0.168, 1.36), (0.008, 0.004, 0.05), M["rune"], f"SM_Reaper_ChestRune{k}")
+    box((-0.035 + k * 0.035, -0.138, 1.37), (0.008, 0.004, 0.05), M["rune"], f"SM_Reaper_ChestRune{k}")
 
 # Belt + buckle + hanging chain
-bpy.ops.mesh.primitive_torus_add(major_radius=0.235, minor_radius=0.03, location=(0, 0, 1.05))
-belt = active(); belt.scale = (1.12, 0.78, 0.9); finish(belt, M["leather"], name="SM_Reaper_Belt")
-bpy.ops.mesh.primitive_torus_add(major_radius=0.215, minor_radius=0.018, location=(0, 0, 0.98))
-belt2 = active(); belt2.scale = (1.12, 0.8, 0.9); finish(belt2, M["leather"], name="SM_Reaper_Belt2")
-box((0, -0.19, 1.05), (0.08, 0.025, 0.065), M["steel_edge"], "SM_Reaper_Buckle", bevel=0.006)
+bpy.ops.mesh.primitive_torus_add(major_radius=0.19, minor_radius=0.026, location=(0, 0, 1.05))
+belt = active(); belt.scale = (1.02, 0.74, 0.9); finish(belt, M["leather"], name="SM_Reaper_Belt")
+bpy.ops.mesh.primitive_torus_add(major_radius=0.18, minor_radius=0.016, location=(0, 0, 0.98))
+belt2 = active(); belt2.scale = (1.02, 0.76, 0.9); finish(belt2, M["leather"], name="SM_Reaper_Belt2")
+box((0, -0.148, 1.05), (0.07, 0.022, 0.06), M["steel_edge"], "SM_Reaper_Buckle", bevel=0.006)
 for k in range(9):
     a = k * 0.5
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.012, minor_radius=0.003, location=(0.12 + 0.01 * math.sin(k), -0.17, 1.02 - k * 0.022),
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.012, minor_radius=0.003, location=(0.1 + 0.01 * math.sin(k), -0.135, 1.02 - k * 0.022),
                                      rotation=(0, (k % 2) * math.pi / 2, 0))
     finish(active(), M["steel_edge"], name=f"SM_Reaper_Chain{k}")
 
 # Pauldrons: stacked plates + spikes (big silhouette read)
 for sx in (-1, 1):
-    base = Vector((0.27 * sx, 0.0, 1.47))
+    base = Vector((0.225 * sx, 0.0, 1.47))
     for k in range(3):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.13 - k * 0.012,
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.11 - k * 0.01,
                                              location=base + Vector((0.025 * sx * k, 0, -0.045 * k)))
         p = active(); p.scale = (1.15, 1.0, 0.55)
         finish(p, M["steel"], sub=1, name=f"SM_Reaper_Pauldron{k}")
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.13 - k * 0.012, minor_radius=0.006,
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.11 - k * 0.01, minor_radius=0.006,
                                          location=base + Vector((0.025 * sx * k, 0, -0.045 * k - 0.005)))
         e = active(); e.scale = (1.15, 1.0, 1); finish(e, M["steel_edge"], name=f"SM_Reaper_PauldronEdge{k}")
     for k in range(4):  # spikes
@@ -307,19 +281,19 @@ for sx in (-1, 1):
                     name="SM_Reaper_Spike")
 
 # Arms (right arm holds the scythe in front, left arm low at the side)
-R_SH, R_EL, R_WR = Vector((-0.3, 0.0, 1.42)), Vector((-0.4, -0.12, 1.17)), Vector((-0.33, -0.3, 1.06))
-L_SH, L_EL, L_WR = Vector((0.3, 0.0, 1.42)), Vector((0.37, 0.03, 1.13)), Vector((0.36, -0.04, 0.88))
+R_SH, R_EL, R_WR = Vector((-0.25, 0.0, 1.42)), Vector((-0.34, -0.12, 1.17)), Vector((-0.3, -0.3, 1.06))
+L_SH, L_EL, L_WR = Vector((0.25, 0.0, 1.42)), Vector((0.31, 0.03, 1.13)), Vector((0.3, -0.04, 0.88))
 for sh, el, wr, side in ((R_SH, R_EL, R_WR, "R"), (L_SH, L_EL, L_WR, "L")):
-    cyl_between(sh, el, 0.06, M["cloth_dark"], r2=0.05, name=f"SM_Reaper_UpperArm_{side}", sub=1)
+    cyl_between(sh, el, 0.048, M["cloth_dark"], r2=0.04, name=f"SM_Reaper_UpperArm_{side}", sub=1)
     cyl_between(el, wr, 0.045, M["cloth_dark"], r2=0.035, name=f"SM_Reaper_Forearm_{side}", sub=1)
-    sphere(el, 0.06, (1, 1, 1), M["steel"], f"SM_Reaper_Elbow_{side}", sub=1)
+    sphere(el, 0.05, (1, 1, 1), M["steel"], f"SM_Reaper_Elbow_{side}", sub=1)
     # bracer with glowing runes
     mid = el.lerp(wr, 0.55)
-    br = cyl_between(el.lerp(wr, 0.25), el.lerp(wr, 0.92), 0.058, M["steel"], r2=0.05, verts=16, name=f"SM_Reaper_Bracer_{side}", bevel=0.006)
+    br = cyl_between(el.lerp(wr, 0.25), el.lerp(wr, 0.92), 0.048, M["steel"], r2=0.042, verts=16, name=f"SM_Reaper_Bracer_{side}", bevel=0.006)
     d = (wr - el).normalized()
     side_v = d.cross(Vector((0, 0, 1))).normalized()
     for k in range(3):
-        p = el.lerp(wr, 0.4 + k * 0.15) - side_v * 0.058 * (1 if side == "R" else -1) + Vector((0, -0.01, 0))
+        p = el.lerp(wr, 0.4 + k * 0.15) - side_v * 0.048 * (1 if side == "R" else -1) + Vector((0, -0.01, 0))
         box(p, (0.012, 0.012, 0.025), M["rune"], f"SM_Reaper_BracerRune_{side}{k}")
     # bony hand: palm + 4 curled two-segment fingers + thumb
     hand_dir = d
@@ -336,22 +310,25 @@ for sh, el, wr, side in ((R_SH, R_EL, R_WR, "R"), (L_SH, L_EL, L_WR, "L")):
 
 # Legs + armoured boots (mostly hidden by the robe, visible at the hem)
 for sx in (-1, 1):
-    hip, knee, ankle = Vector((0.11 * sx, 0, 0.95)), Vector((0.13 * sx, -0.04, 0.5)), Vector((0.14 * sx, 0.0, 0.1))
-    cyl_between(hip, knee, 0.075, M["cloth_dark"], r2=0.06, name="SM_Reaper_Thigh", sub=1)
-    cyl_between(knee, ankle, 0.06, M["steel"], r2=0.05, name="SM_Reaper_Greave", bevel=0.006)
+    hip, knee, ankle = Vector((0.09 * sx, 0, 0.95)), Vector((0.105 * sx, -0.04, 0.5)), Vector((0.115 * sx, 0.0, 0.1))
+    cyl_between(hip, knee, 0.062, M["cloth_dark"], r2=0.05, name="SM_Reaper_Thigh", sub=1)
+    cyl_between(knee, ankle, 0.05, M["steel"], r2=0.042, name="SM_Reaper_Greave", bevel=0.006)
     sphere(knee + Vector((0, -0.04, 0)), 0.06, (1, 0.8, 1.1), M["steel_edge"], "SM_Reaper_Knee", sub=1)
-    b = box(ankle + Vector((0, -0.07, -0.05)), (0.11, 0.24, 0.1), M["steel"], "SM_Reaper_Boot", bevel=0.03)
+    b = box(ankle + Vector((0, -0.07, -0.05)), (0.09, 0.22, 0.09), M["steel"], "SM_Reaper_Boot", bevel=0.03)
 
 # Robe skirt (front/sides) + flowing back cloak, both tattered
-tattered("SM_Reaper_Robe", 1.06, 0.05, 0.24, 0.42, 0, 2 * math.pi, 56, 22, 0.55, M["cloth"],
+tattered("SM_Reaper_Robe", 1.06, 0.05, 0.195, 0.34, 0, 2 * math.pi, 56, 22, 0.55, M["cloth"],
          depth_y=0.72, wind=0.18, folds=0.05, seed=3, closed=True)
-tattered("SM_Reaper_Cloak", 1.52, 0.02, 0.31, 0.62, math.radians(-15), math.radians(195), 60, 26, 0.45, M["cloth_dark"],
+tattered("SM_Reaper_Cloak", 1.52, 0.02, 0.255, 0.55, math.radians(-15), math.radians(195), 60, 26, 0.45, M["cloth_dark"],
          depth_y=0.85, wind=0.55, folds=0.06, seed=11, hunch=0.03)
 # ================================================================ SCYTHE (crescent axe-scythe)
 SCY = bpy.data.collections.new("CHAR_GraveReaper_Scythe"); CHAR.children.link(SCY)
 shaft_bot = Vector((-0.05, -0.2, 0.86))
 shaft_top = Vector((-0.88, -0.44, 1.32))
 grip = R_WR + (R_WR - R_EL).normalized() * 0.05
+_d = (shaft_top - shaft_bot).normalized()  # slide the shaft so it passes through the grip
+_off = grip - (shaft_bot + _d * (grip - shaft_bot).dot(_d))
+shaft_bot = shaft_bot + _off; shaft_top = shaft_top + _off
 cyl_between(shaft_bot, shaft_top, 0.022, M["wood"], verts=12, name="SM_Scythe_Shaft")
 for k in range(9):  # leather wraps
     p = shaft_bot.lerp(shaft_top, 0.12 + k * 0.035)
@@ -452,7 +429,7 @@ def wisp(start, length, turns, radius, seed, name, thick=0.012):
 
 
 wisp_spots = [
-    (Vector((-0.3, 0.02, 1.5)), 0.35, 0.8, 0.05), (Vector((0.3, 0.02, 1.5)), 0.4, 0.9, 0.05),
+    (Vector((-0.25, 0.02, 1.5)), 0.35, 0.8, 0.05), (Vector((0.25, 0.02, 1.5)), 0.4, 0.9, 0.05),
     (Vector((-0.38, -0.1, 1.15)), 0.25, 0.6, 0.04), (Vector((0.38, 0.0, 1.0)), 0.3, 0.7, 0.05),
     (Vector((0.42, 0.05, 0.7)), 0.35, 0.6, 0.06), (Vector((-1.1, -0.5, 0.75)), 0.55, 1.0, 0.07),
     (Vector((-1.2, -0.52, 0.45)), 0.5, 0.9, 0.06),     (Vector((0.15, 0.25, 1.55)), 0.45, 1.1, 0.07),
