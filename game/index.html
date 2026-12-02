@@ -2,618 +2,655 @@
 <title>Lane Rumble Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a playable dark-fantasy card battle
-   IDEA a graveyard card table: 3D duel stage above, lanes like grave plots below
-   PICTURE the live 3D stage with both heroes animating, then the 4-lane board
-   COLOUR night teal ground, bone ink, spectral cyan accent, ember red for the enemy
+/* VOICE occasion: a playable 3D card battler
+   IDEA a card table in a graveyard: your lanes near you, the enemy's across, the enemy hero looming behind them
+   PICTURE the full-screen 3D table; HUD sits on its edges like the original mobile layout
+   COLOUR night teal, bone ink, spectral blue (you) vs ember red (enemy), gold for actions
    TYPE Pirata One display + Nunito text
-   LAYOUT stage band on top, board in the middle, hand + HUD at the bottom; stacks tighter on phones */
-:root{color-scheme:dark;--bg:#0b161b;--panel:#12232a;--panel2:#183039;--ink:#ece4d2;--sub:#9fb3b8;--cy:#45c1ff;--red:#ff5a48;--gold:#ffd166;--line:#2a4550}
+   LAYOUT one screen: portraits top corners, counters bottom-left, hand bottom-centre, magic + BATTLE bottom-right */
+:root{color-scheme:dark;--ink:#efe7d6;--sub:#a8bcc1;--cy:#4ab8ff;--red:#ff5a48;--gold:#ffd166;--panel:rgba(9,20,24,.86);--line:#2c4a55}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1100px;margin:0 auto;padding:10px max(3vw,12px,env(safe-area-inset-left,0px)) 16px max(3vw,12px,env(safe-area-inset-right,0px))}
-h1{font:400 30px/1 "Pirata One",serif;margin:4px 0 8px;letter-spacing:.01em}
-.stage{position:relative;height:clamp(220px,34vh,360px);border-radius:14px;overflow:hidden;background:#0e2027;border:1px solid var(--line)}
-.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-weight:700}
-.heroTag{position:absolute;top:10px;padding:6px 10px;border-radius:10px;background:rgba(6,14,17,.72);font-weight:800;display:flex;gap:10px;align-items:center}
-.heroTag.me{left:10px}.heroTag.cpu{right:10px}
-.hp{font:400 26px/1 "Pirata One",serif}
-.me .hp{color:var(--cy)}.cpu .hp{color:var(--red)}
-.chg{font-size:12px;color:var(--sub)}
-.chg.ready{color:var(--gold)}
-.banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(26px,5vw,44px)/1 "Pirata One",serif;color:var(--gold);text-shadow:0 2px 12px #000;pointer-events:none;opacity:0;transition:opacity .25s}
-.banner.on{opacity:1}
-.board{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.lane{border-radius:12px;min-height:118px;padding:6px;position:relative;border:2px solid transparent;display:flex;flex-direction:column;gap:4px}
-.lane .land{font-size:11px;font-weight:800;opacity:.85;display:flex;justify-content:space-between}
-.lane.target{border-color:var(--gold);cursor:pointer;box-shadow:0 0 0 3px rgba(255,209,102,.18) inset}
-.l-gourd{background:linear-gradient(#2a2412,#1b1a10)}.l-snow{background:linear-gradient(#14303f,#10222c)}
-.l-fizz{background:linear-gradient(#0f2e2b,#0c201e)}.l-grumble{background:linear-gradient(#2e2618,#1e1a12)}
-.divider{grid-column:1/-1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px);margin:2px 0}
-.unit{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 6px;flex:1;display:flex;flex-direction:column;gap:2px;position:relative;transition:transform .15s}
-.unit.exh{opacity:.55;transform:rotate(-3deg)}
-.unit.cpuU{border-color:#5b2a26}
-.unit .nm{font-weight:900;font-size:12.5px;line-height:1.1}
-.unit .st{display:flex;justify-content:space-between;font-weight:900}
-.atk{color:#ff8a6a}.def{color:#7fe0a6}
-.unit .tx{font-size:11px;color:var(--sub);line-height:1.2}
-.unit .btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}
-.unit.target{outline:2px solid var(--gold);cursor:pointer}
-.bld{font-size:11px;background:#2a2016;border:1px dashed #6b5636;border-radius:7px;padding:2px 5px;color:#e8cf9a}
-.tag{font-size:10px;font-weight:900;padding:1px 5px;border-radius:6px;background:#0a1418;color:var(--gold)}
-button{font:800 13px Nunito,sans-serif;color:var(--ink);background:#1f3c47;border:1px solid #3b6372;border-radius:9px;padding:7px 10px;cursor:pointer;min-height:36px}
-button:hover:not(:disabled){background:#28505e}
-button:disabled{opacity:.4;cursor:default}
-button.mini{min-height:26px;padding:2px 7px;font-size:11px;border-radius:7px}
-button.go{background:#c2410c;border-color:#f97316;font-size:15px;padding:9px 16px}
-.hud{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
-.res{display:flex;gap:14px;align-items:center;font-weight:900}
-.orb{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(#5b8cff,#2a3d9e);font:400 22px/1 "Pirata One",serif}
-.mom{display:flex;gap:3px;align-items:center}
-.mom i{display:block;width:9px;height:18px;border-radius:3px;background:#22343a}
-.mom i.on{background:var(--gold)}
-.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.hand{margin-top:10px;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.card{flex:0 0 132px;scroll-snap-align:start;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:7px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:150px}
-.card:hover{border-color:#4f7d8c}
-.card.sel{border-color:var(--gold);transform:translateY(-4px)}
-.card.no{opacity:.45}
-.card .top{display:flex;justify-content:space-between;align-items:center}
-.cost{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#3048c4;font-weight:900}
-.realm{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px}
-.r-gourd{background:#6b4a10;color:#ffd38a}.r-snow{background:#1b4a66;color:#bfe6ff}.r-prism{background:#4a2a66;color:#e6c6ff}
-.r-fizz{background:#0f5048;color:#a6fff0}.r-grumble{background:#5a4626;color:#f1dcae}
-.card .nm{font-weight:900;font-size:13px;line-height:1.15}
-.card .tp{font-size:10.5px;color:var(--sub)}
-.card .tx{font-size:11.5px;color:#c9d6d9;line-height:1.25;flex:1}
-.log{margin-top:10px;background:#0a1418;border:1px solid var(--line);border-radius:12px;padding:8px 10px;height:120px;overflow:auto;font-size:13px;color:var(--sub)}
-.log b{color:var(--ink)}
-.help{font-size:13px;color:var(--sub);margin-top:8px}
-dialog{border:1px solid #3b6372;border-radius:16px;background:#0f2128;color:var(--ink);padding:16px;width:min(560px,94vw)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.clashHead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}
-.clashHead .vs{font:400 28px/1 "Pirata One",serif;color:var(--gold)}
-.clashHead .who{font-weight:900}
-.stances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.stances button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.stances small{font-weight:600;color:var(--sub);font-size:11px}
-.momRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.result{margin-top:12px;font-weight:800;min-height:24px}
-.float{position:fixed;font:400 28px/1 "Pirata One",serif;pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 6px #000;z-index:20}
-@keyframes up{to{transform:translateY(-40px);opacity:0}}
-@media (max-width:640px){.hud{grid-template-columns:minmax(0,1fr)}.actions{justify-content:flex-start}.lane{min-height:104px}.unit .tx{display:none}h1{font-size:24px}}
-@media (prefers-reduced-motion:reduce){.float{animation:none}}
+html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--ink);font:14px/1.35 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;inset:0;pointer-events:none}
+.hud>*{pointer-events:auto}
+.port{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;min-width:220px}
+.port.me{left:max(10px,env(safe-area-inset-left,0px))}.port.cpu{right:max(10px,env(safe-area-inset-right,0px));flex-direction:row-reverse;padding:8px 8px 8px 12px}
+.face{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:400 30px/1 "Pirata One",serif;position:relative;cursor:pointer;border:2px solid transparent}
+.me .face{background:radial-gradient(#1e3d73,#0c1830);color:#9fd2ff}.cpu .face{background:radial-gradient(#6b1f17,#2a0c09);color:#ffb09f;cursor:default}
+.face.ready{border-color:var(--gold);box-shadow:0 0 14px rgba(255,209,102,.7);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 22px rgba(255,209,102,1)}}
+.pinfo{display:flex;flex-direction:column;gap:3px;flex:1}
+.cpu .pinfo{align-items:flex-end}
+.pname{font-weight:900;font-size:14px}
+.hpbar{width:150px;height:12px;border-radius:6px;background:#0a1418;overflow:hidden;border:1px solid #31525c}
+.hpbar i{display:block;height:100%;transition:width .4s}
+.me .hpbar i{background:linear-gradient(90deg,#2a7bff,#5cc6ff)}.cpu .hpbar i{background:linear-gradient(90deg,#ff7a48,#ff3a2a);margin-left:auto}
+.prow{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub)}
+.shield{font:400 22px/1 "Pirata One",serif;color:var(--ink)}
+.turns{font-weight:900;font-size:11px;padding:1px 6px;border-radius:6px;background:#132a31}
+.turns.r{background:var(--gold);color:#1d1400}
+.counters{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto auto;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.cnt{display:flex;align-items:center;gap:6px;font-weight:900;font-size:15px;min-width:56px}
+.cnt svg{width:20px;height:20px}
+.handWrap{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:flex-end;max-width:calc(100vw - 360px)}
+.card{width:96px;height:136px;flex:0 0 auto;border-radius:10px;background:#162a31;border:2px solid #355966;overflow:hidden;cursor:grab;position:relative;transition:transform .12s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-10px)}
+.card.sel{transform:translateY(-16px);border-color:var(--gold);box-shadow:0 0 12px rgba(255,209,102,.6)}
+.card.no{filter:grayscale(.7) brightness(.6)}
+.card img{width:100%;height:62px;object-fit:cover;display:block}
+.card .cost{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#3048c4;border:2px solid #9fb3ff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.card .nm{font-weight:900;font-size:11px;line-height:1.1;padding:3px 5px 0}
+.card .tx{font-size:9.5px;line-height:1.15;color:#c4d3d6;padding:2px 5px;flex:1;overflow:hidden}
+.card .st{display:flex;justify-content:space-between;padding:0 5px 4px;font-weight:900;font-size:12px}
+.atk{color:#ff9a7a}.def{color:#7fe0a6}
+.card.land{cursor:pointer}
+.right{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.magic{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.orb{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fa8ff,#3a3fd1 60%,#1d1f74);display:grid;place-items:center;font:400 34px/1 "Pirata One",serif;box-shadow:0 0 16px rgba(110,130,255,.5)}
+.mom{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--sub);font-weight:800}
+.momb{display:flex;gap:2px}.momb i{width:8px;height:16px;border-radius:2px;background:#20343a}.momb i.on{background:var(--gold)}
+.battle{font:400 30px/1 "Pirata One",serif;color:#fff;background:linear-gradient(#2fbf55,#178a36);border:2px solid #8ff0a8;border-radius:16px;padding:10px 26px;cursor:pointer;box-shadow:0 4px 0 #0c5a22;letter-spacing:.02em}
+.battle:disabled{filter:grayscale(1) brightness(.55);cursor:default}
+.gear{position:absolute;top:calc(84px + env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));font-weight:900;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+.menu{position:absolute;top:calc(120px + env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;font-weight:800}
+.lbl{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.lbl .a{font:400 22px/1 "Pirata One",serif;color:#ffb08f;text-shadow:0 2px 3px #000}
+.lbl .hb{width:70px;height:9px;background:#0b1316;border:1px solid #000;border-radius:5px;overflow:hidden}
+.lbl .hb i{display:block;height:100%;background:linear-gradient(90deg,#3fd47a,#9bf0b5)}
+.lbl .hv{font-size:11px;font-weight:900;text-shadow:0 1px 2px #000}
+.lbl .tg{font-size:10px;font-weight:900;color:var(--gold);text-shadow:0 1px 2px #000}
+.floop{position:absolute;transform:translate(-50%,0);font:400 18px/1 "Pirata One",serif;color:#eaffef;background:linear-gradient(#3fcf6a,#1d8f3e);border:2px solid #a9f5be;border-radius:10px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 #0d5a24}
+.floop:disabled{filter:grayscale(1) brightness(.5);cursor:default}
+.banner{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) scale(.9);font:400 clamp(34px,7vw,64px)/1 "Pirata One",serif;color:var(--gold);text-shadow:0 3px 0 #5a3a00,0 0 24px rgba(0,0,0,.8);pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
+.banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(158px + env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:800;max-width:90vw;text-align:center;pointer-events:none}
+.preview{position:absolute;left:max(14px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:200px;border-radius:14px;background:#13262c;border:2px solid var(--gold);overflow:hidden;pointer-events:none}
+.preview img{width:100%;display:block}
+.preview .b{padding:8px 10px}
+.preview .nm{font:400 24px/1 "Pirata One",serif}
+.preview .tp{font-size:12px;color:var(--sub);margin:3px 0 6px}
+.clash{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,94vw);background:rgba(8,18,22,.94);border:2px solid #3e6b79;border-radius:18px;padding:12px 14px}
+.clash .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;gap:8px}
+.clash .vs b{font:400 30px/1 "Pirata One",serif;color:var(--gold)}
+.clash .who{font-weight:900}
+.clash .role{text-align:center;font-weight:800;margin:6px 0}
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st3 button{min-height:62px;border-radius:12px;border:2px solid #4a7d8c;background:#173039;color:var(--ink);font:400 22px/1 "Pirata One",serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.st3 button small{font:700 10.5px/1.1 Nunito,sans-serif;color:var(--sub)}
+.st3 button:disabled{opacity:.35}
+.st3 button.pick{border-color:var(--gold);opacity:1}
+.mrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.mrow button,.btn{font:800 12px Nunito,sans-serif;border-radius:9px;border:1px solid #4a7d8c;background:#1c3a44;color:var(--ink);padding:6px 10px;cursor:pointer}
+.mrow button:disabled{opacity:.35}
+.res{text-align:center;font-weight:900;margin-top:8px;min-height:20px}
+.dmg{position:absolute;font:400 34px/1 "Pirata One",serif;pointer-events:none;text-shadow:0 2px 0 #000;animation:up 1.1s ease-out forwards}
+@keyframes up{0%{transform:translate(-50%,0) scale(1.3)}100%{transform:translate(-50%,-60px) scale(1);opacity:0}}
+.ghost{position:fixed;pointer-events:none;opacity:.9;transform:translate(-50%,-60%) rotate(-4deg);z-index:9}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:10}
+.modal .box{background:#0f2128;border:2px solid #3e6b79;border-radius:18px;padding:20px;width:min(420px,92vw);text-align:center}
+.modal h2{font:400 44px/1 "Pirata One",serif;margin:0 0 8px;color:var(--gold)}
+.loot{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.chest{width:70px;height:60px;border-radius:10px;background:linear-gradient(#a8742f,#6b4519);border:2px solid #e7b866;display:grid;place-items:center;font-weight:900;cursor:pointer}
+.chest.open{background:#1f3a44;border-color:#4a7d8c;cursor:default;font-size:12px}
+.loading{position:fixed;inset:0;display:grid;place-items:center;background:#071014;font:400 30px/1 "Pirata One",serif;z-index:11}
+[hidden]{display:none!important}
+@media (max-width:760px){.port{min-width:0;padding:6px}.hpbar{width:90px}.face{width:42px;height:42px;font-size:24px}.handWrap{max-width:100vw;bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow-x:auto;padding:0 10px}.card{width:80px;height:118px}.card img{height:50px}.hint{bottom:calc(220px + env(safe-area-inset-bottom,0px))}.counters{grid-template-columns:auto;padding:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.cnt{font-size:13px;min-width:0}.orb{width:44px;height:44px;font-size:26px}.battle{font-size:24px;padding:8px 18px}.preview{width:150px}}
 </style>
 
-<div class="wrap">
-  <h1>Lane Rumble: Grave Reaper</h1>
-  <div class="stage" id="stage">
-    <div class="loading" id="loading">Summoning the reaper… <span id="pct">0%</span></div>
-    <div class="heroTag me"><div><div>Grave Reaper</div><div class="chg" id="myChg"></div></div><span class="hp" id="myHp">30</span></div>
-    <div class="heroTag cpu"><span class="hp" id="cpuHp">30</span><div><div>Ember Wraith</div><div class="chg" id="cpuChg"></div></div></div>
-    <div class="banner" id="banner"></div>
+<canvas id="c"></canvas>
+<div class="loading" id="loading">Setting the table… <span id="pct"></span></div>
+<div class="hud" id="hud">
+  <div class="port me"><div class="face" id="myFace" title="Hero power">GR</div><div class="pinfo"><div class="pname">Grave Reaper</div><div class="hpbar"><i id="myHpB" style="width:100%"></i></div><div class="prow"><span class="shield" id="myHp">30</span><span class="turns" id="myTurns">3 TURNS</span><span id="myPw">Soul Harvest</span></div></div></div>
+  <div class="port cpu"><div class="face">EW</div><div class="pinfo"><div class="pname">Ember Wraith</div><div class="hpbar"><i id="cpuHpB" style="width:100%"></i></div><div class="prow"><span>Ember Surge</span><span class="turns" id="cpuTurns">3 TURNS</span><span class="shield" id="cpuHp">30</span></div></div></div>
+  <button class="gear" id="gear">Settings</button>
+  <div class="menu" id="menu" hidden>
+    <label><input type="checkbox" id="optClassic"> Classic magic (5 every turn)</label>
+    <label><input type="checkbox" id="optQuick"> Quick fights (auto stances)</label>
+    <button class="btn" id="optRestart">Restart duel</button>
   </div>
-  <div class="board" id="board"></div>
-  <div class="hud">
-    <div class="res"><span class="orb" id="magic">3</span><div><div style="font-size:12px;color:var(--sub)">Momentum</div><div class="mom" id="mom"></div></div></div>
-    <div class="help" id="hint">Pick a card from your hand, then a glowing lane.</div>
-    <div class="actions">
-      <button id="btnPower">Soul Harvest</button>
-      <button id="btnHype" title="10 Momentum: all your creatures +2/+2 this turn">Hype (10)</button>
-      <button id="btnSwap" title="Once per turn: discard a selected card, draw one">Swap</button>
-      <label style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px"><input type="checkbox" id="quick"> Quick fights</label>
-      <button class="go" id="btnBattle">Rumble!</button>
-    </div>
+  <div class="counters" title="Chests, coins, deck, discard">
+    <div class="cnt" title="Chests won this duel"><svg viewBox="0 0 20 20"><rect x="2" y="7" width="16" height="10" rx="2" fill="#a8742f" stroke="#e7b866"/><path d="M2 9 Q10 1 18 9" fill="#c48a3a" stroke="#e7b866"/></svg><span id="cChest">0</span></div>
+    <div class="cnt" title="Coins"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#e8b530" stroke="#fff1a8"/><text x="10" y="14" font-size="10" text-anchor="middle" fill="#7a5200" font-weight="900">C</text></svg><span id="cCoin">0</span></div>
+    <div class="cnt" title="Cards left in deck"><svg viewBox="0 0 20 20"><rect x="4" y="2" width="12" height="16" rx="2" fill="#b3412f" stroke="#ffb4a1"/></svg><span id="cDeck">0</span></div>
+    <div class="cnt" title="Discard pile"><svg viewBox="0 0 20 20"><rect x="4" y="2" width="12" height="16" rx="2" fill="#2f5bb3" stroke="#a1c4ff"/></svg><span id="cDisc">0</span></div>
   </div>
-  <div class="hand" id="hand"></div>
-  <div class="log" id="log"></div>
-  <p class="help">Rules in short: magic grows 3→10, you draw 1 a turn. Creatures go on matching lands (Prism anywhere). Floop = pay magic and exhaust a creature for its ability (exhausted creatures skip the Rumble). In the Rumble each ready creature hits the lane in front; creature vs creature is a Stance Clash. Win clashes and kills to build Momentum. First to 0 HP loses.</p>
+  <div class="handWrap" id="hand"></div>
+  <div class="right">
+    <div class="magic"><div class="mom">Momentum<div class="momb" id="momb"></div><button class="btn" id="btnHype" title="Spend 10: your creatures +2/+2 this turn">Hype (10)</button></div><div class="orb" id="orb">5</div></div>
+    <button class="battle" id="btnBattle">BATTLE!</button>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="banner" id="banner"></div>
+  <div class="preview" id="preview" hidden></div>
+  <div class="clash" id="clash" hidden>
+    <div class="vs"><div><div class="who" id="kA"></div><div id="kAs"></div></div><b>VS</b><div><div class="who" id="kD"></div><div id="kDs"></div></div></div>
+    <div class="role" id="kRole"></div>
+    <div class="st3" id="kSt"></div>
+    <div class="mrow" id="kMom"></div>
+    <div class="res" id="kRes"></div>
+    <div class="mrow"><button id="kSwitch" hidden>Switch-up (4 Momentum)</button><button id="kOk" hidden>Continue</button></div>
+  </div>
+  <div id="labels"></div>
 </div>
-
-<dialog id="clash">
-  <div class="clashHead"><div><div class="who" id="cA"></div><div id="cAs"></div></div><div class="vs">VS</div><div><div class="who" id="cD"></div><div id="cDs"></div></div></div>
-  <div id="cRole" style="margin-top:10px;font-weight:800;text-align:center"></div>
-  <div class="stances" id="cStances"></div>
-  <div class="momRow" id="cMom"></div>
-  <div class="result" id="cRes"></div>
-  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px"><button id="cSwitch" hidden>Switch-up (4)</button><button id="cOk" hidden>Continue</button></div>
-</dialog>
-<dialog id="over"><h2 id="overT" style="font:400 36px/1 'Pirata One',serif;margin:0 0 8px"></h2><p id="overP"></p><button id="again">Play again</button></dialog>
+<div class="modal" id="over" hidden><div class="box"><h2 id="overT"></h2><p id="overP"></p><div class="loot" id="loot"></div><button class="btn" id="again">Play again</button></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const rnd = (n) => Math.floor(Math.random() * n);
 
-// ======================================================================= 3D STAGE
-const stageEl = document.getElementById("stage");
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
-stageEl.prepend(renderer.domElement);
-const scene3 = new THREE.Scene();
-scene3.background = new THREE.Color(0x0e2027); scene3.fog = new THREE.Fog(0x0e2027, 6, 16);
-const cam = new THREE.PerspectiveCamera(38, 2, 0.1, 50);
-cam.position.set(0, 1.45, 4.5); cam.lookAt(0, 1.05, 0);
-scene3.add(new THREE.HemisphereLight(0x9fc4d0, 0x1a1a14, 1.1));
-const key = new THREE.DirectionalLight(0xc8dde4, 1.6); key.position.set(-3, 5, 4); scene3.add(key);
-const rimB = new THREE.PointLight(0x45c1ff, 6, 6); rimB.position.set(-1.8, 1.8, -1); scene3.add(rimB);
-const rimR = new THREE.PointLight(0xff5a48, 6, 6); rimR.position.set(1.8, 1.8, -1); scene3.add(rimR);
-const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshStandardMaterial({ color: 0x1d2a26, roughness: 1 }));
-ground.rotation.x = -Math.PI / 2; scene3.add(ground);
-const stoneM = new THREE.MeshStandardMaterial({ color: 0x46504d, roughness: 0.95 });
-[[-3.4, -2.2, .2], [-2.4, -3.5, -.2], [2.6, -2.6, .25], [3.6, -1.6, -.3], [0.5, -4.2, .1], [-0.9, -3.0, -.15]].forEach(([x, z, r]) => {
-  const g = new THREE.Group();
-  const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .7, .14), stoneM); b.position.y = .35; g.add(b);
-  const t = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .14, 20, 1, false, 0, Math.PI), stoneM);
-  t.rotation.set(Math.PI / 2, 0, Math.PI / 2); t.position.y = .7; g.add(t);
-  g.position.set(x, 0, z); g.rotation.y = r; scene3.add(g);
-});
-const heroes = {};   // side -> {root, mixer, actions, current}
-function resize() { const w = stageEl.clientWidth, h = stageEl.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; const narrow = w < 520; cam.position.set(0, narrow ? 1.25 : 1.45, narrow ? 7.6 : 4.5); cam.lookAt(0, narrow ? 1.0 : 1.05, 0); cam.updateProjectionMatrix(); }
-new ResizeObserver(resize).observe(stageEl); resize();
-
-const loader = new GLTFLoader();
-// Load reaper.glb; where .glb can't be served, fall back to a base64 text copy of the same file.
-async function fetchModel() {
-  const pct = document.getElementById("pct");
-  async function grab(url) {
-    const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status);
-    const reader = r.body.getReader(); const chunks = []; let got = 0;
-    for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; pct.textContent = (got / 1e6).toFixed(1) + " MB"; }
-    const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
-  }
-  try { return (await grab("reaper.glb")).buffer; }
-  catch (e) {
-    const txt = new TextDecoder().decode(await grab("reaper.glb.b64.txt"));
-    const bin = atob(txt.trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer;
-  }
-}
-fetchModel().then(buf => new Promise((res, rej) => loader.parse(buf, "", res, rej))).then((gltf) => {
-  document.getElementById("loading").remove();
-  for (const side of ["me", "cpu"]) {
-    const root = side === "me" ? gltf.scene : SkeletonUtils.clone(gltf.scene);
-    if (side === "cpu") {   // the enemy wears the same bones, tinted ember red
-      root.traverse(o => {
-        if (o.isMesh) {
-          o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
-          (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
-            if (m.emissive && m.emissiveIntensity > 0 && m.emissive.getHSL({}).l > .05) m.emissive.setHex(0xff4a2a);
-            if (m.color) m.color.lerp(new THREE.Color(0x5a1f18), .25);
-          });
-        }
-      });
-    }
-    root.position.set(side === "me" ? -1.25 : 1.25, 0, 0);
-    root.rotation.y = side === "me" ? 0.9 : -0.9;   // face each other
-    scene3.add(root);
-    const mixer = new THREE.AnimationMixer(root);
-    const actions = {};
-    gltf.animations.forEach(c => { actions[c.name] = mixer.clipAction(c); });
-    actions.Death.setLoop(THREE.LoopOnce); actions.Death.clampWhenFinished = true;
-    ["Attack", "Hit"].forEach(n => { actions[n].setLoop(THREE.LoopOnce); actions[n].clampWhenFinished = false; });
-    actions.Idle.play();
-    mixer.addEventListener("finished", e => { if (e.action !== actions.Death) fade(side, "Idle"); });
-    heroes[side] = { root, mixer, actions, current: actions.Idle, head: root.getObjectByName("head"), auras: makeAura(side) };
-  }
-}).catch((err) => { const l = document.getElementById("loading"); if (l) l.textContent = "Couldn't load the reaper model (" + err.message + "). The card game still works below."; });
-
-// ---- burning skull aura: dark smoke with glowing flame edges, rising off the head (billboards, animated FBM)
-const AURA_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const AURA_FS = `uniform float t; uniform vec3 glow; uniform float seed; uniform float alpha; varying vec2 vUv;
-float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0., a = .5; for (int k = 0; k < 5; k++){ v += a * n(p); p *= 2.03; a *= .5; } return v; }
-void main(){
-  vec2 uv = vUv;
-  float f = fbm(vec2(uv.x * 4.2 + seed, uv.y * 3.0 - t * 1.5));
-  float g = fbm(vec2(uv.x * 8.0 - seed, uv.y * 6.0 - t * 2.4));
-  vec2 c = vec2(uv.x - .5, uv.y - .36) + (vec2(f, g) - .5) * vec2(.22, .3);   // noise warps the outline into licks
-  float body = 1. - smoothstep(.1, .46, length(c * vec2(1., .8)));
-  float tongue = smoothstep(.15, .95, uv.y) * (1. - smoothstep(.05, .38, abs(c.x)));
-  float flame = clamp(body * 1.2 + tongue * .9 * g + (f - .5) * 1.0 - uv.y * .55, 0., 1.);
-  flame = smoothstep(.2, .85, flame);
-  float face = smoothstep(.06, .22, length(vec2(uv.x - .5, (uv.y - .35) * 1.3)));
-  float smoke = flame * mix(.45, 1., face);
-  float edge = smoothstep(.06, .3, flame) * (1. - smoothstep(.3, .62, flame)) * smoothstep(.35, .75, g);
-  vec3 col = mix(vec3(.01, .013, .02), glow, edge * .85);
-  gl_FragColor = vec4(col, clamp(max(smoke * .9, edge * .55), 0., 1.) * alpha);
-}`;
-function makeAura(side) {
-  const glow = new THREE.Color(side === "me" ? 0x2a64ff : 0xff3a1a);
-  const mk = (w, hgt, seed, a) => {
-    const m = new THREE.ShaderMaterial({ vertexShader: AURA_VS, fragmentShader: AURA_FS, transparent: true, depthWrite: false,
-      uniforms: { t: { value: 0 }, glow: { value: glow }, seed: { value: seed }, alpha: { value: a } } });
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, hgt), m); mesh.renderOrder = 5; scene3.add(mesh); return mesh;
-  };
-  return [mk(0.62, 0.86, side === "me" ? 1.7 : 5.3, 0.95), mk(0.46, 0.62, side === "me" ? 3.1 : 8.9, 0.6)];  // back veil + front wisps
-}
-const _v = new THREE.Vector3(), _up = new THREE.Vector3(), _toCam = new THREE.Vector3();
-function updateAuras(time) {
-  for (const s in heroes) {
-    const H = heroes[s]; if (!H.head) continue;
-    H.head.localToWorld(_v.set(0, 0.1, 0));                       // roughly the skull centre (head bone points up the skull)
-    _toCam.copy(cam.position).sub(_v).normalize();
-    H.auras.forEach((m, i) => {
-      m.quaternion.copy(cam.quaternion);
-      m.position.copy(_v).addScaledVector(_toCam, i === 0 ? -0.06 : 0.07);
-      m.position.y += (i === 0 ? 0.86 : 0.62) * 0.14;               // skull sits at uv.y ~0.36 of each plane
-      m.material.uniforms.t.value = time + i * 0.37;
-    });
-  }
-}
-function fade(side, name) {
-  const h = heroes[side]; if (!h) return;
-  const next = h.actions[name]; if (h.current === next && name !== "Idle") next.reset();
-  next.reset().setEffectiveWeight(1).fadeIn(0.15).play();
-  if (h.current !== next) h.current.fadeOut(0.15);
-  h.current = next;
-}
-function anim(side, name) { fade(side, name); }
-const clock = new THREE.Clock();
-renderer.setAnimationLoop(() => { const dt = clock.getDelta(); for (const s in heroes) heroes[s].mixer.update(dt); updateAuras(clock.elapsedTime); renderer.render(scene3, cam); });
-
-// ======================================================================= CARDS
-// realm keys: gourd, snow, fizz, grumble, prism
+// ===================================================================================== CARD DATA
+const REALM = { gourd: { name: "Gourdlands", col: "#e08a2a", dark: "#3a2208" }, snow: { name: "Snowcone Steppes", col: "#7cc8f2", dark: "#0e2a3c" },
+  fizz: { name: "Fizzmarsh", col: "#3fd0b8", dark: "#06302a" }, grumble: { name: "Grumblestone", col: "#d2b07a", dark: "#33240f" }, prism: { name: "Prism", col: "#c79bff", dark: "#2a1640" } };
 const C = {
-  goon:     { name: "Gourd Goon", realm: "gourd", type: "creature", cost: 1, atk: 2, hp: 3, trait: "Reckless", floop: { cost: 1, text: "Adjacent allies +2 attack this turn", fn: (u, s) => adj(s, u.lane).forEach(a => a.tmpAtk += 2) } },
-  hay:      { name: "Hay Knight", realm: "gourd", type: "creature", cost: 3, atk: 3, hp: 4, text: "+1 health for each of your Gourdlands lanes", onPlay: (u, s) => { u.hp += lands(s).filter(l => l === "gourd").length; u.maxHp = u.hp; } },
-  colossus: { name: "Pumpkin Colossus", realm: "gourd", type: "creature", cost: 7, atk: 9, hp: 9, trait: "Reckless", text: "Big. Very big." },
-  scare:    { name: "Scarecrow Sentinel", realm: "gourd", type: "creature", cost: 4, atk: 4, hp: 6, floop: { cost: 2, text: "Deal 3 damage to the creature opposite", fn: (u, s) => { const t = G[foe(s)].lanes[u.lane].unit; if (t) damage(foe(s), u.lane, 3, s); } } },
-  pup:      { name: "Frost Pup", realm: "snow", type: "creature", cost: 2, atk: 2, hp: 6, trait: "Stubborn", floop: { cost: 1, text: "Chill the creature opposite (it skips its next Rumble)", fn: (u, s) => { const t = G[foe(s)].lanes[u.lane].unit; if (t) { t.chilled = true; log(`${t.name} is chilled.`); } } } },
-  scholar:  { name: "Glacier Scholar", realm: "snow", type: "creature", cost: 4, atk: 2, hp: 9, floop: { cost: 2, text: "Return a creature from your discard pile to your hand", fn: (u, s) => { const i = G[s].discard.findIndex(c => C[c].type === "creature"); if (i >= 0) { const c = G[s].discard.splice(i, 1)[0]; G[s].hand.push(c); log(`${C[c].name} returns to hand.`); } } } },
-  sentry:   { name: "Ice Sentry", realm: "snow", type: "creature", cost: 3, atk: 3, hp: 7, trait: "Stubborn" },
-  muncher:  { name: "The Muncher", realm: "prism", type: "creature", cost: 2, atk: 1, hp: 5, trait: "Sneaky", floop: { cost: 1, text: "Creature opposite gets -3 attack this turn", fn: (u, s) => { const t = G[foe(s)].lanes[u.lane].unit; if (t) t.tmpAtk -= 3; } } },
-  dome:     { name: "Corn Dome", realm: "gourd", type: "building", cost: 2, text: "Creature in this lane +2 attack" , atkBonus: 2 },
+  goon:     { name: "Gourd Goon", realm: "gourd", type: "creature", cost: 1, atk: 2, hp: 4, trait: "Reckless", floop: { cost: 1, text: "This creature +2 attack this turn", fn: (u) => { u.tmpAtk += 2; } } },
+  hay:      { name: "Hay Knight", realm: "gourd", type: "creature", cost: 3, atk: 3, hp: 5, text: "+1 health for each of your Gourdlands lanes", onPlay: (u, s) => { const n = G[s].lanes.filter(l => l.land === "gourd").length; u.hp += n; u.maxHp += n; } },
+  colossus: { name: "Pumpkin Colossus", realm: "gourd", type: "creature", cost: 7, atk: 9, hp: 10, trait: "Reckless", floop: { cost: 2, text: "Adjacent allies +2 attack this turn", fn: (u, s) => adjUnits(s, u.lane).forEach(a => a.tmpAtk += 2) } },
+  scare:    { name: "Scarecrow Sentinel", realm: "gourd", type: "creature", cost: 4, atk: 4, hp: 7, floop: { cost: 2, text: "Deal 3 damage to the creature opposite", fn: (u, s) => damage(foe(s), u.lane, 3, s) } },
+  pup:      { name: "Frost Pup", realm: "snow", type: "creature", cost: 2, atk: 2, hp: 7, trait: "Stubborn", floop: { cost: 1, text: "Creature opposite can't use its Floop next turn", fn: (u, s) => { const t = unitAt(foe(s), u.lane); if (t) t.locked = true; } } },
+  scholar:  { name: "Glacier Scholar", realm: "snow", type: "creature", cost: 4, atk: 2, hp: 10, floop: { cost: 2, text: "Return a creature from your discard pile to your hand", fn: (u, s) => { const i = G[s].discard.findIndex(c => C[c].type === "creature"); if (i >= 0) G[s].hand.push(G[s].discard.splice(i, 1)[0]); } } },
+  sentry:   { name: "Ice Sentry", realm: "snow", type: "creature", cost: 3, atk: 3, hp: 8, trait: "Stubborn", floop: { cost: 1, text: "Heal this creature 3", fn: (u) => { u.hp = Math.min(u.maxHp, u.hp + 3); } } },
+  muncher:  { name: "The Muncher", realm: "prism", type: "creature", cost: 2, atk: 2, hp: 5, trait: "Sneaky", floop: { cost: 1, text: "Creature opposite -3 attack this turn", fn: (u, s) => { const t = unitAt(foe(s), u.lane); if (t) t.tmpAtk -= 3; } } },
+  dome:     { name: "Gourd Dome", realm: "gourd", type: "building", cost: 2, text: "Creature in this lane +2 attack", atkBonus: 2 },
   pile:     { name: "Rock Pile", realm: "prism", type: "building", cost: 1, text: "Creature in this lane +3 health", hpBonus: 3 },
   lash:     { name: "Bone Lash", realm: "prism", type: "spell", cost: 2, target: "enemy", text: "Deal 4 damage to an enemy creature", fn: (s, t) => damage(foe(s), t.lane, 4, s) },
-  nap:      { name: "Nap Cloud", realm: "prism", type: "spell", cost: 2, target: "ally", text: "Heal a creature 6", fn: (s, t) => { t.hp = Math.min(t.maxHp, t.hp + 6); } },
-  volcano:  { name: "Lava Burp Volcano", realm: "prism", type: "spell", cost: 6, target: "lane", text: "Destroy everything in one lane, both sides", fn: (s, lane) => { for (const side of ["me", "cpu"]) { if (G[side].lanes[lane].unit) kill(side, lane, null); G[side].lanes[lane].bld = null; } } },
-  // CPU realms
-  imp:      { name: "Fizzling Imp", realm: "fizz", type: "creature", cost: 2, atk: 4, hp: 2, trait: "Reckless", text: "When it dies, 2 damage to its killer", onDeath: (u, s, killer) => { if (killer) killer.hp -= 2; } },
-  witch:    { name: "Burp Witch", realm: "fizz", type: "creature", cost: 4, atk: 3, hp: 5, floop: { cost: 2, text: "Deal 2 damage to the enemy hero", fn: (u, s) => hitHero(foe(s), 2) } },
-  brute:    { name: "Bubble Brute", realm: "fizz", type: "creature", cost: 5, atk: 6, hp: 7, trait: "Reckless" },
-  golem:    { name: "Pebble Golem", realm: "grumble", type: "creature", cost: 3, atk: 3, hp: 6, trait: "Stubborn" },
-  shield:   { name: "Sand Shield", realm: "grumble", type: "creature", cost: 2, atk: 1, hp: 8, trait: "Coward" },
-  titan:    { name: "Rubble Titan", realm: "grumble", type: "creature", cost: 7, atk: 8, hp: 11 },
+  nap:      { name: "Nap Cloud", realm: "prism", type: "spell", cost: 2, target: "ally", text: "Heal one of your creatures 6", fn: (s, t) => { t.hp = Math.min(t.maxHp, t.hp + 6); } },
+  volcano:  { name: "Lava Burp Volcano", realm: "prism", type: "spell", cost: 6, target: "lane", text: "Destroy everything in one lane, both sides", fn: (s, lane) => { for (const sd of ["me", "cpu"]) { if (unitAt(sd, lane)) kill(sd, lane, null); setBuilding(sd, lane, null); } } },
+  imp:      { name: "Fizzling Imp", realm: "fizz", type: "creature", cost: 2, atk: 4, hp: 3, trait: "Reckless", text: "When it dies, 2 damage to its killer", onDeath: (u, s, killer) => { if (killer) killer.hp -= 2; } },
+  witch:    { name: "Burp Witch", realm: "fizz", type: "creature", cost: 4, atk: 3, hp: 6, floop: { cost: 2, text: "Deal 2 damage to the enemy hero", fn: (u, s) => hitHero(foe(s), 2) } },
+  brute:    { name: "Bubble Brute", realm: "fizz", type: "creature", cost: 5, atk: 6, hp: 8, trait: "Reckless" },
+  golem:    { name: "Pebble Golem", realm: "grumble", type: "creature", cost: 3, atk: 3, hp: 7, trait: "Stubborn", floop: { cost: 1, text: "Heal this creature 3", fn: (u) => { u.hp = Math.min(u.maxHp, u.hp + 3); } } },
+  shield:   { name: "Sand Shield", realm: "grumble", type: "creature", cost: 2, atk: 1, hp: 9, trait: "Coward" },
+  titan:    { name: "Rubble Titan", realm: "grumble", type: "creature", cost: 7, atk: 8, hp: 12 },
   geyser:   { name: "Soda Geyser", realm: "fizz", type: "spell", cost: 3, target: "enemy", text: "Deal 5 damage to an enemy creature", fn: (s, t) => damage(foe(s), t.lane, 5, s) },
+  tower:    { name: "Fizz Tower", realm: "fizz", type: "building", cost: 2, text: "Creature in this lane +2 attack", atkBonus: 2 },
 };
 const DECKS = {
   me: ["goon", "goon", "hay", "hay", "colossus", "scare", "scare", "pup", "pup", "scholar", "sentry", "sentry", "muncher", "muncher", "dome", "pile", "lash", "lash", "nap", "volcano"],
-  cpu: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "pile", "pile", "lash", "nap"],
+  cpu: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "tower", "pile", "lash", "nap"],
 };
-const LANDS = { me: ["gourd", "gourd", "snow", "snow"], cpu: ["fizz", "grumble", "fizz", "grumble"] };
-const LANDNAME = { gourd: "Gourdlands", snow: "Snowcone Steppes", fizz: "Fizzmarsh", grumble: "Grumblestone" };
+const MY_LANDS = ["gourd", "gourd", "snow", "snow"], CPU_LANDS = ["fizz", "grumble", "fizz", "grumble"];
 
-// ======================================================================= GAME STATE
-let G, busy = false, sel = null, swapUsed = false, quickFights = false;
-const rnd = (n) => Math.floor(Math.random() * n);
+// ===================================================================================== PROCEDURAL ART (cards, standees, land tiles)
+function hash(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function drawArt(ctx, id, w, h) {
+  const c = C[id] || { realm: id, type: "land", name: REALM[id].name }; const R = REALM[c.realm]; const r = hash(id);
+  const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, R.dark); g.addColorStop(1, "#05090b"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.globalAlpha = .25; ctx.fillStyle = R.col; for (let i = 0; i < 14; i++) { const x = (hash(id + i) % 1000) / 1000 * w, y = (hash(i + id) % 1000) / 1000 * h; ctx.beginPath(); ctx.arc(x, y, 2 + (i % 4) * 2, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+  const cx = w / 2, cy = h * .58;
+  if (c.type === "creature") {
+    const bw = w * (.28 + (r % 5) * .03), bh = h * (.3 + ((r >> 3) % 4) * .035);
+    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(cx, h * .93, bw * .9, h * .04, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = R.col; ctx.strokeStyle = "#10090a"; ctx.lineWidth = w * .02;
+    if ((r >> 5) % 2) { ctx.beginPath(); ctx.moveTo(cx - bw * .6, cy - bh * .7); ctx.lineTo(cx - bw * .95, cy - bh * 1.25); ctx.lineTo(cx - bw * .25, cy - bh * .9); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx + bw * .6, cy - bh * .7); ctx.lineTo(cx + bw * .95, cy - bh * 1.25); ctx.lineTo(cx + bw * .25, cy - bh * .9); ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); ctx.ellipse(cx, cy, bw, bh, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.beginPath(); ctx.ellipse(cx - bw * .35, cy - bh * .4, bw * .3, bh * .2, -.5, 0, 7); ctx.fill();
+    ctx.fillStyle = R.col; ctx.beginPath(); ctx.ellipse(cx - bw * .5, cy + bh * .95, bw * .2, bh * .18, 0, 0, 7); ctx.ellipse(cx + bw * .5, cy + bh * .95, bw * .2, bh * .18, 0, 0, 7); ctx.fill(); ctx.stroke();
+    const eyes = 1 + (r % 3), ey = cy - bh * .2;
+    for (let i = 0; i < eyes; i++) { const ex = cx + (i - (eyes - 1) / 2) * bw * .5; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex, ey, bw * .17, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(ex + bw * .04, ey + bw * .03, bw * .08, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#1a0a08"; ctx.beginPath(); ctx.ellipse(cx, cy + bh * .38, bw * .5, bh * .2, 0, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = "#f4ead0"; for (let i = 0; i < 4; i++) { const tx = cx - bw * .38 + i * bw * .25; ctx.beginPath(); ctx.moveTo(tx, cy + bh * .38); ctx.lineTo(tx + bw * .1, cy + bh * .38); ctx.lineTo(tx + bw * .05, cy + bh * .52); ctx.fill(); }
+  } else if (c.type === "building") {
+    ctx.fillStyle = R.col; ctx.strokeStyle = "#10090a"; ctx.lineWidth = w * .02;
+    ctx.fillRect(cx - w * .2, cy - h * .25, w * .4, h * .45); ctx.strokeRect(cx - w * .2, cy - h * .25, w * .4, h * .45);
+    ctx.beginPath(); ctx.moveTo(cx - w * .28, cy - h * .25); ctx.lineTo(cx, cy - h * .48); ctx.lineTo(cx + w * .28, cy - h * .25); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#1a0a08"; ctx.fillRect(cx - w * .06, cy, w * .12, h * .2);
+  } else if (c.type === "spell") {
+    ctx.strokeStyle = R.col; ctx.lineWidth = w * .03; ctx.shadowColor = R.col; ctx.shadowBlur = 16;
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(cx, cy, w * (.12 + k * .09), (r % 7) + k, (r % 7) + k + 3.6); ctx.stroke(); }
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, w * .06, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  } else {   // land art
+    ctx.fillStyle = R.col; ctx.globalAlpha = .55;
+    for (let i = 0; i < 9; i++) { const x = (i % 3 + .5) * w / 3, y = (Math.floor(i / 3) + .55) * h / 3.2; ctx.beginPath(); ctx.ellipse(x, y, w * .11, h * .07, 0, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+}
+const artCache = {};
+function artURL(id) { if (artCache[id]) return artCache[id]; const cv = document.createElement("canvas"); cv.width = 192; cv.height = 128; drawArt(cv.getContext("2d"), id, 192, 128); return artCache[id] = cv.toDataURL(); }
+function standeeTexture(id) {
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 320; const x = cv.getContext("2d");
+  x.fillStyle = "#0c1518"; x.beginPath(); x.roundRect(4, 4, 248, 312, 22); x.fill();
+  x.save(); x.beginPath(); x.roundRect(14, 14, 228, 250, 16); x.clip(); drawArt(x, id, 256, 280); x.restore();
+  x.strokeStyle = REALM[C[id].realm].col; x.lineWidth = 6; x.beginPath(); x.roundRect(7, 7, 242, 306, 20); x.stroke();
+  x.fillStyle = "#efe7d6"; x.font = "900 24px Nunito, sans-serif"; x.textAlign = "center"; x.fillText(C[id].name, 128, 298, 230);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function landTexture(realm) {
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 320; const x = cv.getContext("2d");
+  if (!realm) { x.fillStyle = "#13262c"; x.fillRect(0, 0, 256, 320); x.strokeStyle = "#24444e"; x.lineWidth = 2; for (let r = 0; r < 9; r++) for (let q = 0; q < 6; q++) { const cx = q * 46 + (r % 2) * 23, cy = r * 40; x.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6; x.lineTo(cx + 24 * Math.cos(a), cy + 24 * Math.sin(a)); } x.closePath(); x.stroke(); } }
+  else { drawArt(x, realm, 256, 320); x.strokeStyle = REALM[realm].col; x.lineWidth = 8; x.strokeRect(4, 4, 248, 312); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// ===================================================================================== 3D TABLE
+const canvas = $("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1a20); scene.fog = new THREE.Fog(0x0b1a20, 10, 26);
+const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
+const camState = { pos: new THREE.Vector3(0, 6.6, 7.4), look: new THREE.Vector3(0, 0, -0.4) };
+const OVERVIEW = { pos: new THREE.Vector3(0, 6.6, 7.4), look: new THREE.Vector3(0, 0, -0.4) };
+scene.add(new THREE.HemisphereLight(0xa9c8d2, 0x241c14, 1.0));
+const sun = new THREE.DirectionalLight(0xdfeaf0, 1.8); sun.position.set(-4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); scene.add(sun);
+const blueL = new THREE.PointLight(0x4ab8ff, 8, 9); blueL.position.set(-3, 2.5, 3); scene.add(blueL);
+const redL = new THREE.PointLight(0xff5a48, 10, 10); redL.position.set(0, 3, -4.5); scene.add(redL);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.MeshStandardMaterial({ color: 0x18231f, roughness: 1 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.95; floor.receiveShadow = true; scene.add(floor);
+const table = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.3, 6.4), new THREE.MeshStandardMaterial({ color: 0x3a2618, roughness: .8 })); table.position.y = -0.17; table.receiveShadow = true; scene.add(table);
+[[-3.8, -2.8], [3.8, -2.8], [-3.8, 2.8], [3.8, 2.8]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.3, .9, .3), table.material); l.position.set(x, -.62, z); scene.add(l); });
+const mats = [new THREE.Mesh(new THREE.BoxGeometry(6.6, .04, 2.5), new THREE.MeshStandardMaterial({ color: 0x14303a, roughness: .9 })), new THREE.Mesh(new THREE.BoxGeometry(6.6, .04, 2.5), new THREE.MeshStandardMaterial({ color: 0x3a1a14, roughness: .9 }))];
+mats[0].position.set(0, 0, 1.45); mats[1].position.set(0, 0, -1.45); mats.forEach(m => { m.receiveShadow = true; scene.add(m); });
+const stoneM = new THREE.MeshStandardMaterial({ color: 0x4a5552, roughness: .95 });
+[[-6, -5, .2], [-4.5, -7, -.2], [5, -5.5, .25], [6.5, -3.5, -.3], [1.5, -8, .1], [-7, 1, .3], [7, 1.5, -.2]].forEach(([x, z, r]) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.7, 1.1, .2), stoneM); b.position.y = -.4; g.add(b); const t = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, .2, 20, 1, false, 0, Math.PI), stoneM); t.rotation.set(Math.PI / 2, 0, Math.PI / 2); t.position.y = .15; g.add(t); g.position.set(x, 0, z); g.rotation.y = r; scene.add(g); });
+
+const LANE_X = [-2.4, -0.8, 0.8, 2.4], Z = { me: 1.45, cpu: -1.45 };
+const tiles = { me: [], cpu: [] };
+for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(1.42, .06, 2.1), [0, 0, new THREE.MeshStandardMaterial({ map: landTexture(null), roughness: .85 }), 0, 0, 0].map(x => x || new THREE.MeshStandardMaterial({ color: 0x0d1a1f })));
+  m.position.set(LANE_X[i], .05, Z[s]); if (s === "cpu") m.rotation.y = Math.PI; m.receiveShadow = true; m.userData = { side: s, lane: i }; scene.add(m); tiles[s].push(m);
+}
+function setLandTile(s, i, realm) { const m = tiles[s][i].material[2]; m.map = landTexture(realm); m.needsUpdate = true; }
+function glowTile(s, i, on) { const m = tiles[s][i].material[2]; m.emissive = new THREE.Color(on ? 0x6a5000 : 0x000000); m.emissiveIntensity = on ? 1 : 0; }
+
+// ---- standees (creature figures) + buildings
+const standGeo = new THREE.PlaneGeometry(1.05, 1.31);
+function makeStandee(s, i, id) {
+  const g = new THREE.Group();
+  const card = new THREE.Mesh(standGeo, new THREE.MeshStandardMaterial({ map: standeeTexture(id), side: THREE.DoubleSide, roughness: .7, transparent: true }));
+  card.position.y = .72; card.castShadow = true; g.add(card);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.42, .48, .1, 28), new THREE.MeshStandardMaterial({ color: s === "me" ? 0x1f4a8a : 0x8a2a1f, roughness: .5, metalness: .3 }));
+  base.position.y = .05; base.castShadow = true; g.add(base);
+  g.position.set(LANE_X[i], .08, Z[s] + (s === "me" ? -.15 : .25)); scene.add(g); g.userData.card = card; g.scale.setScalar(.01);
+  tweenScale(g, .82, 260); return g;
+}
+function makeBuilding(s, i, id) {
+  const col = new THREE.Color(REALM[C[id].realm].col);
+  const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: col.clone().multiplyScalar(.6), roughness: .8 });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .45, .4), m); b.position.y = .26; g.add(b);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(.4, .35, 4), new THREE.MeshStandardMaterial({ color: col, roughness: .7 })); roof.position.y = .66; roof.rotation.y = Math.PI / 4; g.add(roof);
+  g.children.forEach(c => c.castShadow = true);
+  g.scale.setScalar(.75); g.position.set(LANE_X[i] + .5, .08, Z[s] + (s === "me" ? -.8 : -.75)); scene.add(g); return g;   // behind the creature, seen from your seat
+}
+function tweenScale(o, to, ms) { const from = o.scale.x, t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = 1 - Math.pow(1 - k, 3); o.scale.setScalar(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; step(); }
+function tweenPos(o, to, ms) { return new Promise(res => { const from = o.position.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; o.position.lerpVectors(from, to, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
+function tweenCam(pos, look, ms = 600) { return new Promise(res => { const p0 = camState.pos.clone(), l0 = camState.look.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; camState.pos.lerpVectors(p0, pos, e); camState.look.lerpVectors(l0, look, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
+
+// ---- the spinner: a bone that spins on the table and points at who goes first
+const spinner = new THREE.Group();
+{ const bm = new THREE.MeshStandardMaterial({ color: 0xe9e0c8, roughness: .6 }); const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 1.4, 12), bm); shaft.rotation.z = Math.PI / 2; spinner.add(shaft);
+  for (const x of [-.7, .7]) for (const z of [-.1, .1]) { const k = new THREE.Mesh(new THREE.SphereGeometry(.14, 16, 12), bm); k.position.set(x, 0, z); spinner.add(k); }
+  spinner.children.forEach(c => c.castShadow = true); spinner.position.set(0, .25, 0); spinner.visible = false; scene.add(spinner); }
+
+// ---- heroes (reaper model): the enemy across the table, yours at the near-left corner
+const heroes = {};
+const AURA_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const AURA_FS = `uniform float t; uniform vec3 glow; uniform float seed; uniform float alpha; varying vec2 vUv;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0., a = .5; for (int k = 0; k < 5; k++){ v += a * n(p); p *= 2.03; a *= .5; } return v; }
+void main(){ vec2 uv = vUv; float f = fbm(vec2(uv.x * 4.2 + seed, uv.y * 3.0 - t * 1.5)); float g = fbm(vec2(uv.x * 8.0 - seed, uv.y * 6.0 - t * 2.4));
+  vec2 c = vec2(uv.x - .5, uv.y - .36) + (vec2(f, g) - .5) * vec2(.22, .3);
+  float body = 1. - smoothstep(.1, .46, length(c * vec2(1., .8))); float tongue = smoothstep(.15, .95, uv.y) * (1. - smoothstep(.05, .38, abs(c.x)));
+  float flame = smoothstep(.2, .85, clamp(body * 1.2 + tongue * .9 * g + (f - .5) - uv.y * .55, 0., 1.));
+  float face = smoothstep(.06, .22, length(vec2(uv.x - .5, (uv.y - .35) * 1.3))); float smoke = flame * mix(.45, 1., face);
+  float edge = smoothstep(.06, .3, flame) * (1. - smoothstep(.3, .62, flame)) * smoothstep(.35, .75, g);
+  gl_FragColor = vec4(mix(vec3(.01, .013, .02), glow, edge * .85), clamp(max(smoke * .9, edge * .55), 0., 1.) * alpha); }`;
+function makeAura(side) {
+  const glow = new THREE.Color(side === "me" ? 0x2a64ff : 0xff3a1a);
+  return [[.62, .86, .95], [.46, .62, .6]].map(([w, h, a], i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ vertexShader: AURA_VS, fragmentShader: AURA_FS, transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, glow: { value: glow }, seed: { value: (side === "me" ? 1.7 : 5.3) + i * 3 }, alpha: { value: a } } })); m.renderOrder = 5; scene.add(m); return m; });
+}
+async function fetchModel() {
+  async function grab(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); const rd = r.body.getReader(); const ch = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; $("pct").textContent = (n / 1e6).toFixed(1) + " MB"; } const out = new Uint8Array(n); let o = 0; for (const c of ch) { out.set(c, o); o += c.length; } return out; }
+  try { return (await grab("reaper.glb")).buffer; } catch (e) { const txt = new TextDecoder().decode(await grab("reaper.glb.b64.txt")); const bin = atob(txt.trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+}
+function setupHeroes(gltf) {
+  for (const side of ["cpu", "me"]) {
+    const root = side === "cpu" ? gltf.scene : SkeletonUtils.clone(gltf.scene);
+    if (side === "cpu") root.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (o.material.emissive && o.material.emissive.getHSL({}).l > .05) o.material.emissive.setHex(0xff4a2a); o.material.color.lerp(new THREE.Color(0x5a1f18), .25); } });
+    root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    if (side === "cpu") { root.position.set(0, -.95, -4.0); root.scale.setScalar(1.75); root.rotation.y = 0; }
+    else { root.position.set(-5.0, -.95, 1.2); root.scale.setScalar(1.45); root.rotation.y = Math.PI * .62; }
+    scene.add(root);
+    const mixer = new THREE.AnimationMixer(root), actions = {};
+    gltf.animations.forEach(c => actions[c.name] = mixer.clipAction(c));
+    actions.Death.setLoop(THREE.LoopOnce); actions.Death.clampWhenFinished = true;
+    ["Attack", "Hit"].forEach(n => actions[n].setLoop(THREE.LoopOnce));
+    actions.Idle.play();
+    mixer.addEventListener("finished", e => { if (e.action !== actions.Death) heroAnim(side, "Idle"); });
+    heroes[side] = { root, mixer, actions, current: actions.Idle, head: root.getObjectByName("head"), auras: makeAura(side), scale: root.scale.x };
+  }
+}
+function heroAnim(side, name) { const h = heroes[side]; if (!h) return; const nx = h.actions[name]; nx.reset().setEffectiveWeight(1).fadeIn(.15).play(); if (h.current !== nx) h.current.fadeOut(.15); h.current = nx; }
+const _v = new THREE.Vector3(), _tc = new THREE.Vector3();
+function updateAuras(t) { for (const s in heroes) { const H = heroes[s]; if (!H.head) continue; H.head.localToWorld(_v.set(0, .1, 0)); _tc.copy(cam.position).sub(_v).normalize(); H.auras.forEach((m, i) => { m.scale.setScalar(H.scale); m.quaternion.copy(cam.quaternion); m.position.copy(_v).addScaledVector(_tc, i ? .07 * H.scale : -.06 * H.scale); m.position.y += (i ? .62 : .86) * .14 * H.scale; m.material.uniforms.t.value = t + i * .37; }); } }
+
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .8 ? 62 : 42; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  for (const s in heroes) heroes[s].mixer.update(dt);
+  cam.position.copy(camState.pos); cam.lookAt(camState.look);
+  if (spinner.userData.spin) spinner.rotation.y += spinner.userData.spin * dt;
+  for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach(L => { if (L.fig) { const c = L.fig.userData.card; c.rotation.y = Math.atan2(cam.position.x - L.fig.position.x, cam.position.z - L.fig.position.z) * (s === "cpu" ? 1 : 1); } });
+  updateAuras(clock.elapsedTime);
+  renderer.render(scene, cam);
+  placeLabels();
+});
+
+// ===================================================================================== GAME STATE + RULES
+let G = null, phase = "loading", sel = null, opts = { classic: false, quick: false };
 const foe = (s) => s === "me" ? "cpu" : "me";
-const lands = (s) => G[s].lanes.map(l => l.land);
-const adj = (s, i) => [i - 1, i + 1].filter(j => j >= 0 && j < 4).map(j => G[s].lanes[j].unit).filter(Boolean);
-const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const $ = (id) => document.getElementById(id);
-
+const unitAt = (s, i) => G[s].lanes[i].unit;
+const adjUnits = (s, i) => [i - 1, i + 1].filter(j => j >= 0 && j < 4).map(j => unitAt(s, j)).filter(Boolean);
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function newSide(s) {
-  return { hp: 30, magic: 0, momentum: 0, deck: shuffle([...DECKS[s]]), hand: [], discard: [], turn: 0, charge: 3, comeback: false, spare: s === "cpu", fatigue: 0, readNext: false,
-    lanes: LANDS[s].map(land => ({ land, unit: null, bld: null })) };
-}
-function newGame() {
-  G = { me: newSide("me"), cpu: newSide("cpu"), active: "me", over: false, history: [] };
-  for (let i = 0; i < 5; i++) { draw("me", true); draw("cpu", true); }
-  $("log").innerHTML = ""; log("<b>A new duel begins.</b> You go first (no Rumble on your first turn). The Ember Wraith gets +1 magic on its first turn.");
-  for (const s in heroes) fade(s, "Idle");
-  startTurn("me");
-}
-function draw(s, silent) {
-  const P = G[s];
-  if (!P.deck.length) { P.fatigue++; hitHero(s, P.fatigue); log(`${s === "me" ? "You" : "The Wraith"} draw from an empty deck: ${P.fatigue} fatigue damage.`); return; }
-  P.hand.push(P.deck.pop());
-}
-function mkUnit(id, lane) { const c = C[id]; return { id, name: c.name, atk: c.atk, hp: c.hp, maxHp: c.hp, lane, exhausted: false, flooped: false, chilled: false, staggered: false, tmpAtk: 0, tmpHp: 0, trait: c.trait || "" }; }
-function atkOf(s, u) { const b = G[s].lanes[u.lane].bld; return Math.max(0, u.atk + u.tmpAtk + (b && C[b].atkBonus ? C[b].atkBonus : 0) + (G[s].hype ? 2 : 0)); }
-function canPlace(s, id, lane) {
-  const c = C[id], L = G[s].lanes[lane];
-  if (c.type === "creature") return !L.unit && (c.realm === "prism" || c.realm === L.land);
-  if (c.type === "building") return !L.bld && (c.realm === "prism" || c.realm === L.land);
-  return false;
-}
-function log(html) { const d = document.createElement("div"); d.innerHTML = html; $("log").prepend(d); }
-function floatAt(el, txt, color) {
-  if (!el) return; const r = el.getBoundingClientRect(); const f = document.createElement("div"); f.className = "float"; f.textContent = txt; f.style.color = color;
-  f.style.left = (r.left + r.width / 2 - 14) + "px"; f.style.top = (r.top + 10) + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
-}
-function banner(t, ms = 900) { const b = $("banner"); b.textContent = t; b.classList.add("on"); return sleep(ms).then(() => b.classList.remove("on")); }
+function newSide(s) { return { hp: 30, magic: 0, momentum: 0, deck: shuffle([...DECKS[s]]), hand: [], discard: [], turn: 0, charge: 3, comeback: false, fatigue: 0, chests: 0, chestThisTurn: false, hype: false, stolen: 0, stolenFrom: 0, lanes: [0, 1, 2, 3].map(() => ({ land: null, unit: null, bld: null, fig: null, bfig: null })) }; }
+function atkOf(s, u) { const b = G[s].lanes[u.lane].bld; return Math.max(0, u.atk + u.tmpAtk + (b && C[b].atkBonus || 0) + (G[s].hype ? 2 : 0)); }
+function canPlace(s, id, i) { const c = C[id], L = G[s].lanes[i]; if (!L.land) return false; const ok = c.realm === "prism" || c.realm === L.land; if (c.type === "creature") return ok; if (c.type === "building") return ok && !L.bld; return false; }
+function draw(s) { const P = G[s]; if (!P.deck.length) { P.fatigue++; hitHero(s, P.fatigue); return; } P.hand.push(P.deck.pop()); }
+function setBuilding(s, i, id) { const L = G[s].lanes[i]; if (L.bfig) { scene.remove(L.bfig); L.bfig = null; } L.bld = id; if (id) L.bfig = makeBuilding(s, i, id); }
 
-// ======================================================================= DAMAGE / DEATH
-function damage(side, lane, n, bySide, killerUnit) {
-  const u = G[side].lanes[lane].unit; if (!u || n <= 0) return;
-  u.hp -= n; floatAt(document.querySelector(`[data-u="${side}${lane}"]`), "-" + n, "#ff8a6a");
-  if (u.hp <= 0) kill(side, lane, bySide, killerUnit);
+function mkUnit(id, lane) { const c = C[id]; return { id, name: c.name, atk: c.atk, hp: c.hp, maxHp: c.hp, lane, tmpAtk: 0, flooped: false, locked: false, staggered: false, trait: c.trait || "" }; }
+function placeUnit(s, i, id) {
+  const L = G[s].lanes[i];
+  if (L.unit) { G[s].discard.push(L.unit.id); removeFig(L); }   // replacing a creature sends the old one to the discard pile
+  const u = mkUnit(id, i); L.unit = u; if (L.bld && C[L.bld].hpBonus) { u.hp += C[L.bld].hpBonus; u.maxHp += C[L.bld].hpBonus; }
+  if (C[id].onPlay) C[id].onPlay(u, s); L.fig = makeStandee(s, i, id);
 }
-function kill(side, lane, bySide, killerUnit) {
-  const u = G[side].lanes[lane].unit; if (!u) return;
-  G[side].lanes[lane].unit = null; G[side].discard.push(u.id);
-  log(`${u.name} is destroyed.`);
-  if (C[u.id].onDeath) C[u.id].onDeath(u, side, killerUnit);
-  if (killerUnit && killerUnit.hp <= 0) { const ks = foe(side); const L = G[ks].lanes[killerUnit.lane]; if (L.unit === killerUnit) { L.unit = null; G[ks].discard.push(killerUnit.id); log(`${killerUnit.name} is destroyed.`); } }
-  if (bySide) gainMom(bySide, 1);
+function removeFig(L) { const f = L.fig; L.fig = null; if (!f) return; const t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / 400); f.position.y = .08 - k * .9; f.userData.card.material.opacity = 1 - k; if (k < 1) requestAnimationFrame(step); else scene.remove(f); }; step(); }
+function floatText(world, txt, col) { const p = world.clone().project(cam); const d = document.createElement("div"); d.className = "dmg"; d.textContent = txt; d.style.color = col; d.style.left = ((p.x + 1) / 2 * innerWidth) + "px"; d.style.top = ((1 - p.y) / 2 * innerHeight) + "px"; $("hud").appendChild(d); setTimeout(() => d.remove(), 1100); }
+function damage(s, i, n, by, killer) { const u = unitAt(s, i); if (!u || n <= 0) return; u.hp -= n; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + n, "#ff8a6a"); if (u.hp <= 0) kill(s, i, by, killer); }
+function kill(s, i, by, killer) {
+  const L = G[s].lanes[i], u = L.unit; if (!u) return;
+  L.unit = null; G[s].discard.push(u.id); removeFig(L);
+  if (C[u.id].onDeath) C[u.id].onDeath(u, s, killer);
+  if (by) gainMom(by, 1);
+  if (by === "me" && !G.me.chestThisTurn && Math.random() < .45) { G.me.chestThisTurn = true; G.me.chests++; dropChest(i); }
+  if (killer && killer.hp <= 0) { const ks = foe(s); if (unitAt(ks, killer.lane) === killer) kill(ks, killer.lane, s, null); }
 }
-function hitHero(side, n) {
+function dropChest(i) {
+  const ch = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: 0xa8742f, roughness: .5, metalness: .3 });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .34), m); const lid = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .5, 16, 1, false, 0, Math.PI), m); lid.rotation.z = Math.PI / 2; lid.position.y = .15; ch.add(b, lid);
+  ch.position.set(LANE_X[i], .3, Z.cpu); scene.add(ch);
+  floatText(new THREE.Vector3(LANE_X[i], 1, Z.cpu), "Chest!", "#ffd166");
+  tweenPos(ch, new THREE.Vector3(-3.6, 1.2, 3.4), 900).then(() => scene.remove(ch));
+}
+function hitHero(s, n) {
   if (n <= 0 || G.over) return;
-  G[side].hp -= n; floatAt($(side === "me" ? "myHp" : "cpuHp"), "-" + n, side === "me" ? "#45c1ff" : "#ff5a48");
-  anim(side, "Hit");
-  if (!G[side].comeback && G[side].hp <= 10 && G[side].hp > 0) { G[side].comeback = true; gainMom(side, 2); log(`${side === "me" ? "You" : "The Wraith"} gain a comeback +2 Momentum.`); }
-  if (G[side].hp <= 0) endGame(foe(side));
+  G[s].hp -= n; heroAnim(s, "Hit");
+  floatText(s === "cpu" ? new THREE.Vector3(0, 2.6, -3.6) : new THREE.Vector3(-4.6, 2.4, 1.2), "-" + n, s === "me" ? "#4ab8ff" : "#ff5a48");
+  if (!G[s].comeback && G[s].hp <= 10 && G[s].hp > 0) { G[s].comeback = true; gainMom(s, 2); }
+  if (G[s].hp <= 0) endGame(foe(s));
 }
 function gainMom(s, n) { G[s].momentum = Math.max(0, Math.min(10, G[s].momentum + n)); }
 
-// ======================================================================= STANCE CLASH
-const ATK_ST = { Strike: "steady", Smash: "all-in ×2, risky", Feint: "trick, breaks guards" };
-const DEF_ST = { Guard: "block half, stops Smash", Dodge: "evade, baits Feint", Brace: "take it, hit back +2" };
-function resolveClash(as, ds, A, D, attacker, defender) {
+// ---- Stance Clash (replaces the wheel)
+const ATK = { Strike: "Steady hit", Smash: "×2 · risky", Feint: "Breaks guards" }, DEF = { Guard: "Half · stops Smash", Dodge: "Evade · baits Feint", Brace: "Hit back +2" };
+function resolveClash(as, ds, A, D, att, def) {
   const half = (x) => Math.ceil(x / 2);
-  let a = 0, d = 0, win = "def", stagger = false, steal = false, txt = "";
-  const T = { Strike: { Guard: [half(A), D, "def", "Guarded: half damage"], Dodge: [A, 0, "att", "Clean hit, dodged the counter"], Brace: [A, D + 2, "def", "Braced: hit back hard"] },
-    Smash: { Guard: [0, D, "def", "BLOCKED! Attacker staggered"], Dodge: [A * 2, 0, "att", "CRIT ×2!"], Brace: [A * 2, D, "draw", "Brutal trade ×2"] },
-    Feint: { Guard: [A + 1, 0, "att", "Guard broken!"], Dodge: [0, 0, "def", "Whiff! Nothing lands"], Brace: [half(A), D, "att", "Sneaky: stole 1 magic"] } };
-  [a, d, win, txt] = T[as][ds];
-  if (as === "Smash" && ds === "Guard") stagger = attacker.trait !== "Reckless";
-  if (as === "Feint" && ds === "Brace") steal = true;
-  if (as === "Feint" && ds === "Dodge" && attacker.trait === "Sneaky") { a = half(A); txt = "Sneaky feint still lands half"; win = "att"; }
-  if (as === "Feint" && ds === "Guard" && defender.trait === "Stubborn") { a = half(A); txt = "Stubborn guard holds: half damage"; }
+  const T = { Strike: { Guard: [half(A), D, "def", "Guarded: half damage"], Dodge: [A, 0, "att", "Clean hit"], Brace: [A, D + 2, "def", "Braced: hit back hard"] },
+    Smash: { Guard: [0, D, "def", "BLOCKED! Attacker staggered"], Dodge: [A * 2, 0, "att", "CRITICAL ×2!"], Brace: [A * 2, D, "draw", "Brutal trade ×2"] },
+    Feint: { Guard: [A + 1, 0, "att", "Guard broken!"], Dodge: [0, 0, "def", "Whiff!"], Brace: [half(A), D, "att", "Stole 1 magic"] } };
+  let [a, d, win, txt] = T[as][ds]; let stagger = as === "Smash" && ds === "Guard" && att.trait !== "Reckless", steal = as === "Feint" && ds === "Brace";
+  if (as === "Feint" && ds === "Dodge" && att.trait === "Sneaky") { a = half(A); win = "att"; txt = "Sneaky: still lands half"; }
+  if (as === "Feint" && ds === "Guard" && def.trait === "Stubborn") { a = half(A); txt = "Stubborn guard holds"; }
   return { a, d, win, stagger, steal, txt };
 }
-// CPU styles: the Wraith is a Hothead that learns your habits on its own
 function cpuPick(role) {
   const hist = G.history.filter(h => h.role !== role).slice(-6).map(h => h.st);
-  if (hist.length >= 3 && Math.random() < 0.45) {   // counter your favourite
-    const fav = hist.sort((x, y) => hist.filter(v => v === y).length - hist.filter(v => v === x).length)[0];
-    const counter = { Strike: "Brace", Smash: "Guard", Feint: "Dodge", Guard: "Feint", Dodge: "Smash", Brace: "Feint" }[fav];
-    if (counter && (role === "att" ? ["Strike", "Smash", "Feint"] : ["Guard", "Dodge", "Brace"]).includes(counter)) return counter;
-  }
-  const w = role === "att" ? [["Smash", .45], ["Strike", .35], ["Feint", .2]] : [["Brace", .4], ["Guard", .35], ["Dodge", .25]];
-  let r = Math.random(); for (const [k, p] of w) { if ((r -= p) <= 0) return k; } return w[0][0];
+  if (hist.length >= 3 && Math.random() < .45) { const fav = [...hist].sort((x, y) => hist.filter(v => v === y).length - hist.filter(v => v === x).length)[0]; const ctr = { Strike: "Brace", Smash: "Guard", Feint: "Dodge", Guard: "Feint", Dodge: "Smash", Brace: "Feint" }[fav]; if ((role === "att" ? ATK : DEF)[ctr]) return ctr; }
+  const w = role === "att" ? [["Smash", .45], ["Strike", .35], ["Feint", .2]] : [["Brace", .4], ["Guard", .35], ["Dodge", .25]]; let r = Math.random(); for (const [k, p] of w) if ((r -= p) <= 0) return k; return w[0][0];
 }
-function playerClash(attSide, att, def) {
-  const role = attSide === "me" ? "att" : "def";
-  const A = atkOf(attSide, att), D = atkOf(foe(attSide), def);
-  const cpuSt = cpuPick(role === "att" ? "def" : "att");
-  if (quickFights) return Promise.resolve({ mine: role === "att" ? "Strike" : "Guard", cpuSt, pump: 0 });
+function askStance(attSide, att, def) {
+  const role = attSide === "me" ? "att" : "def", cpuSt = cpuPick(role === "att" ? "def" : "att");
+  if (opts.quick) return Promise.resolve({ mine: role === "att" ? "Strike" : "Guard", cpuSt, pump: 0 });
   return new Promise(res => {
-    const dlg = $("clash");
-    $("cA").textContent = att.name; $("cAs").innerHTML = `<span class="atk">${A}</span> / <span class="def">${att.hp}</span> ${att.trait ? `<span class="tag">${att.trait}</span>` : ""}`;
-    $("cD").textContent = def.name; $("cDs").innerHTML = `<span class="atk">${D}</span> / <span class="def">${def.hp}</span> ${def.trait ? `<span class="tag">${def.trait}</span>` : ""}`;
-    $("cRole").textContent = role === "att" ? "You attack. Pick your stance:" : "You defend. Pick your stance:";
-    $("cRes").textContent = ""; $("cOk").hidden = true; $("cSwitch").hidden = true;
-    const opts = role === "att" ? ATK_ST : DEF_ST;
-    let pump = 0, read = false, mine = null;
-    const drawMom = () => {
-      const m = G.me.momentum;
-      $("cMom").innerHTML = `<button class="mini" id="mRead" ${m < 2 || read ? "disabled" : ""}>Read (2): see their stance</button><button class="mini" id="mPump" ${m < 3 || pump ? "disabled" : ""}>Pump (3): +3 attack</button><span style="font-size:12px;color:var(--sub);align-self:center">Momentum ${m}</span>`;
-      $("mRead").onclick = () => { G.me.momentum -= 2; read = true; $("cRes").textContent = `They picked ${cpuSt}.`; drawMom(); render(); };
-      $("mPump").onclick = () => { G.me.momentum -= 3; pump = 3; drawMom(); render(); $("cRes").textContent = "Pumped: +3 attack for this clash."; };
-    };
-    drawMom();
-    $("cStances").innerHTML = Object.entries(opts).map(([k, v]) => `<button data-st="${k}">${k}<small>${v}</small></button>`).join("");
-    $("cStances").onclick = (e) => {
-      const b = e.target.closest("button[data-st]"); if (!b || mine) return; mine = b.dataset.st;
-      [...$("cStances").children].forEach(x => x.disabled = x !== b);
-      $("cMom").innerHTML = "";
+    const A = atkOf(attSide, att), D = atkOf(foe(attSide), def);
+    $("kA").textContent = att.name; $("kAs").innerHTML = `<span class="atk">⚔ ${A}</span> · <span class="def">♥ ${att.hp}</span> ${att.trait ? "· " + att.trait : ""}`;
+    $("kD").textContent = def.name; $("kDs").innerHTML = `<span class="atk">⚔ ${D}</span> · <span class="def">♥ ${def.hp}</span> ${def.trait ? "· " + def.trait : ""}`;
+    $("kRole").textContent = role === "att" ? "Attack! Pick your stance" : "Defend! Pick your stance";
+    $("kRes").textContent = ""; $("kOk").hidden = true; $("kSwitch").hidden = true;
+    let mine = null, pump = 0, read = false;
+    const mom = () => { const m = G.me.momentum; $("kMom").innerHTML = `<button id="mR" ${m < 2 || read ? "disabled" : ""}>Read (2)</button><button id="mP" ${m < 3 || pump ? "disabled" : ""}>Pump +3 (3)</button>`; $("mR").onclick = () => { G.me.momentum -= 2; read = true; $("kRes").textContent = `They chose ${cpuSt}.`; mom(); hud(); }; $("mP").onclick = () => { G.me.momentum -= 3; pump = 3; mom(); hud(); }; };
+    mom();
+    $("kSt").innerHTML = Object.entries(role === "att" ? ATK : DEF).map(([k, v]) => `<button data-s="${k}">${k}<small>${v}</small></button>`).join("");
+    $("kSt").onclick = (e) => {
+      const b = e.target.closest("[data-s]"); if (!b || mine) return; mine = b.dataset.s;
+      [...$("kSt").children].forEach(x => { x.disabled = x !== b; x.classList.toggle("pick", x === b); });
       const as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
-      const r = resolveClash(as, ds, A + (role === "att" ? pump : 0), D + (role === "def" ? pump : 0), att, def);
-      $("cRes").innerHTML = `${att.name}: <b>${as}</b> vs ${def.name}: <b>${ds}</b>. ${r.txt}.`;
-      $("cOk").hidden = false; $("cSwitch").hidden = G.me.momentum < 4;
-      $("cSwitch").onclick = () => { G.me.momentum -= 4; mine = null; [...$("cStances").children].forEach(x => x.disabled = false); $("cRes").textContent = `Switch-up! They're locked on ${cpuSt}. Pick again.`; $("cOk").hidden = true; $("cSwitch").hidden = true; render(); };
-      $("cOk").onclick = () => { dlg.close(); res({ mine, cpuSt, pump }); };
+      $("kRes").innerHTML = `${as} vs ${ds}: ${resolveClash(as, ds, A + (role === "att" ? pump : 0), D + (role === "def" ? pump : 0), att, def).txt}`;
+      $("kMom").innerHTML = ""; $("kOk").hidden = false; $("kSwitch").hidden = G.me.momentum < 4;
+      $("kSwitch").onclick = () => { G.me.momentum -= 4; mine = null; [...$("kSt").children].forEach(x => { x.disabled = false; x.classList.remove("pick"); }); $("kRes").textContent = `Switch-up! They're locked on ${cpuSt}.`; $("kOk").hidden = true; $("kSwitch").hidden = true; hud(); };
+      $("kOk").onclick = () => { $("clash").hidden = true; res({ mine, cpuSt, pump }); };
     };
-    dlg.showModal();
+    $("clash").hidden = false;
   });
 }
-async function clash(attSide, att, def) {
-  const { mine, cpuSt, pump } = attSide === "me" || foe(attSide) === "me" ? await playerClash(attSide, att, def) : { mine: cpuPick("att"), cpuSt: cpuPick("def"), pump: 0 };
-  const role = attSide === "me" ? "att" : "def";
-  const as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
-  G.history.push({ role, st: mine });
-  const A = atkOf(attSide, att) + (role === "att" ? pump : 0), D = atkOf(foe(attSide), def) + (role === "def" ? pump : 0);
-  const r = resolveClash(as, ds, A, D, att, def);
-  log(`<b>Clash</b> ${att.name} (${as}) vs ${def.name} (${ds}): ${r.txt}.`);
-  const ds_ = foe(attSide);
-  if (r.win === "att") gainMom(attSide, 1); else if (r.win === "def") gainMom(ds_, 1);
-  if (r.stagger) { att.staggered = true; log(`${att.name} is staggered.`); }
-  if (r.steal) { G[attSide].stolen = (G[attSide].stolen || 0) + 1; G[ds_].stolenFrom = (G[ds_].stolenFrom || 0) + 1; }
-  if (r.d > 0) { att.hp -= r.d; floatAt(document.querySelector(`[data-u="${attSide}${att.lane}"]`), "-" + r.d, "#ff8a6a"); }
-  damage(ds_, def.lane, r.a, attSide, att);
-  if (att.hp <= 0 && G[attSide].lanes[att.lane].unit === att) kill(attSide, att.lane, ds_, def);
+
+// ---- one lane's fight, with the camera in close
+async function laneFight(s, i) {
+  const u = unitAt(s, i); if (!u) return;
+  const t = unitAt(foe(s), i), fig = G[s].lanes[i].fig;
+  const camSide = s === "me" ? 1 : -1;
+  fightLane = i; hud();
+  await tweenCam(new THREE.Vector3(LANE_X[i] + 3.6, 2.7, 2.4 * camSide), new THREE.Vector3(LANE_X[i], .55, 0), 500);
+  if (t) {
+    const { mine, cpuSt, pump } = await askStance(s, u, t);
+    const role = s === "me" ? "att" : "def", as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
+    G.history.push({ role, st: mine });
+    const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
+    const r = resolveClash(as, ds, A, D, u, t);
+    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); } damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
+    if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
+    if (r.stagger) u.staggered = true;
+    if (r.steal) { G[s].stolen++; G[foe(s)].stolenFrom++; }
+    if (u.hp <= 0 && unitAt(s, i) === u) kill(s, i, foe(s), t);
+  } else if (fig) {
+    const home = fig.position.clone();
+    await tweenCam(s === "me" ? new THREE.Vector3(LANE_X[i] * .6 + 1.8, 2.6, 3.0) : new THREE.Vector3(LANE_X[i] * .6 + 2.4, 2.6, -1.0), s === "me" ? new THREE.Vector3(0, 1.4, -3.2) : new THREE.Vector3(-4.0, 1.0, 1.4), 380);
+    await tweenPos(fig, new THREE.Vector3(home.x * .7, home.y + .3, s === "me" ? -2.6 : 2.6), 260);
+    const n = atkOf(s, u); hitHero(foe(s), n); banner(`${n} damage!`, 600);
+    await tweenPos(fig, home, 320);
+  }
+  fightLane = null; hud(); await sleep(350);
 }
 
-// ======================================================================= TURNS
-async function startTurn(s) {
-  if (G.over) return;
-  G.active = s; const P = G[s]; P.turn++;
-  P.magic = Math.min(10, 2 + P.turn) + (P.spare ? 1 : 0) + (P.stolen || 0) - (P.stolenFrom || 0); P.spare = false; P.stolen = 0; P.stolenFrom = 0;
-  P.magic = Math.max(0, P.magic); P.hype = false;
-  P.lanes.forEach(L => { if (L.unit) { L.unit.exhausted = false; L.unit.flooped = false; L.unit.tmpAtk = 0; } });
-  if (!(s === "me" && P.turn === 1)) draw(s);
-  if (P.charge > 0) P.charge--;
-  swapUsed = false; sel = null;
-  render();
-  await banner(s === "me" ? "Your turn" : "Wraith's turn", 700);
-  if (s === "cpu") { await cpuTurn(); }
+// ===================================================================================== TURN FLOW
+async function newGame() {
+  for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach(L => { if (L.fig) scene.remove(L.fig); if (L.bfig) scene.remove(L.bfig); });
+  G = { me: newSide("me"), cpu: newSide("cpu"), active: null, over: false, history: [] };
+  for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, null);
+  for (const s in heroes) heroAnim(s, "Idle");
+  $("over").hidden = true; $("clash").hidden = true; sel = null;
+  await tweenCam(OVERVIEW.pos, OVERVIEW.look, 300);
+  phase = "lands"; G.me.hand = [...MY_LANDS]; hud();
+  hint("Place your landscapes: drag (or tap) each land card onto one of your four lanes.");
 }
-async function rumble(s) {
-  if (G.over) return;
-  const P = G[s];
-  if (s === "me" && P.turn === 1) { log("First turn: no Rumble."); return endTurn(s); }
-  busy = true; render();
-  await banner("Rumble!", 600);
-  let attacked = false;
+async function landsPlaced() {
+  phase = "spin"; G.me.hand = []; hud();
+  for (let i = 0; i < 4; i++) { G.cpu.lanes[i].land = CPU_LANDS[i]; setLandTile("cpu", i, CPU_LANDS[i]); await sleep(120); }
+  hint("Spinning to see who goes first…");
+  spinner.visible = true; spinner.userData.spin = 22; await sleep(1100);
+  const first = Math.random() < .5 ? "me" : "cpu";
+  const t0 = performance.now(); spinner.userData.spin = 0; const r0 = spinner.rotation.y, target = r0 + 10 + (first === "me" ? Math.PI / 2 : -Math.PI / 2) - ((r0 + 10) % (Math.PI * 2)) + Math.PI * 2;
+  await new Promise(res => { const step = () => { const k = Math.min(1, (performance.now() - t0) / 1400); spinner.rotation.y = r0 + (target - r0) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
+  await banner(first === "me" ? "You go first!" : "Wraith goes first!", 1100); spinner.visible = false;
+  G.first = first;
+  for (let k = 0; k < 5; k++) { draw("me"); draw("cpu"); }
+  startTurn(first);
+}
+async function startTurn(s) {
+  if (G.over) return; G.active = s; const P = G[s]; P.turn++;
+  P.magic = (opts.classic ? 5 : Math.min(10, 2 + P.turn) + (s !== G.first && P.turn === 1 ? 1 : 0)) + P.stolen - P.stolenFrom; P.magic = Math.max(0, P.magic); P.stolen = 0; P.stolenFrom = 0;
+  P.hype = false; P.chestThisTurn = false;
+  P.lanes.forEach(L => { if (L.unit) { L.unit.flooped = false; L.unit.tmpAtk = 0; } });
+  if (!(s === G.first && P.turn === 1)) draw(s);
+  if (P.charge > 0) P.charge--;
+  phase = s === "me" ? "play" : "cpu"; sel = null; hud();
+  await banner(s === "me" ? "Your Turn" : "Opponent's Turn", 900);
+  P.lanes.forEach(L => { if (L.unit) L.unit.locked = false; });
+  if (s === "me") hint("Drag cards onto your lanes. Tap FLOOP for abilities. Press BATTLE! when you're done."); else cpuTurn();
+}
+async function battle(s) {
+  if (G.over) return; const P = G[s];
+  if (s === G.first && P.turn === 1) { hint("No battle on the first turn."); await sleep(700); return endTurn(s); }
+  phase = "combat"; hud(); hint("");
+  await banner("Battle!", 600);
+  if (P.lanes.some(L => L.unit)) heroAnim(s, "Attack");
   for (let i = 0; i < 4 && !G.over; i++) {
-    const u = P.lanes[i].unit; if (!u) continue;
-    if (u.exhausted || u.chilled || u.staggered) { log(`${u.name} ${u.exhausted ? "is exhausted" : u.chilled ? "is chilled" : "is staggered"} and skips.`); u.chilled = false; u.staggered = false; continue; }
-    const t = G[foe(s)].lanes[i].unit;
-    if (!attacked) { anim(s, "Attack"); attacked = true; }
-    if (t) { await clash(s, u, t); }
-    else { const n = atkOf(s, u); log(`${u.name} hits the ${s === "me" ? "Wraith" : "Reaper"} for ${n}.`); hitHero(foe(s), n); }
-    render(); await sleep(450);
+    const u = unitAt(s, i); if (!u) continue;
+    if (u.staggered) { u.staggered = false; floatText(new THREE.Vector3(LANE_X[i], 1.6, Z[s]), "Staggered", "#ffd166"); continue; }
+    await laneFight(s, i);
   }
-  busy = false;
+  await tweenCam(OVERVIEW.pos, OVERVIEW.look, 500);
   endTurn(s);
 }
-function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; render(); startTurn(foe(s)); }
+function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; startTurn(foe(s)); }
 function endGame(winner) {
-  if (G.over) return; G.over = true; anim(foe(winner), "Death"); render();
-  setTimeout(() => {
-    $("overT").textContent = winner === "me" ? "You're the Cool Guy!" : "You're the Dweeb.";
-    $("overP").textContent = winner === "me" ? "The Ember Wraith crumbles. Its loser's cup awaits." : "The Wraith's scythe finds you. Bottoms up, dweeb.";
-    $("over").showModal();
-  }, 1400);
+  if (G.over) return; G.over = true; phase = "over"; heroAnim(foe(winner), "Death"); hud();
+  setTimeout(async () => {
+    await banner("K.O.!", 1200);
+    $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? "The Ember Wraith crumbles to ash. Tap your chests to open them." : "The Wraith's scythe finds you. Your chests are lost.";
+    $("loot").innerHTML = winner === "me" ? Array.from({ length: G.me.chests + 1 }, (_, k) => `<div class="chest" data-k="${k}">${k === G.me.chests ? "Win" : "Chest"}</div>`).join("") : "";
+    $("over").hidden = false;
+  }, 1500);
 }
 
-// ======================================================================= PLAYER ACTIONS
+// ---- actions
 function playCard(s, hi, lane, target) {
-  const P = G[s], id = P.hand[hi], c = C[id];
-  if (c.cost > P.magic) return false;
+  const P = G[s], id = P.hand[hi], c = C[id]; if (c.cost > P.magic) return false;
   P.magic -= c.cost; P.hand.splice(hi, 1);
-  if (c.type === "creature") { const u = mkUnit(id, lane); P.lanes[lane].unit = u; if (P.lanes[lane].bld && C[P.lanes[lane].bld].hpBonus) { u.hp += C[P.lanes[lane].bld].hpBonus; u.maxHp = u.hp; } if (c.onPlay) c.onPlay(u, s); log(`${s === "me" ? "You play" : "The Wraith plays"} <b>${c.name}</b> on ${LANDNAME[P.lanes[lane].land]}.`); }
-  else if (c.type === "building") { P.lanes[lane].bld = id; const u = P.lanes[lane].unit; if (u && c.hpBonus) { u.hp += c.hpBonus; u.maxHp += c.hpBonus; } log(`${s === "me" ? "You build" : "The Wraith builds"} <b>${c.name}</b>.`); }
-  else { P.discard.push(id); log(`${s === "me" ? "You cast" : "The Wraith casts"} <b>${c.name}</b>.`); c.fn(s, target); }
+  if (c.type === "creature") placeUnit(s, lane, id);
+  else if (c.type === "building") { setBuilding(s, lane, id); const u = unitAt(s, lane); if (u && c.hpBonus) { u.hp += c.hpBonus; u.maxHp += c.hpBonus; } }
+  else { P.discard.push(id); c.fn(s, target); floatText(new THREE.Vector3(target != null && typeof target === "object" ? LANE_X[target.lane] : LANE_X[target ?? 1], 1.8, 0), c.name, REALM[c.realm].col); }
   return true;
 }
-function floop(s, lane) {
-  const u = G[s].lanes[lane].unit, f = C[u.id].floop;
-  if (!f || u.exhausted || u.flooped || G[s].magic < f.cost) return;
-  G[s].magic -= f.cost; u.exhausted = true; u.flooped = true;
-  log(`${s === "me" ? "You floop" : "The Wraith floops"} <b>${u.name}</b>: ${f.text}.`);
-  f.fn(u, s);
-}
-function shift(s, from, to) {
-  const P = G[s], u = P.lanes[from].unit;
-  if (!u || P.lanes[to].unit || P.magic < 1 || Math.abs(from - to) !== 1) return false;
-  const realm = C[u.id].realm; if (realm !== "prism" && realm !== P.lanes[to].land) return false;
-  P.magic -= 1; P.lanes[from].unit = null; P.lanes[to].unit = u; u.lane = to; log(`${u.name} shifts lanes.`); return true;
-}
+function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; f.fn(u, s); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); if (u.fig) { const c = u.fig.userData.card; c.position.y = 1.0; setTimeout(() => c.position.y = .72, 180); } }
 function heroPower(s) {
   const P = G[s]; if (P.charge > 0) return false;
-  if (s === "me") {  // Soul Harvest: 4 damage to the strongest enemy creature; heal 4 if it dies
-    const targets = G.cpu.lanes.filter(L => L.unit).map(L => L.unit).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a));
-    if (!targets.length) return false;
-    const t = targets[0]; const lane = t.lane;
-    log("<b>Soul Harvest!</b> The reaper's scythe drinks from " + t.name + ".");
-    anim("me", "Attack"); damage("cpu", lane, 4, "me");
-    if (!G.cpu.lanes[lane].unit) { G.me.hp = Math.min(30, G.me.hp + 4); log("The harvested soul heals you 4."); }
-  } else {  // Ember Surge: all its creatures +2 attack this turn
-    G.cpu.lanes.forEach(L => { if (L.unit) L.unit.tmpAtk += 2; }); log("<b>Ember Surge!</b> The Wraith's creatures burn hotter (+2 attack).");
-  }
+  if (s === "me") { const t = G.cpu.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a))[0]; if (!t) return false; heroAnim("me", "Attack"); const ln = t.lane; damage("cpu", ln, 4, "me"); if (!unitAt("cpu", ln)) { G.me.hp = Math.min(30, G.me.hp + 4); floatText(new THREE.Vector3(-3.4, 2.4, 3.2), "+4", "#7fe0a6"); } banner("Soul Harvest!", 800); }
+  else { G.cpu.lanes.forEach(L => { if (L.unit) L.unit.tmpAtk += 2; }); banner("Ember Surge!", 800); }
   P.charge = 4; return true;
 }
 
-// ======================================================================= CPU AI
+// ---- CPU
 async function cpuTurn() {
-  const P = G.cpu;
-  await sleep(500);
-  if (P.charge === 0 && P.lanes.filter(L => L.unit).length >= 2) { heroPower("cpu"); render(); await sleep(500); }
-  // removal spells on the biggest threat
-  for (let pass = 0; pass < 2; pass++) {
-    const hi = P.hand.findIndex(id => C[id].type === "spell" && C[id].target === "enemy" && C[id].cost <= P.magic);
-    const threats = G.me.lanes.filter(L => L.unit).map(L => L.unit).sort((a, b) => b.atk - a.atk);
-    if (hi >= 0 && threats.length && threats[0].atk >= 3) { playCard("cpu", hi, null, threats[0]); render(); await sleep(600); }
+  const P = G.cpu; await sleep(500);
+  if (P.charge === 0 && P.lanes.filter(L => L.unit).length >= 2) { heroPower("cpu"); hud(); await sleep(700); }
+  for (let k = 0; k < 2; k++) { const hi = P.hand.findIndex(id => C[id].type === "spell" && C[id].target === "enemy" && C[id].cost <= P.magic); const th = G.me.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => b.atk - a.atk)[0]; if (hi >= 0 && th && th.atk >= 3) { playCard("cpu", hi, null, th); hud(); await sleep(650); } }
+  for (let k = 0; k < 6; k++) {
+    const op = []; P.hand.forEach((id, hi) => { if (C[id].type !== "creature" || C[id].cost > P.magic) return; for (let l = 0; l < 4; l++) if (canPlace("cpu", id, l)) { const e = unitAt("me", l), cur = unitAt("cpu", l); if (cur && cur.atk >= C[id].atk) continue; op.push({ hi, l, sc: C[id].cost * 10 + C[id].atk + (e ? (C[id].atk >= e.hp ? 6 : -2) : 4) - (cur ? 15 : 0) }); } });
+    if (!op.length) break; op.sort((a, b) => b.sc - a.sc); playCard("cpu", op[0].hi, op[0].l); hud(); await sleep(600);
   }
-  // creatures: biggest affordable first, prefer lanes facing an empty lane or a weaker enemy
-  for (let guard = 0; guard < 6; guard++) {
-    const opts = [];
-    P.hand.forEach((id, hi) => { if (C[id].type !== "creature" || C[id].cost > P.magic) return; for (let l = 0; l < 4; l++) if (canPlace("cpu", id, l)) { const e = G.me.lanes[l].unit; opts.push({ hi, l, score: C[id].cost * 10 + C[id].atk + (e ? (C[id].atk >= e.hp ? 6 : -2) : 4) }); } });
-    if (!opts.length) break;
-    opts.sort((a, b) => b.score - a.score); playCard("cpu", opts[0].hi, opts[0].l); render(); await sleep(550);
-  }
-  for (const [hi, id] of P.hand.entries()) { if (C[id].type === "building" && C[id].cost <= P.magic) { const l = P.lanes.findIndex((L, i) => L.unit && canPlace("cpu", id, i)); if (l >= 0) { playCard("cpu", hi, l); render(); await sleep(450); break; } } }
-  for (const [hi, id] of P.hand.entries()) { if (id === "nap" && C[id].cost <= P.magic) { const t = P.lanes.map(L => L.unit).filter(u => u && u.hp <= u.maxHp - 5)[0]; if (t) { playCard("cpu", hi, null, t); render(); await sleep(450); break; } } }
-  // floops: use them when the creature would not get a good attack anyway
-  for (let l = 0; l < 4; l++) { const u = P.lanes[l].unit; if (!u || !C[u.id].floop || C[u.id].floop.cost > P.magic) continue; const e = G.me.lanes[l].unit; if (u.id === "witch" || (e && e.hp > atkOf("cpu", u) * 2)) { floop("cpu", l); render(); await sleep(450); } }
-  if (P.momentum >= 10) { P.momentum -= 10; P.hype = true; log("<b>The Wraith hits a Hype Moment!</b> (+2/+2 this turn)"); P.lanes.forEach(L => { if (L.unit) { L.unit.hp += 2; } }); }
-  await rumble("cpu");
+  for (const [hi, id] of P.hand.entries()) if (C[id].type === "building" && C[id].cost <= P.magic) { const l = P.lanes.findIndex((L, i) => L.unit && canPlace("cpu", id, i)); if (l >= 0) { playCard("cpu", hi, l); hud(); await sleep(450); break; } }
+  for (const [hi, id] of P.hand.entries()) if (id === "nap" && C[id].cost <= P.magic) { const t = P.lanes.map(L => L.unit).filter(u => u && u.hp <= u.maxHp - 5)[0]; if (t) { playCard("cpu", hi, null, t); hud(); await sleep(450); break; } }
+  for (let l = 0; l < 4; l++) { const u = unitAt("cpu", l); if (u && C[u.id].floop && C[u.id].floop.cost <= P.magic && !u.locked) { floop("cpu", l); hud(); await sleep(450); } }
+  if (P.momentum >= 10) { P.momentum -= 10; P.hype = true; P.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); banner("Wraith: HYPE!", 700); }
+  await sleep(300); battle("cpu");
 }
 
-// ======================================================================= UI
-function unitHtml(s, L, i) {
-  const u = L.unit; if (!u) return "";
-  const c = C[u.id], mine = s === "me", myTurn = G.active === "me" && !busy && !G.over;
-  const flags = [u.trait, u.chilled && "Chilled", u.staggered && "Staggered", u.exhausted && "Exhausted"].filter(Boolean).map(t => `<span class="tag">${t}</span>`).join(" ");
-  let btns = "";
-  if (mine && myTurn) {
-    if (c.floop) btns += `<button class="mini" data-floop="${i}" ${u.exhausted || G.me.magic < c.floop.cost ? "disabled" : ""}>Floop (${c.floop.cost})</button>`;
-    btns += `<button class="mini" data-shift="${i}" ${G.me.magic < 1 ? "disabled" : ""}>Shift (1)</button>`;
-  }
-  return `<div class="unit ${u.exhausted ? "exh" : ""} ${mine ? "" : "cpuU"}" data-u="${s}${i}"><div class="nm">${u.name}</div>
-    <div class="st"><span class="atk">⚔ ${atkOf(s, u)}</span><span class="def">♥ ${u.hp}</span></div>
-    <div>${flags}</div><div class="tx">${c.floop ? "Floop (" + c.floop.cost + "): " + c.floop.text : c.text || ""}</div><div class="btns">${btns}</div></div>`;
+// ===================================================================================== HUD
+function hint(t) { $("hint").textContent = t; $("hint").hidden = !t; }
+function banner(t, ms = 900) { const b = $("banner"); b.textContent = t; b.classList.add("on"); return sleep(ms).then(() => b.classList.remove("on")); }
+function cardHTML(id, i, ok) {
+  if (!C[id]) return `<div class="card land" data-i="${i}"><img src="${artURL(id)}" alt=""><div class="nm">${REALM[id].name}</div><div class="tx">Landscape. ${id === "gourd" ? "Gourd" : "Snow"} creatures go here.</div></div>`;
+  const c = C[id]; return `<div class="card ${sel === i ? "sel" : ""} ${ok ? "" : "no"}" data-i="${i}"><span class="cost">${c.cost}</span><img src="${artURL(id)}" alt=""><div class="nm">${c.name}</div><div class="tx">${c.floop ? "FLOOP (" + c.floop.cost + "): " + c.floop.text : c.text || c.type}</div>${c.type === "creature" ? `<div class="st"><span class="atk">${c.atk}</span><span class="def">${c.hp}</span></div>` : ""}</div>`;
 }
-function render() {
+function hud() {
   if (!G) return;
-  const b = $("board"); let h = "";
-  for (const s of ["cpu", "me"]) {
-    if (s === "me") h += `<div class="divider"></div>`;
-    G[s].lanes.forEach((L, i) => {
-      h += `<div class="lane l-${L.land}" data-lane="${s}${i}"><div class="land"><span>${LANDNAME[L.land]}</span>${L.bld ? `<span class="bld">${C[L.bld].name}</span>` : ""}</div>${unitHtml(s, L, i)}</div>`;
-    });
-  }
-  b.innerHTML = h;
+  const myTurn = phase === "play";
   $("myHp").textContent = Math.max(0, G.me.hp); $("cpuHp").textContent = Math.max(0, G.cpu.hp);
-  $("myChg").textContent = G.me.charge > 0 ? `Soul Harvest in ${G.me.charge}` : "Soul Harvest READY"; $("myChg").className = "chg" + (G.me.charge ? "" : " ready");
-  $("cpuChg").textContent = G.cpu.charge > 0 ? `Ember Surge in ${G.cpu.charge}` : "Ember Surge READY"; $("cpuChg").className = "chg" + (G.cpu.charge ? "" : " ready");
-  $("magic").textContent = G.me.magic;
-  $("mom").innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < G.me.momentum ? "on" : ""}"></i>`).join("");
-  const myTurn = G.active === "me" && !busy && !G.over;
-  $("btnBattle").disabled = !myTurn; $("btnSwap").disabled = !myTurn || swapUsed || sel == null;
-  $("btnPower").disabled = !myTurn || G.me.charge > 0 || !G.cpu.lanes.some(L => L.unit);
+  $("myHpB").style.width = Math.max(0, G.me.hp / 30 * 100) + "%"; $("cpuHpB").style.width = Math.max(0, G.cpu.hp / 30 * 100) + "%";
+  for (const [s, el] of [["me", "myTurns"], ["cpu", "cpuTurns"]]) { const r = G[s].charge === 0; $(el).textContent = r ? "READY!" : G[s].charge + " TURNS"; $(el).className = "turns" + (r ? " r" : ""); }
+  $("myFace").classList.toggle("ready", myTurn && G.me.charge === 0);
+  $("orb").textContent = phase === "lands" || phase === "spin" ? "–" : G.me.magic;
+  $("momb").innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < G.me.momentum ? "on" : ""}"></i>`).join("");
   $("btnHype").disabled = !myTurn || G.me.momentum < 10;
-  $("hand").innerHTML = G.me.hand.map((id, i) => { const c = C[id]; const ok = myTurn && c.cost <= G.me.magic;
-    return `<div class="card ${sel === i ? "sel" : ""} ${ok ? "" : "no"}" data-hand="${i}"><div class="top"><span class="cost">${c.cost}</span><span class="realm r-${c.realm}">${c.realm}</span></div>
-    <div class="nm">${c.name}</div><div class="tp">${c.type}${c.type === "creature" ? ` · <span class="atk">⚔${c.atk}</span> <span class="def">♥${c.hp}</span>` : ""}${c.trait ? ` · ${c.trait}` : ""}</div>
-    <div class="tx">${c.floop ? "Floop (" + c.floop.cost + "): " + c.floop.text : c.text || ""}</div></div>`; }).join("");
-  markTargets();
+  $("btnBattle").disabled = !myTurn;
+  $("cChest").textContent = G.me.chests; $("cCoin").textContent = coins; $("cDeck").textContent = G.me.deck.length; $("cDisc").textContent = G.me.discard.length;
+  $("hand").hidden = phase === "combat";
+  $("hand").innerHTML = G.me.hand.map((id, i) => cardHTML(id, i, phase === "lands" || (myTurn && C[id] && C[id].cost <= G.me.magic))).join("");
+  for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) glowTile(s, i, false);
+  if (phase === "lands") for (let i = 0; i < 4; i++) if (!G.me.lanes[i].land) glowTile("me", i, true);
+  if (sel != null && myTurn) { const id = G.me.hand[sel], c = C[id]; for (let i = 0; i < 4; i++) { if ((c.type === "creature" || c.type === "building") && canPlace("me", id, i)) glowTile("me", i, true); if (c.target === "enemy" && unitAt("cpu", i)) glowTile("cpu", i, true); if (c.target === "ally" && unitAt("me", i)) glowTile("me", i, true); if (c.target === "lane") glowTile("me", i, true); } }
+  buildLabels();
 }
-let pendingShift = null;
-function markTargets() {
-  if (pendingShift != null) { [pendingShift - 1, pendingShift + 1].forEach(l => { if (l >= 0 && l < 4 && !G.me.lanes[l].unit) document.querySelector(`[data-lane="me${l}"]`)?.classList.add("target"); }); $("hint").textContent = "Pick an adjacent empty lane to shift into."; return; }
-  if (sel == null) { $("hint").textContent = G.active === "me" ? "Pick a card from your hand, then a glowing lane. Or press Rumble!" : "The Wraith is thinking…"; return; }
-  const c = C[G.me.hand[sel]];
-  if (c.type === "creature" || c.type === "building") { for (let l = 0; l < 4; l++) if (canPlace("me", G.me.hand[sel], l)) document.querySelector(`[data-lane="me${l}"]`).classList.add("target"); $("hint").textContent = `Place ${c.name} on a glowing lane.`; }
-  else if (c.target === "enemy") { G.cpu.lanes.forEach((L, l) => L.unit && document.querySelector(`[data-u="cpu${l}"]`).classList.add("target")); $("hint").textContent = "Pick an enemy creature."; }
-  else if (c.target === "ally") { G.me.lanes.forEach((L, l) => L.unit && document.querySelector(`[data-u="me${l}"]`).classList.add("target")); $("hint").textContent = "Pick one of your creatures."; }
-  else if (c.target === "lane") { for (let l = 0; l < 4; l++) document.querySelector(`[data-lane="me${l}"]`).classList.add("target"); $("hint").textContent = "Pick a lane to erupt."; }
+let coins = 0, fightLane = null;
+// per-creature labels (ATK + HP bar) and FLOOP buttons, placed over the 3D figures every frame
+function buildLabels() {
+  let h = "";
+  for (const s of ["me", "cpu"]) G[s].lanes.forEach((L, i) => {
+    const u = L.unit; if (!u) return;
+    if (phase === "combat" && fightLane !== i) return;   // during a fight only the two fighters show their stats
+    const tags = [u.trait, u.locked && "No Floop", u.staggered && "Staggered"].filter(Boolean).join(" · ");
+    h += `<div class="lbl" data-l="${s}${i}"><div class="a">${atkOf(s, u)}</div><div class="hb"><i style="width:${Math.max(0, u.hp / u.maxHp * 100)}%"></i></div><div class="hv">${Math.max(0, u.hp)}/${u.maxHp}</div>${tags ? `<div class="tg">${tags}</div>` : ""}</div>`;
+    if (s === "me" && C[u.id].floop && phase !== "combat") h += `<button class="floop" data-f="${i}" ${phase !== "play" || u.flooped || u.locked || G.me.magic < C[u.id].floop.cost ? "disabled" : ""}>FLOOP</button>`;
+  });
+  $("labels").innerHTML = h;
 }
-$("hand").addEventListener("click", e => {
-  const el = e.target.closest("[data-hand]"); if (!el || G.active !== "me" || busy || G.over) return;
-  const i = +el.dataset.hand; pendingShift = null; sel = sel === i ? null : i; render();
+const _p = new THREE.Vector3();
+function placeLabels() {
+  if (!G) return;
+  for (const el of $("labels").children) {
+    const key = el.dataset.l || ("me" + el.dataset.f), s = key.startsWith("me") ? "me" : "cpu", i = +key.slice(-1), L = G[s].lanes[i]; if (!L.fig) continue;
+    _p.set(L.fig.position.x, el.dataset.l ? 1.38 : 0.0, L.fig.position.z + (el.dataset.l ? 0 : .5)).project(cam);
+    el.style.left = ((_p.x + 1) / 2 * innerWidth) + "px"; el.style.top = ((1 - _p.y) / 2 * innerHeight) + "px";
+  }
+}
+
+// ===================================================================================== INPUT: drag or tap cards onto lanes
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function tileAt(x, y) { mouse.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects([...tiles.me, ...tiles.cpu, ...[...G.me.lanes, ...G.cpu.lanes].filter(L => L.fig).map(L => L.fig.userData.card)], false)[0]; if (!hit) return null; if (hit.object.userData.side) return hit.object.userData; for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) if (G[s].lanes[i].fig && G[s].lanes[i].fig.userData.card === hit.object) return { side: s, lane: i }; return null; }
+function tryDrop(hi, tl) {
+  if (!tl) return false; const id = G.me.hand[hi];
+  if (phase === "lands") { if (tl.side !== "me" || G.me.lanes[tl.lane].land) return false; G.me.lanes[tl.lane].land = id; setLandTile("me", tl.lane, id); G.me.hand.splice(hi, 1); sel = null; hud(); if (!G.me.hand.length) landsPlaced(); return true; }
+  if (phase !== "play") return false;
+  const c = C[id]; if (c.cost > G.me.magic) { hint("Not enough magic."); return false; }
+  if ((c.type === "creature" || c.type === "building") && tl.side === "me" && canPlace("me", id, tl.lane)) { playCard("me", hi, tl.lane); }
+  else if (c.target === "enemy" && tl.side === "cpu" && unitAt("cpu", tl.lane)) playCard("me", hi, null, unitAt("cpu", tl.lane));
+  else if (c.target === "ally" && tl.side === "me" && unitAt("me", tl.lane)) playCard("me", hi, null, unitAt("me", tl.lane));
+  else if (c.target === "lane") playCard("me", hi, null, tl.lane);
+  else { if (c.type === "creature" && tl.side === "me") hint(`${c.name} needs a ${REALM[c.realm].name} lane.`); return false; }
+  sel = null; hud(); return true;
+}
+let drag = null;
+$("hand").addEventListener("pointerdown", e => {
+  const el = e.target.closest(".card"); if (!el || !(phase === "play" || phase === "lands")) return;
+  const i = +el.dataset.i; drag = { i, x: e.clientX, y: e.clientY, ghost: null, moved: false }; showPreview(G.me.hand[i]);
+  el.setPointerCapture(e.pointerId);
 });
-$("board").addEventListener("click", e => {
-  if (G.active !== "me" || busy || G.over) return;
-  const fb = e.target.closest("[data-floop]"); if (fb) { floop("me", +fb.dataset.floop); render(); return; }
-  const sb = e.target.closest("[data-shift]"); if (sb) { pendingShift = +sb.dataset.shift; sel = null; render(); return; }
-  const laneEl = e.target.closest("[data-lane]"); const unitEl = e.target.closest("[data-u]");
-  if (pendingShift != null && laneEl && laneEl.dataset.lane.startsWith("me")) { shift("me", pendingShift, +laneEl.dataset.lane.slice(2)); pendingShift = null; render(); return; }
-  if (sel == null) return;
-  const id = G.me.hand[sel], c = C[id]; if (c.cost > G.me.magic) return;
-  if ((c.type === "creature" || c.type === "building") && laneEl && laneEl.dataset.lane.startsWith("me")) { const l = +laneEl.dataset.lane.slice(2); if (canPlace("me", id, l)) { playCard("me", sel, l); sel = null; render(); } }
-  else if (c.target === "enemy" && unitEl && unitEl.dataset.u.startsWith("cpu")) { const t = G.cpu.lanes[+unitEl.dataset.u.slice(3)].unit; playCard("me", sel, null, t); sel = null; render(); }
-  else if (c.target === "ally" && unitEl && unitEl.dataset.u.startsWith("me")) { const t = G.me.lanes[+unitEl.dataset.u.slice(2)].unit; playCard("me", sel, null, t); sel = null; render(); }
-  else if (c.target === "lane" && laneEl && laneEl.dataset.lane.startsWith("me")) { playCard("me", sel, null, +laneEl.dataset.lane.slice(2)); sel = null; render(); }
+addEventListener("pointermove", e => {
+  if (!drag) return; if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12) { drag.moved = true; sel = drag.i; hud(); const src = $("hand").children[drag.i]; drag.ghost = src.cloneNode(true); drag.ghost.classList.add("ghost"); document.body.appendChild(drag.ghost); }
+  if (drag.ghost) { drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px"; }
 });
-$("btnBattle").onclick = () => { sel = null; pendingShift = null; rumble("me"); };
-$("btnSwap").onclick = () => { if (sel == null || swapUsed) return; const id = G.me.hand.splice(sel, 1)[0]; G.me.discard.push(id); draw("me"); swapUsed = true; sel = null; log(`You swap away ${C[id].name}.`); render(); };
-$("btnPower").onclick = () => { if (heroPower("me")) render(); };
-$("btnHype").onclick = () => { if (G.me.momentum < 10) return; G.me.momentum -= 10; G.me.hype = true; G.me.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); log("<b>HYPE MOMENT!</b> Your creatures get +2/+2 this turn."); anim("me", "Attack"); banner("HYPE!", 700); render(); };
-$("quick").onchange = (e) => { quickFights = e.target.checked; };
-$("again").onclick = () => { $("over").close(); newGame(); };
-newGame();
-window.__lr = { get G() { return G; }, newGame, rumble };
+addEventListener("pointerup", e => {
+  if (drag) { const d = drag; drag = null; if (d.ghost) d.ghost.remove(); $("preview").hidden = true;
+    if (d.moved) { if (!tryDrop(d.i, tileAt(e.clientX, e.clientY))) { sel = null; hud(); } } else { sel = sel === d.i ? null : d.i; hud(); } return; }
+  if (e.target === canvas && sel != null) { if (!tryDrop(sel, tileAt(e.clientX, e.clientY))) { sel = null; hud(); } }
+});
+function showPreview(id) { const p = $("preview"); if (!C[id]) { p.hidden = true; return; } const c = C[id]; p.innerHTML = `<img src="${artURL(id)}" alt=""><div class="b"><div class="nm">${c.name}</div><div class="tp">${c.cost} magic · ${c.type} · ${REALM[c.realm].name}${c.trait ? " · " + c.trait : ""}</div><div>${c.floop ? "<b>FLOOP (" + c.floop.cost + "):</b> " + c.floop.text : c.text || ""}</div>${c.type === "creature" ? `<div style="margin-top:6px;font-weight:900"><span class="atk">⚔ ${c.atk}</span> &nbsp; <span class="def">♥ ${c.hp}</span></div>` : ""}</div>`; p.hidden = false; }
+$("labels").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b && phase === "play") { floop("me", +b.dataset.f); hud(); } });
+$("btnBattle").onclick = () => { if (phase === "play") { sel = null; battle("me"); } };
+$("myFace").onclick = () => { if (phase === "play" && heroPower("me")) hud(); };
+$("btnHype").onclick = () => { if (phase !== "play" || G.me.momentum < 10) return; G.me.momentum -= 10; G.me.hype = true; G.me.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); heroAnim("me", "Attack"); banner("HYPE!", 800); hud(); };
+$("gear").onclick = () => { $("menu").hidden = !$("menu").hidden; };
+$("optClassic").onchange = e => { opts.classic = e.target.checked; };
+$("optQuick").onchange = e => { opts.quick = e.target.checked; };
+$("optRestart").onclick = () => { $("menu").hidden = true; newGame(); };
+$("again").onclick = () => newGame();
+$("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const n = 20 + rnd(60); coins += n; ch.classList.add("open"); ch.textContent = "+" + n + " coins"; hud(); });
+
+// ===================================================================================== BOOT
+fetchModel().then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej))).then(gltf => { setupHeroes(gltf); })
+  .catch(err => console.warn("model:", err.message))
+  .finally(() => { $("loading").remove(); newGame(); });
+window.__lr = { get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle };
 </script>
