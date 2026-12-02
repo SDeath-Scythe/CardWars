@@ -944,7 +944,7 @@ def grip(deg, x=-0.05):
 
 
 WIND = {"spine": ("rot", X, -10), "chest": ("rot", (1, 0, 0.3), -16), "head": ("rot", X, 4), "jaw": ("rot", X, 16),
-        "upperarm.R": ("aim", (-0.25, 0.15, 0.95)), "forearm.R": ("aim", (-0.08, 0.05, 1.0)), "hand.R": grip(84),
+        "upperarm.R": ("aim", (-0.4, 0.15, 0.9)), "forearm.R": ("aim", (-0.15, 0.1, 0.98)), "hand.R": grip(84),
         "upperarm.L": ("aim", (0.75, -0.35, 0.3)), "forearm.L": ("aim", (0.6, -0.6, 0.45)),
         "tail.01": ("rot", X, -12), "tail.02": ("rot", X, -14), "tail.03": ("rot", X, -18), "crown": ("rot", X, -6)}
 key(A["Attack"], 0, {})
@@ -1185,6 +1185,7 @@ cam = bpy.data.objects.new("CAM_Wraith_Hero", cam_d); ENV.objects.link(cam); sce
 c = cam.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 shots = {
     "hero": ((-2.5, -5.6, 1.35), (-0.2, 0, 1.15), 50),
+    "pose": ((-3.1, -6.9, 1.55), (-0.2, 0, 1.35), 50),      # wider: room for the raised glaive
     "front": ((0, -5.6, 1.2), (0, 0, 1.15), 50),
     "side": ((-5.6, 0, 1.2), (0, 0, 1.15), 50),
     "back": ((1.5, 5.2, 1.4), (0, 0, 1.15), 50),
@@ -1194,16 +1195,37 @@ shots = {
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "ember_wraith.blend"))
 
+# measurements for the report
+dg = bpy.context.evaluated_depsgraph_get()
+zs_body, zs_all = [], []
+for o in CHAR.all_objects:
+    if o.type != "MESH":
+        continue
+    ev = o.evaluated_get(dg); me = ev.to_mesh()
+    zz = [(ev.matrix_world @ v.co).z for v in me.vertices]
+    ev.to_mesh_clear()
+    if zz:
+        zs_all += [min(zz), max(zz)]
+        if "hand_R" not in o.name:
+            zs_body += [min(zz), max(zz)]
+print("MEASURE body z range %.3f..%.3f, with glaive %.3f..%.3f" % (min(zs_body), max(zs_body), min(zs_all), max(zs_all)))
+print("MEASURE head bone head/tail", tuple(round(x, 3) for x in arm_d.bones["head"].head_local), tuple(round(x, 3) for x in arm_d.bones["head"].tail_local))
+print("MEASURE hand.R bone head", tuple(round(x, 3) for x in arm_d.bones["hand.R"].head_local))
+
 for sname in [s for s in SHOTS.split(",") if s]:
     rest_pose()
     if "@" in sname:  # e.g. Attack@15 renders that frame from the hero camera
         pose_name, fr = sname.split("@")
         ARM.animation_data.action = A[pose_name]; scene.frame_set(int(fr))
-        loc, aim, lens = shots["hero"]
+        loc, aim, lens = shots["pose"]
     else:
         scene.frame_set(0)
         loc, aim, lens = shots[sname]
     cam.location = loc; tgt.location = aim; cam_d.lens = lens
+    full = (not PREVIEW) and sname in ("hero", "head34")      # beauty shots full quality, the rest light
+    scene.render.resolution_x = 1440 if full else (960 if not PREVIEW else 800)
+    scene.render.resolution_y = int(scene.render.resolution_x * 9 / 16)
+    scene.cycles.samples = 64 if full else (32 if not PREVIEW else 20)
     tag = sname.replace("@", "_f")
     scene.render.filepath = os.path.join(OUT, f"wraith_{tag}{'_preview' if PREVIEW else ''}.png")
     bpy.ops.render.render(write_still=True)
