@@ -1,0 +1,584 @@
+"""Grave Reaper: procedural character build for Blender 4.2.
+Run:  blender -b -P build_reaper.py -- [--preview] [--shots hero,front,side,back]
+Outputs (next to this file): reaper.blend, reaper.glb (character only), renders/*.png
+Facing: -Y (front), Z up, 1 unit = 1 m, ~1.95 m tall. Origin at the feet.
+"""
+import bpy, bmesh, math, random, sys, os
+from mathutils import Vector, Matrix, Quaternion
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+PREVIEW = "--preview" in ARGS
+SHOTS = "hero"
+for i, a in enumerate(ARGS):
+    if a == "--shots" and i + 1 < len(ARGS):
+        SHOTS = ARGS[i + 1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "renders")
+os.makedirs(OUT, exist_ok=True)
+rng = random.Random(7)
+
+# ---------------------------------------------------------------- scene reset
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+CHAR = bpy.data.collections.new("CHAR_GraveReaper"); scene.collection.children.link(CHAR)
+ENV = bpy.data.collections.new("ENV_Graveyard"); scene.collection.children.link(ENV)
+
+
+def link(obj, coll):
+    for c in obj.users_collection:
+        c.objects.unlink(obj)
+    coll.objects.link(obj)
+    return obj
+
+
+# ---------------------------------------------------------------- materials
+def mat(name, color, metal=0.0, rough=0.6, emit=None, strength=0.0, noise=0.0, noise_scale=8.0, sheen=0.0, bump=0.25):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Metallic"].default_value = metal
+    b.inputs["Roughness"].default_value = rough
+    if sheen:
+        b.inputs["Sheen Weight"].default_value = sheen
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1)
+        b.inputs["Emission Strength"].default_value = strength
+    if noise:  # break up flat surfaces: noise drives colour variation + bump
+        tex = nt.nodes.new("ShaderNodeTexNoise"); tex.inputs["Scale"].default_value = noise_scale
+        tex.inputs["Detail"].default_value = 8
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = (*[c * (1 - noise) for c in color], 1)
+        ramp.color_ramp.elements[1].color = (*[min(1, c * (1 + noise)) for c in color], 1)
+        nt.links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        bn = nt.nodes.new("ShaderNodeBump"); bn.inputs["Strength"].default_value = bump
+        nt.links.new(tex.outputs["Fac"], bn.inputs["Height"])
+        nt.links.new(bn.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def srgb(h):
+    h = h.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+
+M = {
+    "cloth": mat("MAT_Reaper_Cloth", srgb("#2c2e30"), 0, 0.9, noise=0.35, noise_scale=14, sheen=0.25, bump=0.15),
+    "cloth_dark": mat("MAT_Reaper_ClothDark", srgb("#1f2123"), 0, 0.92, noise=0.3, noise_scale=10, sheen=0.2, bump=0.15),
+    "steel": mat("MAT_Reaper_Steel", srgb("#3a4045"), 1.0, 0.45, noise=0.35, noise_scale=12, bump=0.04),
+    "steel_edge": mat("MAT_Reaper_SteelEdge", srgb("#8b939a"), 1.0, 0.3),
+    "blade": mat("MAT_Reaper_Blade", srgb("#2c3034"), 1.0, 0.3, noise=0.3, noise_scale=10, bump=0.03),
+    "leather": mat("MAT_Reaper_Leather", srgb("#3d2b1f"), 0, 0.6, noise=0.3, noise_scale=20),
+    "wood": mat("MAT_Reaper_Shaft", srgb("#241c17"), 0, 0.7, noise=0.3, noise_scale=25),
+    "bone": mat("MAT_Reaper_Bone", srgb("#9a917f"), 0, 0.6, noise=0.35, noise_scale=18, bump=0.2),
+    "socket": mat("MAT_Reaper_Socket", (0.005, 0.005, 0.006), 0, 0.9),
+    "glow": mat("MAT_Reaper_GlowEye", srgb("#3fb0ff"), 0, 0.4, emit=srgb("#3a9bff"), strength=12),
+    "rune": mat("MAT_Reaper_Rune", srgb("#3fb0ff"), 0, 0.4, emit=srgb("#2f8fff"), strength=6),
+    "ember": mat("MAT_Reaper_Ember", srgb("#3fb0ff"), 0, 0.4, emit=srgb("#3a9bff"), strength=6),
+    "wisp": mat("MAT_Reaper_Wisp", srgb("#3fb0ff"), 0, 0.4, emit=srgb("#1468ff"), strength=1.4),
+}
+# spirit wisps: emission + transparency so they read as flame, not tubes
+w = M["wisp"]; w.blend_method = "BLEND" if hasattr(w, "blend_method") else None
+b = w.node_tree.nodes["Principled BSDF"]; b.inputs["Alpha"].default_value = 0.3
+
+
+# ---------------------------------------------------------------- helpers
+def active():
+    return bpy.context.active_object
+
+
+def finish(obj, m, coll=CHAR, smooth=True, sub=0, bevel=0.0, name=None):
+    if name:
+        obj.name = name
+    obj.data.materials.clear(); obj.data.materials.append(m)
+    if smooth:
+        for p in obj.data.polygons:
+            p.use_smooth = True
+    if bevel:
+        md = obj.modifiers.new("Bevel", "BEVEL"); md.width = bevel; md.segments = 2; md.limit_method = "ANGLE"
+    if sub:
+        md = obj.modifiers.new("Subsurf", "SUBSURF"); md.levels = sub; md.render_levels = sub
+    return link(obj, coll)
+
+
+def cyl_between(p1, p2, r1, m, r2=None, verts=16, name="part", sub=0, bevel=0.0):
+    p1, p2 = Vector(p1), Vector(p2)
+    v = p2 - p1
+    bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r1, radius2=r1 if r2 is None else r2,
+                                    depth=v.length, location=(p1 + p2) / 2)
+    o = active()
+    o.rotation_mode = "QUATERNION"
+    o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(v.normalized())
+    return finish(o, m, name=name, sub=sub, bevel=bevel)
+
+
+def sphere(loc, r, scale, m, name, sub=1, segs=24, rings=14):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=rings, radius=r, location=loc)
+    o = active(); o.scale = scale
+    return finish(o, m, name=name, sub=sub)
+
+
+def box(loc, size, m, name, rot=(0, 0, 0), bevel=0.0, coll=CHAR):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
+    o = active(); o.scale = size
+    return finish(o, m, name=name, bevel=bevel, coll=coll, smooth=False)
+
+
+def apply_scale(o):
+    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+
+
+def mesh_from_bm(bm, name, m, coll=CHAR, thick=0.0, sub=0, smooth=True):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); coll.objects.link(o)
+    o.data.materials.append(m)
+    if smooth:
+        for p in me.polygons:
+            p.use_smooth = True
+    if thick:
+        md = o.modifiers.new("Solidify", "SOLIDIFY"); md.thickness = thick; md.offset = 0
+    if sub:
+        md = o.modifiers.new("Subsurf", "SUBSURF"); md.levels = sub; md.render_levels = sub
+    return o
+
+
+# ---------------------------------------------------------------- cloth: tattered tube
+def tattered(name, z_top, z_bot, r_top, r_bot, a0, a1, n_around, n_rings, tatter_from, m,
+             depth_y=0.75, wind=0.0, folds=0.035, thick=0.012, seed=1, closed=False, hunch=0.0):
+    """Cloth sheet wrapped around Z between angles a0..a1 (radians, 0 = +X, -pi/2 = front).
+    Bottom part is shredded into strips; wind pushes the hem toward +X."""
+    r = random.Random(seed)
+    bm = bmesh.new()
+    cols = n_around if closed else n_around + 1
+    grid = []
+    for i in range(n_rings + 1):
+        t = i / n_rings
+        z = z_top + (z_bot - z_top) * t
+        rad = r_top + (r_bot - r_top) * (t ** 0.8)
+        row = []
+        for j in range(cols):
+            a = a0 + (a1 - a0) * j / n_around
+            fr = rad * (1 + folds * math.sin(9 * a + 3.1 * t) * t + folds * 0.6 * math.sin(17 * a) * t)
+            x = math.cos(a) * fr + wind * t ** 2 * (0.4 + 0.6 * max(0, math.sin(a)))
+            y = math.sin(a) * fr * depth_y + hunch * (1 - t)
+            zz = z + r.uniform(-0.01, 0.01) * t
+            row.append(bm.verts.new((x, y, zz)))
+        grid.append(row)
+    # each column of faces gets its own hem length (strips)
+    hem = []
+    for j in range(n_around):
+        if r.random() < 0.18:
+            hem.append(1.0)  # some full-length strips
+        else:
+            hem.append(tatter_from + r.random() * (1 - tatter_from))
+    for i in range(n_rings):
+        for j in range(n_around):
+            if (i + 1) / n_rings > hem[j]:
+                continue
+            j2 = (j + 1) % cols
+            bm.faces.new((grid[i][j], grid[i][j2], grid[i + 1][j2], grid[i + 1][j]))
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    # pointed strip ends: pull the lowest verts of each strip together a little
+    o = mesh_from_bm(bm, name, m, thick=thick, sub=1)
+    d = o.modifiers.new("Folds", "DISPLACE")
+    tex = bpy.data.textures.new(name + "_tex", "CLOUDS"); tex.noise_scale = 0.25
+    d.texture = tex; d.strength = 0.03; d.mid_level = 0.5
+    o.modifiers.move(len(o.modifiers) - 1, 0)
+    return o
+
+
+# ================================================================ BODY
+# Skull (inside the hood): cranium + face, sockets carved with booleans, glowing eyes inside
+HEAD = Vector((0, -0.02, 1.70))
+
+
+def carve(target, cutter):
+    md = target.modifiers.new("Carve", "BOOLEAN"); md.operation = "DIFFERENCE"; md.object = cutter; md.solver = "EXACT"
+    bpy.ops.object.select_all(action="DESELECT"); target.select_set(True); bpy.context.view_layer.objects.active = target
+    bpy.ops.object.modifier_apply(modifier="Carve")
+    bpy.data.objects.remove(cutter, do_unlink=True)
+
+
+bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=0.1, location=HEAD)
+skull = active(); skull.name = "SM_Reaper_Skull"; skull.scale = (0.78, 0.92, 1.0)
+apply_scale(skull)
+bm = bmesh.new(); bm.from_mesh(skull.data)
+for v in bm.verts:  # narrow the lower face into a muzzle
+    if v.co.z < -0.01:
+        k = min(1, (-0.01 - v.co.z) / 0.09)
+        v.co.x *= 1 - 0.35 * k
+        v.co.y = v.co.y * (1 - 0.15 * k) - 0.012 * k
+bm.to_mesh(skull.data); bm.free()
+for sx in (-1, 1):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.027, location=HEAD + Vector((0.032 * sx, -0.088, 0.006)))
+    cut = active(); cut.scale = (1.1, 1.3, 0.95); carve(skull, cut)
+bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.014, depth=0.06, location=HEAD + Vector((0, -0.09, -0.038)), rotation=(math.pi / 2, 0, math.pi))
+carve(skull, active())
+finish(skull, M["bone"], sub=1)
+for sx in (-1, 1):
+    sphere(HEAD + Vector((0.032 * sx, -0.07, 0.006)), 0.02, (1, 1, 1), M["socket"], "SM_Reaper_SocketBack", sub=0, segs=12, rings=8)
+    sphere(HEAD + Vector((0.032 * sx, -0.083, 0.004)), 0.008, (1, 1, 1), M["glow"], "SM_Reaper_Eye", sub=1, segs=12, rings=8)
+    sphere(HEAD + Vector((0.04 * sx, -0.066, -0.026)), 0.014, (0.9, 1.2, 0.6), M["bone"], "SM_Reaper_Cheekbone", sub=1, segs=12, rings=8)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.05, location=HEAD + Vector((0, -0.055, -0.095)))
+jaw = active(); jaw.scale = (0.95, 0.9, 0.42); finish(jaw, M["bone"], sub=1, name="SM_Reaper_Jaw")
+for row, z in (("U", -0.068), ("L", -0.083)):  # two curved rows of teeth
+    for k in range(8):
+        a = math.radians(-50 + k * (100 / 7))
+        p = HEAD + Vector((math.sin(a) * 0.036, -0.06 - math.cos(a) * 0.036, z))
+        box(p, (0.008, 0.006, 0.013), M["bone"], f"SM_Reaper_Tooth{row}{k}", rot=(0, 0, -a), bevel=0.0015)
+
+# Hood: sphere opened at the front, peaked, draping to the shoulders
+bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=1, location=(0, 0, 0))
+hood = active(); hood.name = "SM_Reaper_Hood"
+bm = bmesh.new(); bm.from_mesh(hood.data)
+for v in bm.verts:
+    x, y, z = v.co
+    v.co = Vector((x * 0.165, y * 0.2 + 0.01, z * 0.27))
+    if v.co.z > 0.16:  # peak, pulled back
+        v.co.y += (v.co.z - 0.16) * 0.9
+        v.co.z += (v.co.z - 0.16) * 0.6
+    if v.co.z < -0.05:  # flare toward shoulders
+        f = (-0.05 - v.co.z) * 2.2
+        v.co.x *= 1 + f; v.co.y *= 1 + f * 0.6
+kill = [v for v in bm.verts if v.co.y < -0.04 and (v.co.x / 0.095) ** 2 + ((v.co.z + 0.03) / 0.14) ** 2 < 1]
+bmesh.ops.delete(bm, geom=kill, context="VERTS")
+bm.to_mesh(hood.data); bm.free()
+hood.location = HEAD + Vector((0, 0.01, 0.02))
+sol = hood.modifiers.new("Solidify", "SOLIDIFY"); sol.thickness = 0.018
+finish(hood, M["cloth_dark"], sub=2)
+
+# Neck / spine
+cyl_between(HEAD + Vector((0, 0.02, -0.12)), (0, 0.02, 1.5), 0.035, M["bone"], name="SM_Reaper_Neck")
+
+# Torso core + lamellar chest bands (tier-2 panel breaks)
+torso = cyl_between((0, 0, 1.02), (0, 0.01, 1.50), 0.17, M["cloth_dark"], r2=0.2, verts=24, name="SM_Reaper_Torso", sub=1)
+torso.scale = (1.15, 0.72, 1)
+for k in range(6):
+    z = 1.13 + k * 0.058
+    rr = 0.205 + 0.012 * math.sin(k * 0.9)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rr, depth=0.05, location=(0, 0.0, z))
+    band = active(); band.scale = (1.18, 0.76, 1)
+    finish(band, M["steel"] if k % 2 == 0 else M["steel_edge"] if k == 5 else M["steel"], bevel=0.008, name=f"SM_Reaper_ChestBand{k}")
+# chest plate with engraved rim
+bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.2, location=(0, -0.07, 1.36))
+cp = active(); cp.scale = (1.0, 0.55, 0.85); finish(cp, M["steel"], sub=1, name="SM_Reaper_ChestPlate")
+box((0, -0.175, 1.37), (0.02, 0.02, 0.2), M["steel_edge"], "SM_Reaper_ChestRidge", bevel=0.006)
+for k in range(3):  # rune strip on the chest
+    box((-0.04 + k * 0.04, -0.168, 1.36), (0.008, 0.004, 0.05), M["rune"], f"SM_Reaper_ChestRune{k}")
+
+# Belt + buckle + hanging chain
+bpy.ops.mesh.primitive_torus_add(major_radius=0.235, minor_radius=0.03, location=(0, 0, 1.05))
+belt = active(); belt.scale = (1.12, 0.78, 0.9); finish(belt, M["leather"], name="SM_Reaper_Belt")
+bpy.ops.mesh.primitive_torus_add(major_radius=0.215, minor_radius=0.018, location=(0, 0, 0.98))
+belt2 = active(); belt2.scale = (1.12, 0.8, 0.9); finish(belt2, M["leather"], name="SM_Reaper_Belt2")
+box((0, -0.19, 1.05), (0.08, 0.025, 0.065), M["steel_edge"], "SM_Reaper_Buckle", bevel=0.006)
+for k in range(9):
+    a = k * 0.5
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.012, minor_radius=0.003, location=(0.12 + 0.01 * math.sin(k), -0.17, 1.02 - k * 0.022),
+                                     rotation=(0, (k % 2) * math.pi / 2, 0))
+    finish(active(), M["steel_edge"], name=f"SM_Reaper_Chain{k}")
+
+# Pauldrons: stacked plates + spikes (big silhouette read)
+for sx in (-1, 1):
+    base = Vector((0.27 * sx, 0.0, 1.47))
+    for k in range(3):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.13 - k * 0.012,
+                                             location=base + Vector((0.025 * sx * k, 0, -0.045 * k)))
+        p = active(); p.scale = (1.15, 1.0, 0.55)
+        finish(p, M["steel"], sub=1, name=f"SM_Reaper_Pauldron{k}")
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.13 - k * 0.012, minor_radius=0.006,
+                                         location=base + Vector((0.025 * sx * k, 0, -0.045 * k - 0.005)))
+        e = active(); e.scale = (1.15, 1.0, 1); finish(e, M["steel_edge"], name=f"SM_Reaper_PauldronEdge{k}")
+    for k in range(4):  # spikes
+        a = -0.6 + k * 0.45
+        tip = base + Vector((math.cos(a) * 0.08 * sx + 0.05 * sx, math.sin(a) * 0.08, 0.06))
+        cyl_between(tip, tip + Vector((0.07 * sx, 0.01 * k - 0.02, 0.11)), 0.02, M["steel"], r2=0.0, verts=8,
+                    name="SM_Reaper_Spike")
+
+# Arms (right arm holds the scythe in front, left arm low at the side)
+R_SH, R_EL, R_WR = Vector((-0.3, 0.0, 1.42)), Vector((-0.4, -0.12, 1.17)), Vector((-0.33, -0.3, 1.06))
+L_SH, L_EL, L_WR = Vector((0.3, 0.0, 1.42)), Vector((0.37, 0.03, 1.13)), Vector((0.36, -0.04, 0.88))
+for sh, el, wr, side in ((R_SH, R_EL, R_WR, "R"), (L_SH, L_EL, L_WR, "L")):
+    cyl_between(sh, el, 0.06, M["cloth_dark"], r2=0.05, name=f"SM_Reaper_UpperArm_{side}", sub=1)
+    cyl_between(el, wr, 0.045, M["cloth_dark"], r2=0.035, name=f"SM_Reaper_Forearm_{side}", sub=1)
+    sphere(el, 0.06, (1, 1, 1), M["steel"], f"SM_Reaper_Elbow_{side}", sub=1)
+    # bracer with glowing runes
+    mid = el.lerp(wr, 0.55)
+    br = cyl_between(el.lerp(wr, 0.25), el.lerp(wr, 0.92), 0.058, M["steel"], r2=0.05, verts=16, name=f"SM_Reaper_Bracer_{side}", bevel=0.006)
+    d = (wr - el).normalized()
+    side_v = d.cross(Vector((0, 0, 1))).normalized()
+    for k in range(3):
+        p = el.lerp(wr, 0.4 + k * 0.15) - side_v * 0.058 * (1 if side == "R" else -1) + Vector((0, -0.01, 0))
+        box(p, (0.012, 0.012, 0.025), M["rune"], f"SM_Reaper_BracerRune_{side}{k}")
+    # bony hand: palm + 4 curled two-segment fingers + thumb
+    hand_dir = d
+    palm = wr + hand_dir * 0.05
+    sphere(palm, 0.035, (1, 0.7, 1.15), M["bone"], f"SM_Reaper_Palm_{side}", sub=1, segs=12, rings=8)
+    for f in range(4):
+        off = side_v * (-0.027 + f * 0.018)
+        k1 = palm + hand_dir * 0.035 + off
+        k2 = k1 + hand_dir * 0.03 + Vector((0, -0.02, -0.01))
+        k3 = k2 + Vector((0, -0.005, -0.03)) + hand_dir * 0.005
+        cyl_between(k1, k2, 0.008, M["bone"], verts=8, name="SM_Reaper_Finger")
+        cyl_between(k2, k3, 0.007, M["bone"], r2=0.004, verts=8, name="SM_Reaper_Finger")
+    cyl_between(palm - side_v * 0.03, palm - side_v * 0.05 + Vector((0, -0.04, -0.01)), 0.009, M["bone"], verts=8, name="SM_Reaper_Thumb")
+
+# Legs + armoured boots (mostly hidden by the robe, visible at the hem)
+for sx in (-1, 1):
+    hip, knee, ankle = Vector((0.11 * sx, 0, 0.95)), Vector((0.13 * sx, -0.04, 0.5)), Vector((0.14 * sx, 0.0, 0.1))
+    cyl_between(hip, knee, 0.075, M["cloth_dark"], r2=0.06, name="SM_Reaper_Thigh", sub=1)
+    cyl_between(knee, ankle, 0.06, M["steel"], r2=0.05, name="SM_Reaper_Greave", bevel=0.006)
+    sphere(knee + Vector((0, -0.04, 0)), 0.06, (1, 0.8, 1.1), M["steel_edge"], "SM_Reaper_Knee", sub=1)
+    b = box(ankle + Vector((0, -0.07, -0.05)), (0.11, 0.24, 0.1), M["steel"], "SM_Reaper_Boot", bevel=0.03)
+
+# Robe skirt (front/sides) + flowing back cloak, both tattered
+tattered("SM_Reaper_Robe", 1.06, 0.05, 0.24, 0.42, 0, 2 * math.pi, 56, 22, 0.55, M["cloth"],
+         depth_y=0.72, wind=0.18, folds=0.05, seed=3, closed=True)
+tattered("SM_Reaper_Cloak", 1.52, 0.02, 0.31, 0.62, math.radians(-15), math.radians(195), 60, 26, 0.45, M["cloth_dark"],
+         depth_y=0.85, wind=0.55, folds=0.06, seed=11, hunch=0.03)
+# ================================================================ SCYTHE (crescent axe-scythe)
+SCY = bpy.data.collections.new("CHAR_GraveReaper_Scythe"); CHAR.children.link(SCY)
+shaft_bot = Vector((-0.05, -0.2, 0.86))
+shaft_top = Vector((-0.88, -0.44, 1.32))
+grip = R_WR + (R_WR - R_EL).normalized() * 0.05
+cyl_between(shaft_bot, shaft_top, 0.022, M["wood"], verts=12, name="SM_Scythe_Shaft")
+for k in range(9):  # leather wraps
+    p = shaft_bot.lerp(shaft_top, 0.12 + k * 0.035)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.025, minor_radius=0.006, location=p)
+    t = active(); t.rotation_mode = "QUATERNION"
+    t.rotation_quaternion = Vector((0, 0, 1)).rotation_difference((shaft_top - shaft_bot).normalized())
+    finish(t, M["leather"], name="SM_Scythe_Wrap", coll=SCY)
+cyl_between(shaft_top - (shaft_top - shaft_bot).normalized() * 0.08, shaft_top + (shaft_top - shaft_bot).normalized() * 0.04,
+            0.034, M["steel"], verts=12, name="SM_Scythe_Collar", bevel=0.005)
+for o in [o for o in CHAR.objects if o.name.startswith(("SM_Scythe_Shaft", "SM_Scythe_Collar"))]:
+    link(o, SCY)
+for k in range(10):  # chain hanging from the head
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.014, minor_radius=0.0035,
+                                     location=shaft_top + Vector((0.06, 0.0, -0.03 - k * 0.026)), rotation=(0, (k % 2) * math.pi / 2, 0))
+    finish(active(), M["steel_edge"], name="SM_Scythe_Chain", coll=SCY)
+
+
+def blade_shape(spine, w0, w1, inner=0.25, n=28):
+    """spine: (p0, ctrl, tip) 2D in the blade plane (x, z). Returns a closed outline."""
+    p0, c, p2 = [Vector(p) for p in spine]
+    outer, inn = [], []
+    for i in range(n + 1):
+        t = i / n
+        p = (1 - t) ** 2 * p0 + 2 * (1 - t) * t * c + t ** 2 * p2
+        dp = 2 * (1 - t) * (c - p0) + 2 * t * (p2 - c)
+        nrm = Vector((-dp.y, dp.x)).normalized()
+        w = (w0 + (w1 - w0) * t) * (math.sin(min(1, t * 1.6 + 0.15) * math.pi / 1.0) ** 0.35 if t > 0.0 else 1)
+        w = w0 * (1 - t) ** 0.7 + 0.002
+        outer.append(p + nrm * w)
+        inn.append(p - nrm * w * inner)
+    return outer + list(reversed(inn))
+
+
+def extrude_blade(outline, name, thick=0.016):
+    bm = bmesh.new()
+    vs = [bm.verts.new((p.x, 0.0, p.y)) for p in outline]
+    f = bm.faces.new(vs)
+    r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    ext = [e for e in r["geom"] if isinstance(e, bmesh.types.BMVert)]
+    bmesh.ops.translate(bm, verts=ext, vec=(0, thick, 0))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0, -thick / 2, 0))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = mesh_from_bm(bm, name, M["blade"], coll=SCY, smooth=False)
+    bv = o.modifiers.new("Bevel", "BEVEL"); bv.width = 0.004; bv.segments = 2
+    return o
+
+
+# Blade lives in the X/Z plane, then is placed at the shaft head and tilted to face the camera.
+lower = blade_shape(((0, 0), (-0.42, -0.08), (-0.18, -0.78)), 0.13, 0.0, inner=0.35)
+upper = blade_shape(((0, 0.02), (-0.16, 0.08), (-0.2, 0.26)), 0.07, 0.0, inner=0.4)
+bl = extrude_blade(lower, "SM_Scythe_BladeLower")
+bu = extrude_blade(upper, "SM_Scythe_BladeUpper")
+# runes along the lower blade's spine (glyphs made from tiny bars, slightly proud of both faces)
+glyphs = []
+for i in range(9):
+    t = 0.12 + i * 0.085
+    p0, c, p2 = Vector((0, 0)), Vector((-0.42, -0.08)), Vector((-0.18, -0.78))
+    p = (1 - t) ** 2 * p0 + 2 * (1 - t) * t * c + t ** 2 * p2
+    for face_y in (-0.0095, 0.0095):
+        for s in range(rng.randint(2, 3)):
+            ang = rng.choice((0, 0.6, -0.6, math.pi / 2))
+            l = rng.uniform(0.018, 0.03)
+            g = box((p.x + rng.uniform(-0.008, 0.008), face_y, p.y + rng.uniform(-0.01, 0.01)), (0.004, 0.002, l), M["rune"],
+                    "SM_Scythe_Rune", rot=(0, ang, 0), coll=SCY)
+            glyphs.append(g)
+head = bpy.data.objects.new("EMPTY_ScytheHead", None); SCY.objects.link(head)
+for o in [bl, bu] + glyphs:
+    o.parent = head
+head.location = shaft_top
+head.scale = (1.45, 1.45, 1.45)
+head.rotation_euler = (math.radians(4), math.radians(-18), math.radians(32))
+
+# ================================================================ SPIRIT WISPS (emissive curves)
+def wisp(start, length, turns, radius, seed, name, thick=0.012):
+    r = random.Random(seed)
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"
+    sp = cu.splines.new("NURBS"); n = 8
+    sp.points.add(n - 1)
+    for i in range(n):
+        t = i / (n - 1)
+        a = t * turns * 2 * math.pi + seed
+        x = start.x + math.cos(a) * radius * (1 - t * 0.5) + r.uniform(-0.006, 0.006)
+        y = start.y + math.sin(a) * radius * (1 - t * 0.5) + r.uniform(-0.006, 0.006)
+        z = start.z + t * length
+        sp.points[i].co = (x, y, z, 1)
+    sp.use_endpoint_u = True; sp.order_u = 4
+    cu.bevel_depth = thick; cu.bevel_resolution = 3
+    # taper: thick at the base, sharp at the tip
+    tp = bpy.data.curves.new(name + "_taper", "CURVE"); s2 = tp.splines.new("BEZIER"); s2.bezier_points.add(1)
+    s2.bezier_points[0].co = (0, 1, 0); s2.bezier_points[1].co = (1, 0, 0)
+    for bp in s2.bezier_points:
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    to = bpy.data.objects.new(name + "_taper", tp); ENV.objects.link(to); to.hide_render = True; to.hide_viewport = True
+    cu.taper_object = to
+    o = bpy.data.objects.new(name, cu); CHAR.objects.link(o)
+    o.data.materials.append(M["wisp"])
+    return o
+
+
+wisp_spots = [
+    (Vector((-0.3, 0.02, 1.5)), 0.35, 0.8, 0.05), (Vector((0.3, 0.02, 1.5)), 0.4, 0.9, 0.05),
+    (Vector((-0.38, -0.1, 1.15)), 0.25, 0.6, 0.04), (Vector((0.38, 0.0, 1.0)), 0.3, 0.7, 0.05),
+    (Vector((0.42, 0.05, 0.7)), 0.35, 0.6, 0.06), (Vector((-1.1, -0.5, 0.75)), 0.55, 1.0, 0.07),
+    (Vector((-1.2, -0.52, 0.45)), 0.5, 0.9, 0.06),     (Vector((0.15, 0.25, 1.55)), 0.45, 1.1, 0.07),
+]
+for i, (p, l, tr, rad) in enumerate(wisp_spots):
+    for k in range(2):
+        wisp(p + Vector((0.02 * k, 0.01 * k, 0)), l * (1 - 0.25 * k), tr, rad * (1 + 0.4 * k), i * 3 + k, f"FX_Wisp_{i}_{k}",
+             thick=0.02 - 0.006 * k)
+for i in range(25):  # embers
+    p = Vector((rng.uniform(-1.1, 0.6), rng.uniform(-0.5, 0.4), rng.uniform(0.5, 1.9)))
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rng.uniform(0.003, 0.008), location=p)
+    finish(active(), M["ember"], name="FX_Ember")
+
+
+# ================================================================ ROOT: turn the character to face screen-left (like the concept)
+ROOT = bpy.data.objects.new("ROOT_GraveReaper", None); CHAR.objects.link(ROOT)
+for o in list(CHAR.all_objects):
+    if o is not ROOT and o.parent is None:
+        o.parent = ROOT
+ROOT.rotation_euler = (0, 0, math.radians(-55))
+
+# ================================================================ ENVIRONMENT (render only, not exported)
+ground_m = mat("MAT_Env_Ground", srgb("#2b2e27"), 0, 0.95, noise=0.5, noise_scale=3)
+stone_m = mat("MAT_Env_Stone", srgb("#4a4f4c"), 0, 0.9, noise=0.45, noise_scale=6)
+moss_m = mat("MAT_Env_Moss", srgb("#3b4a2a"), 0, 0.95, noise=0.4, noise_scale=10)
+bark_m = mat("MAT_Env_Bark", srgb("#1e1c1a"), 0, 0.95, noise=0.4, noise_scale=12)
+bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0))
+g = active(); finish(g, ground_m, coll=ENV, name="SM_Env_Ground", smooth=False)
+d = g.modifiers.new("Sub", "SUBSURF"); d.subdivision_type = "SIMPLE"; d.levels = d.render_levels = 6
+dd = g.modifiers.new("Disp", "DISPLACE"); t = bpy.data.textures.new("ground", "CLOUDS"); t.noise_scale = 1.2; dd.texture = t; dd.strength = 0.15
+for i, (x, y, rz, h) in enumerate([(-2.0, 1.2, 0.2, 0.8), (-1.2, 2.6, -0.1, 0.7), (1.4, 1.0, 0.15, 0.9), (2.3, 2.2, -0.25, 0.75),
+                                   (-2.8, 3.5, 0.3, 0.9), (0.6, 3.8, 0.0, 0.6), (3.2, -0.3, 0.4, 1.0), (-3.2, -0.2, -0.3, 1.0),
+                                   (1.9, 4.6, 0.1, 0.8), (-0.6, 5.5, -0.2, 0.9)]):
+    s = box((x, y, h / 2), (0.45, 0.12, h), stone_m, f"SM_Env_Tomb{i}", rot=(rng.uniform(-0.12, 0.12), rng.uniform(-0.15, 0.15), rz),
+            bevel=0.03, coll=ENV)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.225, depth=0.12, location=(x, y, h), rotation=(math.pi / 2, 0, rz))
+    top = active(); top.rotation_euler = (math.pi / 2 + s.rotation_euler.x, s.rotation_euler.y, rz)
+    finish(top, stone_m, coll=ENV, name=f"SM_Env_TombTop{i}", bevel=0.02)
+# a mausoleum + dead trees for silhouette depth
+box((3.8, 6.5, 1.6), (2.4, 2.0, 3.2), stone_m, "SM_Env_Mausoleum", bevel=0.05, coll=ENV)
+bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=1.9, depth=1.0, location=(3.8, 6.5, 3.7), rotation=(0, 0, math.pi / 4))
+finish(active(), stone_m, coll=ENV, name="SM_Env_MausoleumRoof", smooth=False)
+
+
+def dead_tree(base, h, seed):
+    r = random.Random(seed)
+    def branch(p, d, l, rad, depth):
+        q = p + d * l
+        cyl_between(p, q, rad, bark_m, r2=rad * 0.65, verts=8, name="SM_Env_Branch")
+        link(bpy.data.objects[-1] if False else bpy.context.active_object, ENV)
+        if depth < 4:
+            for _ in range(r.randint(2, 3)):
+                nd = (d + Vector((r.uniform(-0.8, 0.8), r.uniform(-0.5, 0.5), r.uniform(-0.1, 0.5)))).normalized()
+                branch(q, nd, l * 0.68, rad * 0.62, depth + 1)
+    branch(base, Vector((0.05, 0, 1)).normalized(), h * 0.4, h * 0.05, 0)
+
+
+dead_tree(Vector((-3.6, 4.5, 0)), 4.5, 1)
+dead_tree(Vector((4.6, 3.2, 0)), 3.8, 2)
+dead_tree(Vector((-1.5, 8.0, 0)), 5.0, 3)
+
+# ================================================================ WORLD, FOG, LIGHTS
+world = bpy.data.worlds.new("WORLD_Overcast"); scene.world = world; world.use_nodes = True
+bg = world.node_tree.nodes["Background"]
+bg.inputs["Color"].default_value = (*srgb("#26343a"), 1); bg.inputs["Strength"].default_value = 0.6
+# depth fog: a big low-density volume box
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 4, 2.5)); fog = active(); fog.scale = (20, 16, 5); fog.name = "FX_Fog"
+fm = bpy.data.materials.new("MAT_Env_Fog"); fm.use_nodes = True
+nt = fm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+vol = nt.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (*srgb("#4a636c"), 1)
+vol.inputs["Density"].default_value = 0.035 if not PREVIEW else 0.025
+nt.links.new(vol.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
+fog.data.materials.append(fm); link(fog, ENV)
+
+
+def light(name, kind, loc, energy, color, size=1.0, rot=None, target=None):
+    ld = bpy.data.lights.new(name, kind); ld.energy = energy; ld.color = color
+    if kind == "AREA":
+        ld.size = size
+    o = bpy.data.objects.new(name, ld); ENV.objects.link(o); o.location = loc
+    if target is not None:
+        c = o.constraints.new("TRACK_TO"); c.target = target; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
+    return o
+
+
+tgt = bpy.data.objects.new("EMPTY_CamTarget_Reaper", None); ENV.objects.link(tgt); tgt.location = (-0.15, 0, 1.05)
+light("LGT_Key_Overcast", "AREA", (-2.5, -3.0, 4.5), 600, srgb("#b4bec1"), size=4, target=tgt)
+light("LGT_Rim_Blue", "AREA", (1.8, 2.5, 2.6), 550, srgb("#5cb8ff"), size=2, target=tgt)
+light("LGT_Fill", "AREA", (2.5, -2.5, 1.0), 120, srgb("#8aa3ad"), size=3, target=tgt)
+light("LGT_Glow_Blade", "POINT", (-1.1, -0.6, 0.8), 30, srgb("#3fb0ff"))
+light("LGT_Glow_Shoulders", "POINT", (0.3, 0.45, 1.25), 12, srgb("#3fb0ff"))
+
+# ================================================================ RENDER
+scene.render.engine = "CYCLES"
+scene.cycles.device = "CPU"
+scene.cycles.samples = 24 if PREVIEW else 96
+scene.cycles.use_denoising = True
+scene.cycles.volume_bounces = 1
+scene.cycles.max_bounces = 6
+scene.render.resolution_x = 960 if PREVIEW else 1600
+scene.render.resolution_y = int(scene.render.resolution_x * 768 / 1376)
+scene.view_settings.view_transform = "AgX"
+scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.exposure = 0.3
+
+cam_d = bpy.data.cameras.new("CAM_Reaper"); cam_d.lens = 50
+cam = bpy.data.objects.new("CAM_Reaper_Hero", cam_d); ENV.objects.link(cam); scene.camera = cam
+c = cam.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
+
+shots = {
+    "hero": ((-2.4, -5.9, 1.15), (-0.25, 0, 0.98), 50),
+    "front": ((0, -4.6, 1.1), (0, 0, 1.0), 50),
+    "side": ((-4.6, 0, 1.1), (0, 0, 1.0), 50),
+    "back": ((1.2, 4.4, 1.3), (0, 0, 1.0), 50),
+    "face": ((-0.35, -1.25, 1.62), (0, -0.05, 1.62), 60),
+}
+
+# save the scene before rendering (so the .blend exists even if a render is interrupted)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "reaper.blend"))
+
+for sname in SHOTS.split(","):
+    loc, aim, lens = shots[sname]
+    cam.location = loc; tgt.location = aim; cam_d.lens = lens
+    scene.render.filepath = os.path.join(OUT, f"reaper_{sname}{'_preview' if PREVIEW else ''}.png")
+    bpy.ops.render.render(write_still=True)
+    print("RENDERED", scene.render.filepath)
+
+# ================================================================ EXPORT (character only)
+if not PREVIEW:
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in CHAR.all_objects:
+        o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, "reaper.glb"), use_selection=True, export_apply=True,
+                              export_format="GLB")
+    print("EXPORTED glb")
