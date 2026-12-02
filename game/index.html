@@ -86,6 +86,9 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .mrow button,.btn{font:800 12px Nunito,sans-serif;border-radius:9px;border:1px solid #4a7d8c;background:#1c3a44;color:var(--ink);padding:6px 10px;cursor:pointer}
 .mrow button:disabled{opacity:.35}
 .res{text-align:center;font-weight:900;margin-top:8px;min-height:20px}
+.reveal{display:flex;gap:10px;justify-content:center}.chip{font:400 22px/1 "Pirata One",serif;padding:6px 14px;border-radius:10px;animation:flip .35s ease-out both}
+.chip.me{background:#163a6b;border:2px solid var(--cy)}.chip.them{background:#5a1a12;border:2px solid var(--red);animation-delay:.25s}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
 .dmg{position:absolute;font:400 34px/1 "Pirata One",serif;pointer-events:none;text-shadow:0 2px 0 #000;animation:up 1.1s ease-out forwards}
 @keyframes up{0%{transform:translate(-50%,0) scale(1.3)}100%{transform:translate(-50%,-60px) scale(1);opacity:0}}
 .ghost{position:fixed;pointer-events:none;opacity:.9;transform:translate(-50%,-60%) rotate(-4deg);z-index:9}
@@ -678,7 +681,8 @@ function askStance(attSide, att, def) {
       const b = e.target.closest("[data-s]"); if (!b || mine) return; mine = b.dataset.s;
       [...$("kSt").children].forEach(x => { x.disabled = x !== b; x.classList.toggle("pick", x === b); });
       const as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
-      $("kRes").innerHTML = `${as} vs ${ds}: ${resolveClash(as, ds, A + (role === "att" ? pump : 0), D + (role === "def" ? pump : 0), att, def).txt}`;
+      const rr = resolveClash(as, ds, A + (role === "att" ? pump : 0), D + (role === "def" ? pump : 0), att, def), meWin = rr.win === role, col = meWin ? "#7fe0a6" : rr.win === "draw" ? "#ffd166" : "#ff8a6a";
+      $("kRes").innerHTML = `<div class="reveal"><span class="chip me">You: ${mine}</span><span class="chip them">They: ${cpuSt}</span></div><div style="color:${col};font-size:16px;margin-top:6px">${rr.txt}</div><div style="font-size:12px;color:var(--sub);font-weight:700">${role === "att" ? `You deal ${rr.a}, take ${rr.d}` : `You take ${rr.a}, deal ${rr.d}`}</div>`;
       $("kMom").innerHTML = ""; $("kOk").hidden = false; $("kSwitch").hidden = G.me.momentum < 4;
       $("kSwitch").onclick = () => { G.me.momentum -= 4; mine = null; [...$("kSt").children].forEach(x => { x.disabled = false; x.classList.remove("pick"); }); $("kRes").textContent = `Switch-up! They're locked on ${cpuSt}.`; $("kOk").hidden = true; $("kSwitch").hidden = true; hud(); };
       $("kOk").onclick = () => { $("clash").hidden = true; res({ mine, cpuSt, pump }); };
