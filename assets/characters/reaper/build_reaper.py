@@ -232,24 +232,30 @@ for row, z in (("U", -0.068), ("L", -0.083)):  # two curved rows of teeth
         p = HEAD + Vector((math.sin(a) * 0.036, -0.06 - math.cos(a) * 0.036, z))
         box(p, (0.008, 0.006, 0.013), M["bone"], f"SM_Reaper_Tooth{row}{k}", rot=(0, 0, -a), bevel=0.0015)
 
-# Hood: sphere opened at the front, peaked, draping to the shoulders
-bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=1, location=(0, 0, 0))
-hood = active(); hood.name = "SM_Reaper_Hood"
+# Hood DOWN: bunched cowl around the neck + empty hood hanging on the upper back (point drooping down)
+bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.05, major_segments=40, minor_segments=14, location=(0, 0.015, 1.53))
+cowl = active(); cowl.name = "SM_Reaper_HoodCowl"; cowl.scale = (1.15, 1.0, 0.75)
+d = cowl.modifiers.new("Wrinkles", "DISPLACE"); t = bpy.data.textures.new("cowl_tex", "CLOUDS"); t.noise_scale = 0.05
+d.texture = t; d.strength = 0.025
+finish(cowl, M["cloth_dark"], sub=1)
+
+bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=1, location=(0, 0, 0))
+hood = active(); hood.name = "SM_Reaper_HoodDown"
 bm = bmesh.new(); bm.from_mesh(hood.data)
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > 0.45], context="VERTS")  # the face opening, now pointing up
 for v in bm.verts:
     x, y, z = v.co
-    v.co = Vector((x * 0.165, y * 0.2 + 0.01, z * 0.27))
-    if v.co.z > 0.16:  # peak, pulled back
-        v.co.y += (v.co.z - 0.16) * 0.9
-        v.co.z += (v.co.z - 0.16) * 0.6
-    if v.co.z < -0.05:  # flare toward shoulders
-        f = (-0.05 - v.co.z) * 2.2
-        v.co.x *= 1 + f; v.co.y *= 1 + f * 0.6
-kill = [v for v in bm.verts if v.co.y < -0.04 and (v.co.x / 0.095) ** 2 + ((v.co.z + 0.03) / 0.14) ** 2 < 1]
-bmesh.ops.delete(bm, geom=kill, context="VERTS")
+    if z < -0.2:  # the hood's peak hangs down as a droopy point
+        k = (-0.2 - z)
+        x *= 1 - 0.55 * k; y *= 1 - 0.4 * k; z -= 0.9 * k * k
+    y = y * (0.45 if y < 0 else 0.6)  # flattened against the back
+    v.co = Vector((x * 0.22, y * 0.2, z * 0.22))
 bm.to_mesh(hood.data); bm.free()
-hood.location = HEAD + Vector((0, 0.01, 0.02))
-sol = hood.modifiers.new("Solidify", "SOLIDIFY"); sol.thickness = 0.018
+hood.location = (0, 0.33, 1.46)
+hood.rotation_euler = (math.radians(-28), 0, 0)  # opening tips forward toward the neck
+sol = hood.modifiers.new("Solidify", "SOLIDIFY"); sol.thickness = 0.016
+d = hood.modifiers.new("Wrinkles", "DISPLACE"); t = bpy.data.textures.new("hood_tex", "CLOUDS"); t.noise_scale = 0.06
+d.texture = t; d.strength = 0.02
 finish(hood, M["cloth_dark"], sub=2)
 
 # Neck / spine
@@ -536,6 +542,7 @@ tgt = bpy.data.objects.new("EMPTY_CamTarget_Reaper", None); ENV.objects.link(tgt
 light("LGT_Key_Overcast", "AREA", (-2.5, -3.0, 4.5), 600, srgb("#b4bec1"), size=4, target=tgt)
 light("LGT_Rim_Blue", "AREA", (1.8, 2.5, 2.6), 550, srgb("#5cb8ff"), size=2, target=tgt)
 light("LGT_Fill", "AREA", (2.5, -2.5, 1.0), 120, srgb("#8aa3ad"), size=3, target=tgt)
+light("LGT_Head_Top", "SPOT", (-0.4, -0.8, 2.6), 60, srgb("#b4c4ca"), target=None)
 light("LGT_Glow_Blade", "POINT", (-1.1, -0.6, 0.8), 30, srgb("#3fb0ff"))
 light("LGT_Glow_Shoulders", "POINT", (0.3, 0.45, 1.25), 12, srgb("#3fb0ff"))
 
@@ -562,6 +569,7 @@ shots = {
     "side": ((-4.6, 0, 1.1), (0, 0, 1.0), 50),
     "back": ((1.2, 4.4, 1.3), (0, 0, 1.0), 50),
     "face": ((-0.35, -1.25, 1.62), (0, -0.05, 1.62), 60),
+    "backclose": ((1.0, 1.6, 1.8), (0, 0.1, 1.45), 45),
 }
 
 # save the scene before rendering (so the .blend exists even if a render is interrupted)
