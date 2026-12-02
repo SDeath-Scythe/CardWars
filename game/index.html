@@ -1,0 +1,560 @@
+<meta charset="utf-8">
+<title>Lane Rumble Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playable dark-fantasy card battle
+   IDEA a graveyard card table: 3D duel stage above, lanes like grave plots below
+   PICTURE the live 3D stage with both heroes animating, then the 4-lane board
+   COLOUR night teal ground, bone ink, spectral cyan accent, ember red for the enemy
+   TYPE Pirata One display + Nunito text
+   LAYOUT stage band on top, board in the middle, hand + HUD at the bottom; stacks tighter on phones */
+:root{color-scheme:dark;--bg:#0b161b;--panel:#12232a;--panel2:#183039;--ink:#ece4d2;--sub:#9fb3b8;--cy:#45c1ff;--red:#ff5a48;--gold:#ffd166;--line:#2a4550}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:10px max(3vw,12px,env(safe-area-inset-left,0px)) 16px max(3vw,12px,env(safe-area-inset-right,0px))}
+h1{font:400 30px/1 "Pirata One",serif;margin:4px 0 8px;letter-spacing:.01em}
+.stage{position:relative;height:clamp(220px,34vh,360px);border-radius:14px;overflow:hidden;background:#0e2027;border:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-weight:700}
+.heroTag{position:absolute;top:10px;padding:6px 10px;border-radius:10px;background:rgba(6,14,17,.72);font-weight:800;display:flex;gap:10px;align-items:center}
+.heroTag.me{left:10px}.heroTag.cpu{right:10px}
+.hp{font:400 26px/1 "Pirata One",serif}
+.me .hp{color:var(--cy)}.cpu .hp{color:var(--red)}
+.chg{font-size:12px;color:var(--sub)}
+.chg.ready{color:var(--gold)}
+.banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(26px,5vw,44px)/1 "Pirata One",serif;color:var(--gold);text-shadow:0 2px 12px #000;pointer-events:none;opacity:0;transition:opacity .25s}
+.banner.on{opacity:1}
+.board{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lane{border-radius:12px;min-height:118px;padding:6px;position:relative;border:2px solid transparent;display:flex;flex-direction:column;gap:4px}
+.lane .land{font-size:11px;font-weight:800;opacity:.85;display:flex;justify-content:space-between}
+.lane.target{border-color:var(--gold);cursor:pointer;box-shadow:0 0 0 3px rgba(255,209,102,.18) inset}
+.l-gourd{background:linear-gradient(#2a2412,#1b1a10)}.l-snow{background:linear-gradient(#14303f,#10222c)}
+.l-fizz{background:linear-gradient(#0f2e2b,#0c201e)}.l-grumble{background:linear-gradient(#2e2618,#1e1a12)}
+.divider{grid-column:1/-1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px);margin:2px 0}
+.unit{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 6px;flex:1;display:flex;flex-direction:column;gap:2px;position:relative;transition:transform .15s}
+.unit.exh{opacity:.55;transform:rotate(-3deg)}
+.unit.cpuU{border-color:#5b2a26}
+.unit .nm{font-weight:900;font-size:12.5px;line-height:1.1}
+.unit .st{display:flex;justify-content:space-between;font-weight:900}
+.atk{color:#ff8a6a}.def{color:#7fe0a6}
+.unit .tx{font-size:11px;color:var(--sub);line-height:1.2}
+.unit .btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}
+.unit.target{outline:2px solid var(--gold);cursor:pointer}
+.bld{font-size:11px;background:#2a2016;border:1px dashed #6b5636;border-radius:7px;padding:2px 5px;color:#e8cf9a}
+.tag{font-size:10px;font-weight:900;padding:1px 5px;border-radius:6px;background:#0a1418;color:var(--gold)}
+button{font:800 13px Nunito,sans-serif;color:var(--ink);background:#1f3c47;border:1px solid #3b6372;border-radius:9px;padding:7px 10px;cursor:pointer;min-height:36px}
+button:hover:not(:disabled){background:#28505e}
+button:disabled{opacity:.4;cursor:default}
+button.mini{min-height:26px;padding:2px 7px;font-size:11px;border-radius:7px}
+button.go{background:#c2410c;border-color:#f97316;font-size:15px;padding:9px 16px}
+.hud{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.res{display:flex;gap:14px;align-items:center;font-weight:900}
+.orb{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(#5b8cff,#2a3d9e);font:400 22px/1 "Pirata One",serif}
+.mom{display:flex;gap:3px;align-items:center}
+.mom i{display:block;width:9px;height:18px;border-radius:3px;background:#22343a}
+.mom i.on{background:var(--gold)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hand{margin-top:10px;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.card{flex:0 0 132px;scroll-snap-align:start;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:7px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:150px}
+.card:hover{border-color:#4f7d8c}
+.card.sel{border-color:var(--gold);transform:translateY(-4px)}
+.card.no{opacity:.45}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.cost{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#3048c4;font-weight:900}
+.realm{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px}
+.r-gourd{background:#6b4a10;color:#ffd38a}.r-snow{background:#1b4a66;color:#bfe6ff}.r-prism{background:#4a2a66;color:#e6c6ff}
+.r-fizz{background:#0f5048;color:#a6fff0}.r-grumble{background:#5a4626;color:#f1dcae}
+.card .nm{font-weight:900;font-size:13px;line-height:1.15}
+.card .tp{font-size:10.5px;color:var(--sub)}
+.card .tx{font-size:11.5px;color:#c9d6d9;line-height:1.25;flex:1}
+.log{margin-top:10px;background:#0a1418;border:1px solid var(--line);border-radius:12px;padding:8px 10px;height:120px;overflow:auto;font-size:13px;color:var(--sub)}
+.log b{color:var(--ink)}
+.help{font-size:13px;color:var(--sub);margin-top:8px}
+dialog{border:1px solid #3b6372;border-radius:16px;background:#0f2128;color:var(--ink);padding:16px;width:min(560px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.clashHead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+.clashHead .vs{font:400 28px/1 "Pirata One",serif;color:var(--gold)}
+.clashHead .who{font-weight:900}
+.stances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stances button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.stances small{font-weight:600;color:var(--sub);font-size:11px}
+.momRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.result{margin-top:12px;font-weight:800;min-height:24px}
+.float{position:fixed;font:400 28px/1 "Pirata One",serif;pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 6px #000;z-index:20}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+@media (max-width:640px){.hud{grid-template-columns:minmax(0,1fr)}.actions{justify-content:flex-start}.lane{min-height:104px}.unit .tx{display:none}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}}
+</style>
+
+<div class="wrap">
+  <h1>Lane Rumble: Grave Reaper</h1>
+  <div class="stage" id="stage">
+    <div class="loading" id="loading">Summoning the reaper… <span id="pct">0%</span></div>
+    <div class="heroTag me"><div><div>Grave Reaper</div><div class="chg" id="myChg"></div></div><span class="hp" id="myHp">30</span></div>
+    <div class="heroTag cpu"><span class="hp" id="cpuHp">30</span><div><div>Ember Wraith</div><div class="chg" id="cpuChg"></div></div></div>
+    <div class="banner" id="banner"></div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="hud">
+    <div class="res"><span class="orb" id="magic">3</span><div><div style="font-size:12px;color:var(--sub)">Momentum</div><div class="mom" id="mom"></div></div></div>
+    <div class="help" id="hint">Pick a card from your hand, then a glowing lane.</div>
+    <div class="actions">
+      <button id="btnPower">Soul Harvest</button>
+      <button id="btnHype" title="10 Momentum: all your creatures +2/+2 this turn">Hype (10)</button>
+      <button id="btnSwap" title="Once per turn: discard a selected card, draw one">Swap</button>
+      <label style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px"><input type="checkbox" id="quick"> Quick fights</label>
+      <button class="go" id="btnBattle">Rumble!</button>
+    </div>
+  </div>
+  <div class="hand" id="hand"></div>
+  <div class="log" id="log"></div>
+  <p class="help">Rules in short: magic grows 3→10, you draw 1 a turn. Creatures go on matching lands (Prism anywhere). Floop = pay magic and exhaust a creature for its ability (exhausted creatures skip the Rumble). In the Rumble each ready creature hits the lane in front; creature vs creature is a Stance Clash. Win clashes and kills to build Momentum. First to 0 HP loses.</p>
+</div>
+
+<dialog id="clash">
+  <div class="clashHead"><div><div class="who" id="cA"></div><div id="cAs"></div></div><div class="vs">VS</div><div><div class="who" id="cD"></div><div id="cDs"></div></div></div>
+  <div id="cRole" style="margin-top:10px;font-weight:800;text-align:center"></div>
+  <div class="stances" id="cStances"></div>
+  <div class="momRow" id="cMom"></div>
+  <div class="result" id="cRes"></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px"><button id="cSwitch" hidden>Switch-up (4)</button><button id="cOk" hidden>Continue</button></div>
+</dialog>
+<dialog id="over"><h2 id="overT" style="font:400 36px/1 'Pirata One',serif;margin:0 0 8px"></h2><p id="overP"></p><button id="again">Play again</button></dialog>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
+
+// ======================================================================= 3D STAGE
+const stageEl = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+stageEl.prepend(renderer.domElement);
+const scene3 = new THREE.Scene();
+scene3.background = new THREE.Color(0x0e2027); scene3.fog = new THREE.Fog(0x0e2027, 6, 16);
+const cam = new THREE.PerspectiveCamera(38, 2, 0.1, 50);
+cam.position.set(0, 1.45, 4.5); cam.lookAt(0, 1.05, 0);
+scene3.add(new THREE.HemisphereLight(0x9fc4d0, 0x1a1a14, 1.1));
+const key = new THREE.DirectionalLight(0xc8dde4, 1.6); key.position.set(-3, 5, 4); scene3.add(key);
+const rimB = new THREE.PointLight(0x45c1ff, 6, 6); rimB.position.set(-1.8, 1.8, -1); scene3.add(rimB);
+const rimR = new THREE.PointLight(0xff5a48, 6, 6); rimR.position.set(1.8, 1.8, -1); scene3.add(rimR);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshStandardMaterial({ color: 0x1d2a26, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; scene3.add(ground);
+const stoneM = new THREE.MeshStandardMaterial({ color: 0x46504d, roughness: 0.95 });
+[[-3.4, -2.2, .2], [-2.4, -3.5, -.2], [2.6, -2.6, .25], [3.6, -1.6, -.3], [0.5, -4.2, .1], [-0.9, -3.0, -.15]].forEach(([x, z, r]) => {
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .7, .14), stoneM); b.position.y = .35; g.add(b);
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .14, 20, 1, false, 0, Math.PI), stoneM);
+  t.rotation.set(Math.PI / 2, 0, Math.PI / 2); t.position.y = .7; g.add(t);
+  g.position.set(x, 0, z); g.rotation.y = r; scene3.add(g);
+});
+const heroes = {};   // side -> {root, mixer, actions, current}
+function resize() { const w = stageEl.clientWidth, h = stageEl.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; const narrow = w < 520; cam.position.set(0, narrow ? 1.25 : 1.45, narrow ? 7.6 : 4.5); cam.lookAt(0, narrow ? 1.0 : 1.05, 0); cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stageEl); resize();
+
+const loader = new GLTFLoader();
+loader.load("reaper.glb", (gltf) => {
+  document.getElementById("loading").remove();
+  for (const side of ["me", "cpu"]) {
+    const root = side === "me" ? gltf.scene : SkeletonUtils.clone(gltf.scene);
+    if (side === "cpu") {   // the enemy wears the same bones, tinted ember red
+      root.traverse(o => {
+        if (o.isMesh) {
+          o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+            if (m.emissive && m.emissiveIntensity > 0 && m.emissive.getHSL({}).l > .05) m.emissive.setHex(0xff4a2a);
+            if (m.color) m.color.lerp(new THREE.Color(0x5a1f18), .25);
+          });
+        }
+      });
+    }
+    root.position.set(side === "me" ? -1.25 : 1.25, 0, 0);
+    root.rotation.y = side === "me" ? 0.9 : -0.9;   // face each other
+    scene3.add(root);
+    const mixer = new THREE.AnimationMixer(root);
+    const actions = {};
+    gltf.animations.forEach(c => { actions[c.name] = mixer.clipAction(c); });
+    actions.Death.setLoop(THREE.LoopOnce); actions.Death.clampWhenFinished = true;
+    ["Attack", "Hit"].forEach(n => { actions[n].setLoop(THREE.LoopOnce); actions[n].clampWhenFinished = false; });
+    actions.Idle.play();
+    mixer.addEventListener("finished", e => { if (e.action !== actions.Death) fade(side, "Idle"); });
+    heroes[side] = { root, mixer, actions, current: actions.Idle };
+  }
+}, (e) => { if (e.total) document.getElementById("pct").textContent = Math.round(e.loaded / e.total * 100) + "%"; else document.getElementById("pct").textContent = (e.loaded / 1e6).toFixed(1) + " MB"; },
+  (err) => { document.getElementById("loading").textContent = "Couldn't load reaper.glb (" + err.message + ")"; });
+
+function fade(side, name) {
+  const h = heroes[side]; if (!h) return;
+  const next = h.actions[name]; if (h.current === next && name !== "Idle") next.reset();
+  next.reset().setEffectiveWeight(1).fadeIn(0.15).play();
+  if (h.current !== next) h.current.fadeOut(0.15);
+  h.current = next;
+}
+function anim(side, name) { fade(side, name); }
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => { const dt = clock.getDelta(); for (const s in heroes) heroes[s].mixer.update(dt); renderer.render(scene3, cam); });
+
+// ======================================================================= CARDS
+// realm keys: gourd, snow, fizz, grumble, prism
+const C = {
+  goon:     { name: "Gourd Goon", realm: "gourd", type: "creature", cost: 1, atk: 2, hp: 3, trait: "Reckless", floop: { cost: 1, text: "Adjacent allies +2 attack this turn", fn: (u, s) => adj(s, u.lane).forEach(a => a.tmpAtk += 2) } },
+  hay:      { name: "Hay Knight", realm: "gourd", type: "creature", cost: 3, atk: 3, hp: 4, text: "+1 health for each of your Gourdlands lanes", onPlay: (u, s) => { u.hp += lands(s).filter(l => l === "gourd").length; u.maxHp = u.hp; } },
+  colossus: { name: "Pumpkin Colossus", realm: "gourd", type: "creature", cost: 7, atk: 9, hp: 9, trait: "Reckless", text: "Big. Very big." },
+  scare:    { name: "Scarecrow Sentinel", realm: "gourd", type: "creature", cost: 4, atk: 4, hp: 6, floop: { cost: 2, text: "Deal 3 damage to the creature opposite", fn: (u, s) => { const t = G[foe(s)].lanes[u.lane].unit; if (t) damage(foe(s), u.lane, 3, s); } } },
+  pup:      { name: "Frost Pup", realm: "snow", type: "creature", cost: 2, atk: 2, hp: 6, trait: "Stubborn", floop: { cost: 1, text: "Chill the creature opposite (it skips its next Rumble)", fn: (u, s) => { const t = G[foe(s)].lanes[u.lane].unit; if (t) { t.chilled = true; log(`${t.name} is chilled.`); } } } },
+  scholar:  { name: "Glacier Scholar", realm: "snow", type: "creature", cost: 4, atk: 2, hp: 9, floop: { cost: 2, text: "Return a creature from your discard pile to your hand", fn: (u, s) => { const i = G[s].discard.findIndex(c => C[c].type === "creature"); if (i >= 0) { const c = G[s].discard.splice(i, 1)[0]; G[s].hand.push(c); log(`${C[c].name} returns to hand.`); } } } },
+  sentry:   { name: "Ice Sentry", realm: "snow", type: "creature", cost: 3, atk: 3, hp: 7, trait: "Stubborn" },
+  muncher:  { name: "The Muncher", realm: "prism", type: "creature", cost: 2, atk: 1, hp: 5, trait: "Sneaky", floop: { cost: 1, text: "Creature opposite gets -3 attack this turn", fn: (u, s) => { const t = G[foe(s)].lanes[u.lane].unit; if (t) t.tmpAtk -= 3; } } },
+  dome:     { name: "Corn Dome", realm: "gourd", type: "building", cost: 2, text: "Creature in this lane +2 attack" , atkBonus: 2 },
+  pile:     { name: "Rock Pile", realm: "prism", type: "building", cost: 1, text: "Creature in this lane +3 health", hpBonus: 3 },
+  lash:     { name: "Bone Lash", realm: "prism", type: "spell", cost: 2, target: "enemy", text: "Deal 4 damage to an enemy creature", fn: (s, t) => damage(foe(s), t.lane, 4, s) },
+  nap:      { name: "Nap Cloud", realm: "prism", type: "spell", cost: 2, target: "ally", text: "Heal a creature 6", fn: (s, t) => { t.hp = Math.min(t.maxHp, t.hp + 6); } },
+  volcano:  { name: "Lava Burp Volcano", realm: "prism", type: "spell", cost: 6, target: "lane", text: "Destroy everything in one lane, both sides", fn: (s, lane) => { for (const side of ["me", "cpu"]) { if (G[side].lanes[lane].unit) kill(side, lane, null); G[side].lanes[lane].bld = null; } } },
+  // CPU realms
+  imp:      { name: "Fizzling Imp", realm: "fizz", type: "creature", cost: 2, atk: 4, hp: 2, trait: "Reckless", text: "When it dies, 2 damage to its killer", onDeath: (u, s, killer) => { if (killer) killer.hp -= 2; } },
+  witch:    { name: "Burp Witch", realm: "fizz", type: "creature", cost: 4, atk: 3, hp: 5, floop: { cost: 2, text: "Deal 2 damage to the enemy hero", fn: (u, s) => hitHero(foe(s), 2) } },
+  brute:    { name: "Bubble Brute", realm: "fizz", type: "creature", cost: 5, atk: 6, hp: 7, trait: "Reckless" },
+  golem:    { name: "Pebble Golem", realm: "grumble", type: "creature", cost: 3, atk: 3, hp: 6, trait: "Stubborn" },
+  shield:   { name: "Sand Shield", realm: "grumble", type: "creature", cost: 2, atk: 1, hp: 8, trait: "Coward" },
+  titan:    { name: "Rubble Titan", realm: "grumble", type: "creature", cost: 7, atk: 8, hp: 11 },
+  geyser:   { name: "Soda Geyser", realm: "fizz", type: "spell", cost: 3, target: "enemy", text: "Deal 5 damage to an enemy creature", fn: (s, t) => damage(foe(s), t.lane, 5, s) },
+};
+const DECKS = {
+  me: ["goon", "goon", "hay", "hay", "colossus", "scare", "scare", "pup", "pup", "scholar", "sentry", "sentry", "muncher", "muncher", "dome", "pile", "lash", "lash", "nap", "volcano"],
+  cpu: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "pile", "pile", "lash", "nap"],
+};
+const LANDS = { me: ["gourd", "gourd", "snow", "snow"], cpu: ["fizz", "grumble", "fizz", "grumble"] };
+const LANDNAME = { gourd: "Gourdlands", snow: "Snowcone Steppes", fizz: "Fizzmarsh", grumble: "Grumblestone" };
+
+// ======================================================================= GAME STATE
+let G, busy = false, sel = null, swapUsed = false, quickFights = false;
+const rnd = (n) => Math.floor(Math.random() * n);
+const foe = (s) => s === "me" ? "cpu" : "me";
+const lands = (s) => G[s].lanes.map(l => l.land);
+const adj = (s, i) => [i - 1, i + 1].filter(j => j >= 0 && j < 4).map(j => G[s].lanes[j].unit).filter(Boolean);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const $ = (id) => document.getElementById(id);
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newSide(s) {
+  return { hp: 30, magic: 0, momentum: 0, deck: shuffle([...DECKS[s]]), hand: [], discard: [], turn: 0, charge: 3, comeback: false, spare: s === "cpu", fatigue: 0, readNext: false,
+    lanes: LANDS[s].map(land => ({ land, unit: null, bld: null })) };
+}
+function newGame() {
+  G = { me: newSide("me"), cpu: newSide("cpu"), active: "me", over: false, history: [] };
+  for (let i = 0; i < 5; i++) { draw("me", true); draw("cpu", true); }
+  $("log").innerHTML = ""; log("<b>A new duel begins.</b> You go first (no Rumble on your first turn). The Ember Wraith gets +1 magic on its first turn.");
+  for (const s in heroes) fade(s, "Idle");
+  startTurn("me");
+}
+function draw(s, silent) {
+  const P = G[s];
+  if (!P.deck.length) { P.fatigue++; hitHero(s, P.fatigue); log(`${s === "me" ? "You" : "The Wraith"} draw from an empty deck: ${P.fatigue} fatigue damage.`); return; }
+  P.hand.push(P.deck.pop());
+}
+function mkUnit(id, lane) { const c = C[id]; return { id, name: c.name, atk: c.atk, hp: c.hp, maxHp: c.hp, lane, exhausted: false, flooped: false, chilled: false, staggered: false, tmpAtk: 0, tmpHp: 0, trait: c.trait || "" }; }
+function atkOf(s, u) { const b = G[s].lanes[u.lane].bld; return Math.max(0, u.atk + u.tmpAtk + (b && C[b].atkBonus ? C[b].atkBonus : 0) + (G[s].hype ? 2 : 0)); }
+function canPlace(s, id, lane) {
+  const c = C[id], L = G[s].lanes[lane];
+  if (c.type === "creature") return !L.unit && (c.realm === "prism" || c.realm === L.land);
+  if (c.type === "building") return !L.bld && (c.realm === "prism" || c.realm === L.land);
+  return false;
+}
+function log(html) { const d = document.createElement("div"); d.innerHTML = html; $("log").prepend(d); }
+function floatAt(el, txt, color) {
+  if (!el) return; const r = el.getBoundingClientRect(); const f = document.createElement("div"); f.className = "float"; f.textContent = txt; f.style.color = color;
+  f.style.left = (r.left + r.width / 2 - 14) + "px"; f.style.top = (r.top + 10) + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+}
+function banner(t, ms = 900) { const b = $("banner"); b.textContent = t; b.classList.add("on"); return sleep(ms).then(() => b.classList.remove("on")); }
+
+// ======================================================================= DAMAGE / DEATH
+function damage(side, lane, n, bySide, killerUnit) {
+  const u = G[side].lanes[lane].unit; if (!u || n <= 0) return;
+  u.hp -= n; floatAt(document.querySelector(`[data-u="${side}${lane}"]`), "-" + n, "#ff8a6a");
+  if (u.hp <= 0) kill(side, lane, bySide, killerUnit);
+}
+function kill(side, lane, bySide, killerUnit) {
+  const u = G[side].lanes[lane].unit; if (!u) return;
+  G[side].lanes[lane].unit = null; G[side].discard.push(u.id);
+  log(`${u.name} is destroyed.`);
+  if (C[u.id].onDeath) C[u.id].onDeath(u, side, killerUnit);
+  if (killerUnit && killerUnit.hp <= 0) { const ks = foe(side); const L = G[ks].lanes[killerUnit.lane]; if (L.unit === killerUnit) { L.unit = null; G[ks].discard.push(killerUnit.id); log(`${killerUnit.name} is destroyed.`); } }
+  if (bySide) gainMom(bySide, 1);
+}
+function hitHero(side, n) {
+  if (n <= 0 || G.over) return;
+  G[side].hp -= n; floatAt($(side === "me" ? "myHp" : "cpuHp"), "-" + n, side === "me" ? "#45c1ff" : "#ff5a48");
+  anim(side, "Hit");
+  if (!G[side].comeback && G[side].hp <= 10 && G[side].hp > 0) { G[side].comeback = true; gainMom(side, 2); log(`${side === "me" ? "You" : "The Wraith"} gain a comeback +2 Momentum.`); }
+  if (G[side].hp <= 0) endGame(foe(side));
+}
+function gainMom(s, n) { G[s].momentum = Math.max(0, Math.min(10, G[s].momentum + n)); }
+
+// ======================================================================= STANCE CLASH
+const ATK_ST = { Strike: "steady", Smash: "all-in ×2, risky", Feint: "trick, breaks guards" };
+const DEF_ST = { Guard: "block half, stops Smash", Dodge: "evade, baits Feint", Brace: "take it, hit back +2" };
+function resolveClash(as, ds, A, D, attacker, defender) {
+  const half = (x) => Math.ceil(x / 2);
+  let a = 0, d = 0, win = "def", stagger = false, steal = false, txt = "";
+  const T = { Strike: { Guard: [half(A), D, "def", "Guarded: half damage"], Dodge: [A, 0, "att", "Clean hit, dodged the counter"], Brace: [A, D + 2, "def", "Braced: hit back hard"] },
+    Smash: { Guard: [0, D, "def", "BLOCKED! Attacker staggered"], Dodge: [A * 2, 0, "att", "CRIT ×2!"], Brace: [A * 2, D, "draw", "Brutal trade ×2"] },
+    Feint: { Guard: [A + 1, 0, "att", "Guard broken!"], Dodge: [0, 0, "def", "Whiff! Nothing lands"], Brace: [half(A), D, "att", "Sneaky: stole 1 magic"] } };
+  [a, d, win, txt] = T[as][ds];
+  if (as === "Smash" && ds === "Guard") stagger = attacker.trait !== "Reckless";
+  if (as === "Feint" && ds === "Brace") steal = true;
+  if (as === "Feint" && ds === "Dodge" && attacker.trait === "Sneaky") { a = half(A); txt = "Sneaky feint still lands half"; win = "att"; }
+  if (as === "Feint" && ds === "Guard" && defender.trait === "Stubborn") { a = half(A); txt = "Stubborn guard holds: half damage"; }
+  return { a, d, win, stagger, steal, txt };
+}
+// CPU styles: the Wraith is a Hothead that learns your habits on its own
+function cpuPick(role) {
+  const hist = G.history.filter(h => h.role !== role).slice(-6).map(h => h.st);
+  if (hist.length >= 3 && Math.random() < 0.45) {   // counter your favourite
+    const fav = hist.sort((x, y) => hist.filter(v => v === y).length - hist.filter(v => v === x).length)[0];
+    const counter = { Strike: "Brace", Smash: "Guard", Feint: "Dodge", Guard: "Feint", Dodge: "Smash", Brace: "Feint" }[fav];
+    if (counter && (role === "att" ? ["Strike", "Smash", "Feint"] : ["Guard", "Dodge", "Brace"]).includes(counter)) return counter;
+  }
+  const w = role === "att" ? [["Smash", .45], ["Strike", .35], ["Feint", .2]] : [["Brace", .4], ["Guard", .35], ["Dodge", .25]];
+  let r = Math.random(); for (const [k, p] of w) { if ((r -= p) <= 0) return k; } return w[0][0];
+}
+function playerClash(attSide, att, def) {
+  const role = attSide === "me" ? "att" : "def";
+  const A = atkOf(attSide, att), D = atkOf(foe(attSide), def);
+  const cpuSt = cpuPick(role === "att" ? "def" : "att");
+  if (quickFights) return Promise.resolve({ mine: role === "att" ? "Strike" : "Guard", cpuSt, pump: 0 });
+  return new Promise(res => {
+    const dlg = $("clash");
+    $("cA").textContent = att.name; $("cAs").innerHTML = `<span class="atk">${A}</span> / <span class="def">${att.hp}</span> ${att.trait ? `<span class="tag">${att.trait}</span>` : ""}`;
+    $("cD").textContent = def.name; $("cDs").innerHTML = `<span class="atk">${D}</span> / <span class="def">${def.hp}</span> ${def.trait ? `<span class="tag">${def.trait}</span>` : ""}`;
+    $("cRole").textContent = role === "att" ? "You attack. Pick your stance:" : "You defend. Pick your stance:";
+    $("cRes").textContent = ""; $("cOk").hidden = true; $("cSwitch").hidden = true;
+    const opts = role === "att" ? ATK_ST : DEF_ST;
+    let pump = 0, read = false, mine = null;
+    const drawMom = () => {
+      const m = G.me.momentum;
+      $("cMom").innerHTML = `<button class="mini" id="mRead" ${m < 2 || read ? "disabled" : ""}>Read (2): see their stance</button><button class="mini" id="mPump" ${m < 3 || pump ? "disabled" : ""}>Pump (3): +3 attack</button><span style="font-size:12px;color:var(--sub);align-self:center">Momentum ${m}</span>`;
+      $("mRead").onclick = () => { G.me.momentum -= 2; read = true; $("cRes").textContent = `They picked ${cpuSt}.`; drawMom(); render(); };
+      $("mPump").onclick = () => { G.me.momentum -= 3; pump = 3; drawMom(); render(); $("cRes").textContent = "Pumped: +3 attack for this clash."; };
+    };
+    drawMom();
+    $("cStances").innerHTML = Object.entries(opts).map(([k, v]) => `<button data-st="${k}">${k}<small>${v}</small></button>`).join("");
+    $("cStances").onclick = (e) => {
+      const b = e.target.closest("button[data-st]"); if (!b || mine) return; mine = b.dataset.st;
+      [...$("cStances").children].forEach(x => x.disabled = x !== b);
+      $("cMom").innerHTML = "";
+      const as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
+      const r = resolveClash(as, ds, A + (role === "att" ? pump : 0), D + (role === "def" ? pump : 0), att, def);
+      $("cRes").innerHTML = `${att.name}: <b>${as}</b> vs ${def.name}: <b>${ds}</b>. ${r.txt}.`;
+      $("cOk").hidden = false; $("cSwitch").hidden = G.me.momentum < 4;
+      $("cSwitch").onclick = () => { G.me.momentum -= 4; mine = null; [...$("cStances").children].forEach(x => x.disabled = false); $("cRes").textContent = `Switch-up! They're locked on ${cpuSt}. Pick again.`; $("cOk").hidden = true; $("cSwitch").hidden = true; render(); };
+      $("cOk").onclick = () => { dlg.close(); res({ mine, cpuSt, pump }); };
+    };
+    dlg.showModal();
+  });
+}
+async function clash(attSide, att, def) {
+  const { mine, cpuSt, pump } = attSide === "me" || foe(attSide) === "me" ? await playerClash(attSide, att, def) : { mine: cpuPick("att"), cpuSt: cpuPick("def"), pump: 0 };
+  const role = attSide === "me" ? "att" : "def";
+  const as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
+  G.history.push({ role, st: mine });
+  const A = atkOf(attSide, att) + (role === "att" ? pump : 0), D = atkOf(foe(attSide), def) + (role === "def" ? pump : 0);
+  const r = resolveClash(as, ds, A, D, att, def);
+  log(`<b>Clash</b> ${att.name} (${as}) vs ${def.name} (${ds}): ${r.txt}.`);
+  const ds_ = foe(attSide);
+  if (r.win === "att") gainMom(attSide, 1); else if (r.win === "def") gainMom(ds_, 1);
+  if (r.stagger) { att.staggered = true; log(`${att.name} is staggered.`); }
+  if (r.steal) { G[attSide].stolen = (G[attSide].stolen || 0) + 1; G[ds_].stolenFrom = (G[ds_].stolenFrom || 0) + 1; }
+  if (r.d > 0) { att.hp -= r.d; floatAt(document.querySelector(`[data-u="${attSide}${att.lane}"]`), "-" + r.d, "#ff8a6a"); }
+  damage(ds_, def.lane, r.a, attSide, att);
+  if (att.hp <= 0 && G[attSide].lanes[att.lane].unit === att) kill(attSide, att.lane, ds_, def);
+}
+
+// ======================================================================= TURNS
+async function startTurn(s) {
+  if (G.over) return;
+  G.active = s; const P = G[s]; P.turn++;
+  P.magic = Math.min(10, 2 + P.turn) + (P.spare ? 1 : 0) + (P.stolen || 0) - (P.stolenFrom || 0); P.spare = false; P.stolen = 0; P.stolenFrom = 0;
+  P.magic = Math.max(0, P.magic); P.hype = false;
+  P.lanes.forEach(L => { if (L.unit) { L.unit.exhausted = false; L.unit.flooped = false; L.unit.tmpAtk = 0; } });
+  if (!(s === "me" && P.turn === 1)) draw(s);
+  if (P.charge > 0) P.charge--;
+  swapUsed = false; sel = null;
+  render();
+  await banner(s === "me" ? "Your turn" : "Wraith's turn", 700);
+  if (s === "cpu") { await cpuTurn(); }
+}
+async function rumble(s) {
+  if (G.over) return;
+  const P = G[s];
+  if (s === "me" && P.turn === 1) { log("First turn: no Rumble."); return endTurn(s); }
+  busy = true; render();
+  await banner("Rumble!", 600);
+  let attacked = false;
+  for (let i = 0; i < 4 && !G.over; i++) {
+    const u = P.lanes[i].unit; if (!u) continue;
+    if (u.exhausted || u.chilled || u.staggered) { log(`${u.name} ${u.exhausted ? "is exhausted" : u.chilled ? "is chilled" : "is staggered"} and skips.`); u.chilled = false; u.staggered = false; continue; }
+    const t = G[foe(s)].lanes[i].unit;
+    if (!attacked) { anim(s, "Attack"); attacked = true; }
+    if (t) { await clash(s, u, t); }
+    else { const n = atkOf(s, u); log(`${u.name} hits the ${s === "me" ? "Wraith" : "Reaper"} for ${n}.`); hitHero(foe(s), n); }
+    render(); await sleep(450);
+  }
+  busy = false;
+  endTurn(s);
+}
+function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; render(); startTurn(foe(s)); }
+function endGame(winner) {
+  if (G.over) return; G.over = true; anim(foe(winner), "Death"); render();
+  setTimeout(() => {
+    $("overT").textContent = winner === "me" ? "You're the Cool Guy!" : "You're the Dweeb.";
+    $("overP").textContent = winner === "me" ? "The Ember Wraith crumbles. Its loser's cup awaits." : "The Wraith's scythe finds you. Bottoms up, dweeb.";
+    $("over").showModal();
+  }, 1400);
+}
+
+// ======================================================================= PLAYER ACTIONS
+function playCard(s, hi, lane, target) {
+  const P = G[s], id = P.hand[hi], c = C[id];
+  if (c.cost > P.magic) return false;
+  P.magic -= c.cost; P.hand.splice(hi, 1);
+  if (c.type === "creature") { const u = mkUnit(id, lane); P.lanes[lane].unit = u; if (P.lanes[lane].bld && C[P.lanes[lane].bld].hpBonus) { u.hp += C[P.lanes[lane].bld].hpBonus; u.maxHp = u.hp; } if (c.onPlay) c.onPlay(u, s); log(`${s === "me" ? "You play" : "The Wraith plays"} <b>${c.name}</b> on ${LANDNAME[P.lanes[lane].land]}.`); }
+  else if (c.type === "building") { P.lanes[lane].bld = id; const u = P.lanes[lane].unit; if (u && c.hpBonus) { u.hp += c.hpBonus; u.maxHp += c.hpBonus; } log(`${s === "me" ? "You build" : "The Wraith builds"} <b>${c.name}</b>.`); }
+  else { P.discard.push(id); log(`${s === "me" ? "You cast" : "The Wraith casts"} <b>${c.name}</b>.`); c.fn(s, target); }
+  return true;
+}
+function floop(s, lane) {
+  const u = G[s].lanes[lane].unit, f = C[u.id].floop;
+  if (!f || u.exhausted || u.flooped || G[s].magic < f.cost) return;
+  G[s].magic -= f.cost; u.exhausted = true; u.flooped = true;
+  log(`${s === "me" ? "You floop" : "The Wraith floops"} <b>${u.name}</b>: ${f.text}.`);
+  f.fn(u, s);
+}
+function shift(s, from, to) {
+  const P = G[s], u = P.lanes[from].unit;
+  if (!u || P.lanes[to].unit || P.magic < 1 || Math.abs(from - to) !== 1) return false;
+  const realm = C[u.id].realm; if (realm !== "prism" && realm !== P.lanes[to].land) return false;
+  P.magic -= 1; P.lanes[from].unit = null; P.lanes[to].unit = u; u.lane = to; log(`${u.name} shifts lanes.`); return true;
+}
+function heroPower(s) {
+  const P = G[s]; if (P.charge > 0) return false;
+  if (s === "me") {  // Soul Harvest: 4 damage to the strongest enemy creature; heal 4 if it dies
+    const targets = G.cpu.lanes.filter(L => L.unit).map(L => L.unit).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a));
+    if (!targets.length) return false;
+    const t = targets[0]; const lane = t.lane;
+    log("<b>Soul Harvest!</b> The reaper's scythe drinks from " + t.name + ".");
+    anim("me", "Attack"); damage("cpu", lane, 4, "me");
+    if (!G.cpu.lanes[lane].unit) { G.me.hp = Math.min(30, G.me.hp + 4); log("The harvested soul heals you 4."); }
+  } else {  // Ember Surge: all its creatures +2 attack this turn
+    G.cpu.lanes.forEach(L => { if (L.unit) L.unit.tmpAtk += 2; }); log("<b>Ember Surge!</b> The Wraith's creatures burn hotter (+2 attack).");
+  }
+  P.charge = 4; return true;
+}
+
+// ======================================================================= CPU AI
+async function cpuTurn() {
+  const P = G.cpu;
+  await sleep(500);
+  if (P.charge === 0 && P.lanes.filter(L => L.unit).length >= 2) { heroPower("cpu"); render(); await sleep(500); }
+  // removal spells on the biggest threat
+  for (let pass = 0; pass < 2; pass++) {
+    const hi = P.hand.findIndex(id => C[id].type === "spell" && C[id].target === "enemy" && C[id].cost <= P.magic);
+    const threats = G.me.lanes.filter(L => L.unit).map(L => L.unit).sort((a, b) => b.atk - a.atk);
+    if (hi >= 0 && threats.length && threats[0].atk >= 3) { playCard("cpu", hi, null, threats[0]); render(); await sleep(600); }
+  }
+  // creatures: biggest affordable first, prefer lanes facing an empty lane or a weaker enemy
+  for (let guard = 0; guard < 6; guard++) {
+    const opts = [];
+    P.hand.forEach((id, hi) => { if (C[id].type !== "creature" || C[id].cost > P.magic) return; for (let l = 0; l < 4; l++) if (canPlace("cpu", id, l)) { const e = G.me.lanes[l].unit; opts.push({ hi, l, score: C[id].cost * 10 + C[id].atk + (e ? (C[id].atk >= e.hp ? 6 : -2) : 4) }); } });
+    if (!opts.length) break;
+    opts.sort((a, b) => b.score - a.score); playCard("cpu", opts[0].hi, opts[0].l); render(); await sleep(550);
+  }
+  for (const [hi, id] of P.hand.entries()) { if (C[id].type === "building" && C[id].cost <= P.magic) { const l = P.lanes.findIndex((L, i) => L.unit && canPlace("cpu", id, i)); if (l >= 0) { playCard("cpu", hi, l); render(); await sleep(450); break; } } }
+  for (const [hi, id] of P.hand.entries()) { if (id === "nap" && C[id].cost <= P.magic) { const t = P.lanes.map(L => L.unit).filter(u => u && u.hp <= u.maxHp - 5)[0]; if (t) { playCard("cpu", hi, null, t); render(); await sleep(450); break; } } }
+  // floops: use them when the creature would not get a good attack anyway
+  for (let l = 0; l < 4; l++) { const u = P.lanes[l].unit; if (!u || !C[u.id].floop || C[u.id].floop.cost > P.magic) continue; const e = G.me.lanes[l].unit; if (u.id === "witch" || (e && e.hp > atkOf("cpu", u) * 2)) { floop("cpu", l); render(); await sleep(450); } }
+  if (P.momentum >= 10) { P.momentum -= 10; P.hype = true; log("<b>The Wraith hits a Hype Moment!</b> (+2/+2 this turn)"); P.lanes.forEach(L => { if (L.unit) { L.unit.hp += 2; } }); }
+  await rumble("cpu");
+}
+
+// ======================================================================= UI
+function unitHtml(s, L, i) {
+  const u = L.unit; if (!u) return "";
+  const c = C[u.id], mine = s === "me", myTurn = G.active === "me" && !busy && !G.over;
+  const flags = [u.trait, u.chilled && "Chilled", u.staggered && "Staggered", u.exhausted && "Exhausted"].filter(Boolean).map(t => `<span class="tag">${t}</span>`).join(" ");
+  let btns = "";
+  if (mine && myTurn) {
+    if (c.floop) btns += `<button class="mini" data-floop="${i}" ${u.exhausted || G.me.magic < c.floop.cost ? "disabled" : ""}>Floop (${c.floop.cost})</button>`;
+    btns += `<button class="mini" data-shift="${i}" ${G.me.magic < 1 ? "disabled" : ""}>Shift (1)</button>`;
+  }
+  return `<div class="unit ${u.exhausted ? "exh" : ""} ${mine ? "" : "cpuU"}" data-u="${s}${i}"><div class="nm">${u.name}</div>
+    <div class="st"><span class="atk">⚔ ${atkOf(s, u)}</span><span class="def">♥ ${u.hp}</span></div>
+    <div>${flags}</div><div class="tx">${c.floop ? "Floop (" + c.floop.cost + "): " + c.floop.text : c.text || ""}</div><div class="btns">${btns}</div></div>`;
+}
+function render() {
+  if (!G) return;
+  const b = $("board"); let h = "";
+  for (const s of ["cpu", "me"]) {
+    if (s === "me") h += `<div class="divider"></div>`;
+    G[s].lanes.forEach((L, i) => {
+      h += `<div class="lane l-${L.land}" data-lane="${s}${i}"><div class="land"><span>${LANDNAME[L.land]}</span>${L.bld ? `<span class="bld">${C[L.bld].name}</span>` : ""}</div>${unitHtml(s, L, i)}</div>`;
+    });
+  }
+  b.innerHTML = h;
+  $("myHp").textContent = Math.max(0, G.me.hp); $("cpuHp").textContent = Math.max(0, G.cpu.hp);
+  $("myChg").textContent = G.me.charge > 0 ? `Soul Harvest in ${G.me.charge}` : "Soul Harvest READY"; $("myChg").className = "chg" + (G.me.charge ? "" : " ready");
+  $("cpuChg").textContent = G.cpu.charge > 0 ? `Ember Surge in ${G.cpu.charge}` : "Ember Surge READY"; $("cpuChg").className = "chg" + (G.cpu.charge ? "" : " ready");
+  $("magic").textContent = G.me.magic;
+  $("mom").innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < G.me.momentum ? "on" : ""}"></i>`).join("");
+  const myTurn = G.active === "me" && !busy && !G.over;
+  $("btnBattle").disabled = !myTurn; $("btnSwap").disabled = !myTurn || swapUsed || sel == null;
+  $("btnPower").disabled = !myTurn || G.me.charge > 0 || !G.cpu.lanes.some(L => L.unit);
+  $("btnHype").disabled = !myTurn || G.me.momentum < 10;
+  $("hand").innerHTML = G.me.hand.map((id, i) => { const c = C[id]; const ok = myTurn && c.cost <= G.me.magic;
+    return `<div class="card ${sel === i ? "sel" : ""} ${ok ? "" : "no"}" data-hand="${i}"><div class="top"><span class="cost">${c.cost}</span><span class="realm r-${c.realm}">${c.realm}</span></div>
+    <div class="nm">${c.name}</div><div class="tp">${c.type}${c.type === "creature" ? ` · <span class="atk">⚔${c.atk}</span> <span class="def">♥${c.hp}</span>` : ""}${c.trait ? ` · ${c.trait}` : ""}</div>
+    <div class="tx">${c.floop ? "Floop (" + c.floop.cost + "): " + c.floop.text : c.text || ""}</div></div>`; }).join("");
+  markTargets();
+}
+let pendingShift = null;
+function markTargets() {
+  if (pendingShift != null) { [pendingShift - 1, pendingShift + 1].forEach(l => { if (l >= 0 && l < 4 && !G.me.lanes[l].unit) document.querySelector(`[data-lane="me${l}"]`)?.classList.add("target"); }); $("hint").textContent = "Pick an adjacent empty lane to shift into."; return; }
+  if (sel == null) { $("hint").textContent = G.active === "me" ? "Pick a card from your hand, then a glowing lane. Or press Rumble!" : "The Wraith is thinking…"; return; }
+  const c = C[G.me.hand[sel]];
+  if (c.type === "creature" || c.type === "building") { for (let l = 0; l < 4; l++) if (canPlace("me", G.me.hand[sel], l)) document.querySelector(`[data-lane="me${l}"]`).classList.add("target"); $("hint").textContent = `Place ${c.name} on a glowing lane.`; }
+  else if (c.target === "enemy") { G.cpu.lanes.forEach((L, l) => L.unit && document.querySelector(`[data-u="cpu${l}"]`).classList.add("target")); $("hint").textContent = "Pick an enemy creature."; }
+  else if (c.target === "ally") { G.me.lanes.forEach((L, l) => L.unit && document.querySelector(`[data-u="me${l}"]`).classList.add("target")); $("hint").textContent = "Pick one of your creatures."; }
+  else if (c.target === "lane") { for (let l = 0; l < 4; l++) document.querySelector(`[data-lane="me${l}"]`).classList.add("target"); $("hint").textContent = "Pick a lane to erupt."; }
+}
+$("hand").addEventListener("click", e => {
+  const el = e.target.closest("[data-hand]"); if (!el || G.active !== "me" || busy || G.over) return;
+  const i = +el.dataset.hand; pendingShift = null; sel = sel === i ? null : i; render();
+});
+$("board").addEventListener("click", e => {
+  if (G.active !== "me" || busy || G.over) return;
+  const fb = e.target.closest("[data-floop]"); if (fb) { floop("me", +fb.dataset.floop); render(); return; }
+  const sb = e.target.closest("[data-shift]"); if (sb) { pendingShift = +sb.dataset.shift; sel = null; render(); return; }
+  const laneEl = e.target.closest("[data-lane]"); const unitEl = e.target.closest("[data-u]");
+  if (pendingShift != null && laneEl && laneEl.dataset.lane.startsWith("me")) { shift("me", pendingShift, +laneEl.dataset.lane.slice(2)); pendingShift = null; render(); return; }
+  if (sel == null) return;
+  const id = G.me.hand[sel], c = C[id]; if (c.cost > G.me.magic) return;
+  if ((c.type === "creature" || c.type === "building") && laneEl && laneEl.dataset.lane.startsWith("me")) { const l = +laneEl.dataset.lane.slice(2); if (canPlace("me", id, l)) { playCard("me", sel, l); sel = null; render(); } }
+  else if (c.target === "enemy" && unitEl && unitEl.dataset.u.startsWith("cpu")) { const t = G.cpu.lanes[+unitEl.dataset.u.slice(3)].unit; playCard("me", sel, null, t); sel = null; render(); }
+  else if (c.target === "ally" && unitEl && unitEl.dataset.u.startsWith("me")) { const t = G.me.lanes[+unitEl.dataset.u.slice(2)].unit; playCard("me", sel, null, t); sel = null; render(); }
+  else if (c.target === "lane" && laneEl && laneEl.dataset.lane.startsWith("me")) { playCard("me", sel, null, +laneEl.dataset.lane.slice(2)); sel = null; render(); }
+});
+$("btnBattle").onclick = () => { sel = null; pendingShift = null; rumble("me"); };
+$("btnSwap").onclick = () => { if (sel == null || swapUsed) return; const id = G.me.hand.splice(sel, 1)[0]; G.me.discard.push(id); draw("me"); swapUsed = true; sel = null; log(`You swap away ${C[id].name}.`); render(); };
+$("btnPower").onclick = () => { if (heroPower("me")) render(); };
+$("btnHype").onclick = () => { if (G.me.momentum < 10) return; G.me.momentum -= 10; G.me.hype = true; G.me.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); log("<b>HYPE MOMENT!</b> Your creatures get +2/+2 this turn."); anim("me", "Attack"); banner("HYPE!", 700); render(); };
+$("quick").onchange = (e) => { quickFights = e.target.checked; };
+$("again").onclick = () => { $("over").close(); newGame(); };
+newGame();
+window.__lr = { get G() { return G; }, newGame, rumble };
+</script>

@@ -1070,6 +1070,21 @@ if not PREVIEW or "--export" in ARGS:
     scene.frame_set(0)
     ROOT.rotation_euler = (0, 0, 0)  # export facing -Y (glTF +Z forward), standing at the origin
     bpy.context.view_layer.update()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "reaper.blend"))  # keeps the full procedural shaders
+    # glTF can't carry procedural noise/ramp/AO node chains: flatten each Principled input to its plain value
+    FLAT = {"MAT_Reaper_SkullBone": srgb("#c9bea4"), "MAT_Reaper_EyeHalo": None}
+    for mt in bpy.data.materials:
+        if not mt.use_nodes:
+            continue
+        bsdf = mt.node_tree.nodes.get("Principled BSDF")
+        if bsdf is None:
+            continue
+        for inp_name in ("Base Color", "Normal", "Roughness"):
+            inp = bsdf.inputs[inp_name]
+            for lk in list(inp.links):
+                mt.node_tree.links.remove(lk)
+        if mt.name in FLAT and FLAT[mt.name]:
+            bsdf.inputs["Base Color"].default_value = (*FLAT[mt.name], 1)
     bpy.ops.object.select_all(action="DESELECT")
     for o in CHAR.all_objects:
         if o.type in ("MESH", "ARMATURE", "EMPTY"):
@@ -1077,5 +1092,4 @@ if not PREVIEW or "--export" in ARGS:
     bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, "reaper.glb"), use_selection=True, export_apply=True,
                               export_format="GLB", export_animations=True, export_animation_mode="ACTIONS",
                               export_force_sampling=True, export_frame_step=1, export_lights=False)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "reaper.blend"))
     print("EXPORTED glb")
