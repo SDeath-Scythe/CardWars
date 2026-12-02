@@ -1,4 +1,4 @@
-# LANE RUMBLE — Draft Rulebook v0.1 (working title)
+# LANE RUMBLE — Draft Rulebook v0.2 (working title)
 A goofy 4-lane card battler for the browser. Built from what was fun in the 2014 app and the "Elemental Incursion" fan rules,
 plus our fixes (see `01_WHAT_WE_CHANGE.md`). Original world and characters. Everything here is up for change.
 
@@ -72,18 +72,70 @@ taunts for every hero. The winner and loser get unique lines, and the loser drin
    - an enemy creature there → both hit each other (**the defender hits back**, simultaneously [EI]);
    - empty enemy slot but an enemy building → it hits the building;
    - nothing → it hits the **enemy hero**.
-   - Each attack uses the **Timing Wheel** (§8). Exhausted creatures (used for floops) don't attack: **floop or fight** is a real choice [EI states].
+   - Each creature-vs-creature fight is a **Stance Clash** (§8). Exhausted creatures (used for floops) don't attack: **floop or fight** is a real choice [EI states].
 6. **End**: end-of-turn effects; pass. **The first player skips Rumble on turn 1** [APP/EI].
 
 **Fatigue** [fix]: drawing from an empty deck deals 1, then 2, then 3… damage to your hero.
 
-## 8. The Timing Wheel [APP, improved]
-- **Attacking:** big zone = Hit (100%), small zone = Crit (×2), red = Graze (50%, never a full miss: less random feel) [fix].
-- **Defending:** big zone = Block 50% of the damage, small zone = Counter (take 0, deal your attack back), red = full hit.
-- **Vs CPU:** the CPU also rolls its wheel based on its difficulty (Easy 40% / Normal 60% / Hard 80% skill) [fix: the old AI never could].
-- **Live PvP: Timing Duel [NEW].** The attacker and defender each stop their own wheel at the same time (a 2-second window). The results combine
-  (Crit vs Counter = they cancel to a normal hit).
-- **Accessibility:** "Auto wheel" setting always takes Hit/Block, never Crit/Counter.
+## 8. Stance Clash + Momentum (replaces the Timing Wheel) [NEW]
+
+### 8.1 When a Clash happens
+During Rumble, whenever an attacking creature meets an **enemy creature** in its lane, a **Stance Clash** happens.
+Attacks into a building or the enemy hero have no clash: they deal normal damage (Strike).
+
+### 8.2 Picking stances
+Both players **secretly** pick one stance (5-second timer in live PvP; no timer vs CPU), then both reveal at once.
+- **Attacker:** **Strike** (steady) · **Smash** (all-in heavy blow) · **Feint** (trick)
+- **Defender:** **Guard** (block) · **Dodge** (evade) · **Brace** (take it and hit back hard)
+
+### 8.3 Results (A = attacker's attack, D = defender's attack; halves round up)
+| Attacker \ Defender | **Guard** | **Dodge** | **Brace** |
+|---|---|---|---|
+| **Strike** | Attacker deals A/2 · defender hits back D · *defender wins* | Attacker deals A · no hit back · *attacker wins* | Attacker deals A · defender hits back **D+2** · *defender wins* |
+| **Smash** | **Blocked**: attacker deals 0, takes D and is **Staggered** (can't attack next Rumble) · *defender wins* | **CRIT**: attacker deals **A×2** · no hit back · *attacker wins* | Attacker deals **A×2** · defender hits back D · *draw* |
+| **Feint** | **Guard broken**: attacker deals A+1 · no hit back · *attacker wins* | **Whiff**: nobody deals damage · *defender wins* | Attacker deals A/2 · defender hits back D · attacker **steals 1 magic** (+1 for them next turn, −1 for the defender) · *attacker wins* |
+
+The idea: **Brace** beats a plain Strike, **Guard** shuts down Smash, **Dodge** baits Feint. Smash is the big gamble.
+
+### 8.4 Personalities (card trait)
+Some creatures have a personality that bends the clash:
+| Trait | Effect |
+|---|---|
+| **Reckless** | Its Smash can't be Staggered |
+| **Sneaky** | Its Feint never whiffs (Feint vs Dodge = A/2) |
+| **Stubborn** | Its Guard also reduces Feint damage to A/2 |
+| **Coward** | Once per game, it may Dodge after seeing the attacker's stance |
+| **Show-off** | Gains +1 Momentum when it wins a clash, loses 1 when it loses |
+Cards can also bend the rules ("The opponent must reveal their stance first", "This creature's Strike counts as a Smash").
+
+### 8.5 Momentum Meter
+Each player has a Momentum meter **0–10** (starts at 0, carries over between turns).
+**Gain:**
+- +1 for every clash you **win** (a draw gives nothing)
+- +1 when your creature destroys an enemy creature
+- +2, once per game, the first time your hero drops to 10 HP or below (comeback)
+
+**Spend** (on your turn, or during a clash before stances are revealed, unless noted):
+| Cost | Ability | Effect |
+|---|---|---|
+| 2 | **Read** | Before stances are picked, the opponent must pick first, and you see their stance |
+| 3 | **Pump** | +3 attack to one creature for one clash |
+| 4 | **Switch-up** | After the reveal, change your stance once (the opponent can't respond) |
+| 6 | **Surge** | Your hero's Charge Power is READY now |
+| 10 | **Hype Moment** | All your creatures get +2/+2 and can't be Staggered until end of turn; big hero animation |
+Only one Momentum ability per clash.
+
+### 8.6 The CPU
+Each CPU hero has a **style**: weights for its picks plus a learning rule.
+- *Hothead*: Smash 50% / Strike 30% / Feint 20%; defends with Brace.
+- *Trickster*: loves Feint and Dodge.
+- *Turtle*: Guards whenever its creature would die.
+- **Hard** difficulty tracks your last 5 picks and counters your favourite. **Easy** picks randomly.
+A tooltip after each game ("Sir Cranky Smashed 7 times!") helps you learn their habits.
+
+### 8.7 Quick Fights setting
+To keep turns fast, you can set auto-picks (attack: Strike, defend: Guard) and only clash manually in the lane you tap,
+or turn manual clashes on for every lane.
 
 ## 9. Winning
 - Reduce the enemy hero to **0 HP**. [APP]

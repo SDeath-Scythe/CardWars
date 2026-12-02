@@ -34,3 +34,5 @@ An audience of goofy spectators reacts to big plays. Hype fills from crits, come
 
 ## Recommendation
 **A (Stance Clash) + B (Momentum)**: bluffing on every fight, plus a meter to cash in big moments. E as an optional fun layer.
+
+## Decision (owner): A (Stance Clash) + B (Momentum) chosen. Full rules in 02_RULEBOOK_DRAFT.md §8.
