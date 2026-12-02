@@ -99,12 +99,12 @@ M = {
     "iron": mat("MAT_Wraith_Iron", srgb("#2c2826"), 1.0, 0.5, noise_amt=0.35, noise_scale=16, bump=0.08),
     "blade": mat("MAT_Wraith_Blade", srgb("#1e1b1c"), 0.85, 0.32, noise_amt=0.3, noise_scale=10, bump=0.05),
     "leather": mat("MAT_Wraith_Leather", srgb("#2e2019"), 0.0, 0.65, noise_amt=0.3, noise_scale=24),
-    "ember": mat("MAT_Wraith_EmberVein", EMBER, 0, 0.5, emit=EMBER, strength=4),
-    "ember_hot": mat("MAT_Wraith_EmberHot", EMBER_HOT, 0, 0.4, emit=EMBER_HOT, strength=7),
+    "ember": mat("MAT_Wraith_EmberVein", EMBER, 0, 0.5, emit=EMBER, strength=2.6),
+    "ember_hot": mat("MAT_Wraith_EmberHot", EMBER_HOT, 0, 0.4, emit=EMBER_HOT, strength=4.5),
     "eye": mat("MAT_Wraith_EmberEye", EMBER_HOT, 0, 0.4, emit=srgb("#ffc061"), strength=20),
     "flame": mat("MAT_Wraith_Flame", srgb("#ff7a2a"), 0, 0.5, emit=srgb("#ff5a1f"), strength=3.5, alpha=0.75),
     "wisp": mat("MAT_Wraith_SmokeWisp", srgb("#2a2422"), 0, 1.0, emit=srgb("#ff4a12"), strength=0.4, alpha=0.45),
-    "void": mat("MAT_Wraith_FaceVoid", (0.004, 0.002, 0.002), 0, 0.95, emit=srgb("#5a1000"), strength=0.5),
+    "void": mat("MAT_Wraith_FaceVoid", (0.004, 0.002, 0.002), 0, 0.95, emit=srgb("#5a1000"), strength=0.12),
 }
 
 
@@ -112,7 +112,7 @@ def halo_material():
     m = bpy.data.materials.new("MAT_Wraith_EyeHalo"); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; L = nt.links
     N.remove(N["Principled BSDF"])
-    em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*srgb("#ff6a1f"), 1); em.inputs["Strength"].default_value = 4.0
+    em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*srgb("#ff6a1f"), 1); em.inputs["Strength"].default_value = 1.6
     tr = N.new("ShaderNodeBsdfTransparent")
     lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.35
     ramp = N.new("ShaderNodeValToRGB")
@@ -217,40 +217,54 @@ def carve(target, cutter, solver="EXACT"):
     bpy.data.objects.remove(cutter, do_unlink=True)
 
 
-def veins(o, scale=6.0, w_hot=0.03, w=0.075, inset=0.0035, warp=0.35, seed=0.0, zmask=None):
-    """Magma cracks: faces near the edges of a warped 3D Voronoi pattern get the ember materials and sink into grooves.
-    Real geometry + material slots, so the glow survives glTF export (no procedural shader needed)."""
+def veins(o, scale=6.0, w_hot=0.03, w=0.075, inset=0.0035, warp=0.35, seed=0.0, zmask=None, cover=-0.15):
+    """Magma cracks along the edges of a warped 3D Voronoi pattern (clustered by a low-frequency noise mask).
+    The mesh is cut along the iso-lines of the crack field (marching-triangles style), so crack borders are smooth,
+    then crack faces get the ember materials and sink into a V-groove. Real geometry + material slots: survives glTF."""
     me = o.data
     names = [m.name for m in me.materials]
-    if M["ember"].name not in names:
-        me.materials.append(M["ember"])
-    if M["ember_hot"].name not in names:
-        me.materials.append(M["ember_hot"])
-    i_em = [m.name for m in me.materials].index(M["ember"].name)
-    i_hot = [m.name for m in me.materials].index(M["ember_hot"].name)
-    bm = bmesh.new(); bm.from_mesh(me)
-    mw = o.matrix_world
+    for k in ("ember", "ember_hot"):
+        if M[k].name not in names:
+            me.materials.append(M[k])
+    names = [m.name for m in me.materials]
+    i_em, i_hot = names.index(M["ember"].name), names.index(M["ember_hot"].name)
     off = V((seed * 3.17, seed * 1.31, seed * 2.03))
-    push = set()
-    for f in bm.faces:
-        c = mw @ f.calc_center_median()
+
+    def field(c):  # ~distance to the nearest crack (noise units); large where masked out
         if zmask and not (zmask[0] <= c.z <= zmask[1]):
-            continue
+            return 9.0
         q = c * scale + off
         q = q + noise.noise_vector(q * 0.45) * warp * 2.0
         d, _ = noise.voronoi(q)
         e = d[1] - d[0]
-        if e < w_hot:
+        mk = noise.noise(c * 2.2 + off * 0.7)            # -1..1: cluster the cracks, leave clean obsidian areas
+        return e + max(0.0, cover - mk) * 0.6
+
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.transform(bm, matrix=o.matrix_world, verts=bm.verts)
+    fv = {v: field(v.co) for v in bm.verts}
+    for thr in (w, w_hot):
+        cut = [e for e in bm.edges if (fv[e.verts[0]] - thr) * (fv[e.verts[1]] - thr) < 0]
+        new = []
+        for e in cut:
+            a0, a1 = e.verts
+            t = (thr - fv[a0]) / (fv[a1] - fv[a0])
+            ne, nv = bmesh.utils.edge_split(e, a0, min(0.98, max(0.02, t)))
+            fv[nv] = thr; new.append(nv)
+        if new:
+            bmesh.ops.connect_verts(bm, verts=new, check_degenerate=False)
+    for f in bm.faces:
+        e = sum(fv[v] for v in f.verts) / len(f.verts)
+        if e < w_hot + 1e-6 and all(fv[v] <= w_hot + 1e-6 for v in f.verts):
             f.material_index = i_hot
-        elif e < w:
+        elif all(fv[v] <= w + 1e-6 for v in f.verts):
             f.material_index = i_em
-        else:
-            continue
-        for v in f.verts:
-            push.add(v)
     bm.normal_update()
-    for v in push:
-        v.co -= v.normal * inset
+    for v in bm.verts:
+        x = fv[v]
+        if x < w:
+            v.co -= v.normal * inset * (1 - x / w) ** 0.7
+    bmesh.ops.transform(bm, matrix=o.matrix_world.inverted(), verts=bm.verts)
     bm.to_mesh(me); bm.free()
     return o
 
@@ -425,8 +439,8 @@ for k in range(12):
     a = 2 * math.pi * k / 12 + 0.13
     base = V((math.cos(a) * 0.14, math.sin(a) * 0.115, 1.14))
     out = V((math.cos(a), math.sin(a) * 0.82, 0))
-    L = 0.24 if k % 2 == 0 else 0.18
-    horn("SM_Wraith_Fauld", base, base + out * 0.09 + V((0, 0, -L)), 0.055, M["obsidian"], bend=out * 0.03, flat=0.3,
+    L = 0.3 if k % 2 == 0 else 0.22
+    horn("SM_Wraith_Fauld", base, base + out * 0.13 + V((0, 0, -L)), 0.058, M["obsidian"], bend=out * 0.03, flat=0.3,
          n_seg=8, n_around=12, power=0.8, tip_mat=M["ember"], tip_from=0.8)
 
 # neck: sinewy charcoal column
@@ -448,8 +462,8 @@ c = active(); c.scale = (1.0, 0.82, 1.3); carve(helm, c)   # the hollow face
 veins(helm, scale=8, w_hot=0.012, w=0.034, inset=0.002, seed=4)
 sphere(H + V((0, -0.068, -0.03)), 0.06, (1.0, 0.25, 1.25), M["void"], "SM_Wraith_FaceVoid", sub=1)
 for sx in (-1, 1):
-    sphere(H + V((0.034 * sx, -0.078, 0.004)), 0.014, (1.15, 0.8, 0.75), M["eye"], "SM_Wraith_Eye", sub=1, segs=16, rings=10)
-    sphere(H + V((0.034 * sx, -0.08, 0.004)), 0.024, (1.2, 0.8, 0.8), M["halo"], "SM_Wraith_EyeHalo", sub=1, segs=16, rings=10)
+    sphere(H + V((0.033 * sx, -0.08, 0.004)), 0.0095, (1.3, 0.7, 0.75), M["eye"], "SM_Wraith_Eye", sub=1, segs=16, rings=10)
+    sphere(H + V((0.033 * sx, -0.082, 0.004)), 0.016, (1.3, 0.7, 0.85), M["halo"], "SM_Wraith_EyeHalo", sub=1, segs=16, rings=10)
     ld = bpy.data.lights.new("LGT_EyeGlow", "POINT"); ld.energy = 0.35; ld.color = srgb("#ff8a3a"); ld.shadow_soft_size = 0.005
     lo = bpy.data.objects.new("LGT_EyeGlow", ld); CHAR.objects.link(lo); lo.location = H + V((0.034 * sx, -0.09, 0.0))
     for k in range(2):  # upper fangs hanging from the rim
@@ -564,12 +578,12 @@ for k, off in enumerate((-0.03, -0.01, 0.01, 0.03)):  # left claws: long, splaye
 horn("SM_Wraith_Thumb_L", L_WR + hL * 0.03 + V((0, -0.035, 0)), L_WR + hL * 0.1 + V((-0.02, -0.08, 0.0)), 0.012, M["obsidian_trim"], n_seg=6, n_around=8)
 
 # ================================================================ LOWER BODY: tapering robe + smoke tail (no legs)
-tattered("SM_Wraith_Robe", 1.16, 0.62, 0.19, 0.075, 0, 2 * math.pi, 40, 16, 0.35, M["ash"], depth_y=0.85, folds=0.07, seed=3,
-         closed=True, hem_mat=M["ember"], yoff=0.05, flare=0.03, tongue=(0.08, 0.17))
-tattered("SM_Wraith_TabardFront", 1.13, 0.6, 0.205, 0.11, math.radians(-122), math.radians(-58), 9, 14, 0.5, M["ash_dark"],
-         depth_y=0.9, folds=0.05, seed=5, hem_mat=M["ember"], flare=0.03, tongue=(0.1, 0.18))
-tattered("SM_Wraith_TabardBack", 1.13, 0.52, 0.21, 0.12, math.radians(45), math.radians(135), 11, 16, 0.45, M["ash_dark"],
-         depth_y=0.9, folds=0.05, seed=9, hem_mat=M["ember"], yoff=0.1, flare=0.03, tongue=(0.1, 0.2))
+tattered("SM_Wraith_Robe", 1.16, 0.62, 0.135, 0.075, 0, 2 * math.pi, 40, 16, 0.35, M["ash"], depth_y=0.85, folds=0.07, seed=3,
+         closed=True, hem_mat=M["ember"], yoff=0.05, flare=0.075, tongue=(0.08, 0.17))
+tattered("SM_Wraith_TabardFront", 1.12, 0.6, 0.15, 0.1, math.radians(-122), math.radians(-58), 9, 14, 0.5, M["ash_dark"],
+         depth_y=0.9, folds=0.05, seed=5, hem_mat=M["ember"], flare=0.08, tongue=(0.1, 0.18))
+tattered("SM_Wraith_TabardBack", 1.12, 0.52, 0.155, 0.11, math.radians(45), math.radians(135), 11, 16, 0.45, M["ash_dark"],
+         depth_y=0.9, folds=0.05, seed=9, hem_mat=M["ember"], yoff=0.1, flare=0.085, tongue=(0.1, 0.2))
 pts, radii = [], []
 for i in range(41):
     t = i / 40
@@ -1159,8 +1173,8 @@ shots = {
     "front": ((0, -5.6, 1.2), (0, 0, 1.15), 50),
     "side": ((-5.6, 0, 1.2), (0, 0, 1.15), 50),
     "back": ((1.5, 5.2, 1.4), (0, 0, 1.15), 50),
-    "head34": (tuple(H + V((-0.52, -0.62, 0.06))), tuple(H + V((0, -0.02, 0.05))), 70),
-    "headfront": (tuple(H + V((0, -0.85, 0.02))), tuple(H + V((0, 0, 0.04))), 70),
+    "head34": (tuple(H + V((-0.85, -1.05, 0.12))), tuple(H + V((0, -0.02, 0.07))), 70),
+    "headfront": (tuple(H + V((0, -1.3, 0.05))), tuple(H + V((0, 0, 0.06))), 70),
 }
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "ember_wraith.blend"))

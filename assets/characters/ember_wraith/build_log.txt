@@ -1,882 +1,581 @@
 Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
 Info: Total files 0 | Changed 0 | Failed 0
-Fra:0 Mem:59.47M (Peak 59.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_TorsoSkin
-Fra:0 Mem:62.05M (Peak 62.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_chest
-Fra:0 Mem:62.30M (Peak 62.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hips
-Fra:0 Mem:62.65M (Peak 62.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_neck
-Fra:0 Mem:63.35M (Peak 63.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Fog
-Fra:0 Mem:63.33M (Peak 63.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.039
-Fra:0 Mem:63.39M (Peak 63.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.038
-Fra:0 Mem:63.41M (Peak 63.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.037
-Fra:0 Mem:63.41M (Peak 63.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.036
-Fra:0 Mem:63.41M (Peak 63.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.035
-Fra:0 Mem:63.42M (Peak 63.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.034
-Fra:0 Mem:63.46M (Peak 63.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.033
-Fra:0 Mem:63.47M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.032
-Fra:0 Mem:63.42M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.031
-Fra:0 Mem:63.42M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.030
-Fra:0 Mem:63.43M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.029
-Fra:0 Mem:63.43M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.028
-Fra:0 Mem:63.43M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.027
-Fra:0 Mem:63.43M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.026
-Fra:0 Mem:63.43M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.025
-Fra:0 Mem:63.43M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.024
-Fra:0 Mem:63.44M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.023
-Fra:0 Mem:63.44M (Peak 63.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_head
-Fra:0 Mem:63.90M (Peak 63.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.022
-Fra:0 Mem:63.92M (Peak 63.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.021
-Fra:0 Mem:63.92M (Peak 63.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.020
-Fra:0 Mem:63.92M (Peak 63.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.019
-Fra:0 Mem:63.92M (Peak 63.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.018
-Fra:0 Mem:63.92M (Peak 63.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.017
-Fra:0 Mem:63.92M (Peak 63.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.016
-Fra:0 Mem:63.93M (Peak 63.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.015
-Fra:0 Mem:63.93M (Peak 63.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.014
-Fra:0 Mem:63.93M (Peak 63.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.013
-Fra:0 Mem:63.93M (Peak 63.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.012
-Fra:0 Mem:63.93M (Peak 63.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.011
-Fra:0 Mem:63.94M (Peak 63.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.010
-Fra:0 Mem:63.94M (Peak 63.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.009
-Fra:0 Mem:63.94M (Peak 63.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.008
-Fra:0 Mem:63.94M (Peak 63.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.007
-Fra:0 Mem:63.94M (Peak 63.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.006
-Fra:0 Mem:63.94M (Peak 63.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.005
-Fra:0 Mem:63.95M (Peak 63.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.004
-Fra:0 Mem:63.95M (Peak 63.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.003
-Fra:0 Mem:63.95M (Peak 63.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.002
-Fra:0 Mem:63.95M (Peak 63.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.001
-Fra:0 Mem:63.95M (Peak 63.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember
-Fra:0 Mem:63.88M (Peak 63.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.162
-Fra:0 Mem:64.12M (Peak 64.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.161
-Fra:0 Mem:64.12M (Peak 64.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.160
-Fra:0 Mem:64.12M (Peak 64.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.159
-Fra:0 Mem:64.12M (Peak 64.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.158
-Fra:0 Mem:64.13M (Peak 64.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.157
-Fra:0 Mem:64.11M (Peak 64.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.156
-Fra:0 Mem:65.07M (Peak 65.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.155
-Fra:0 Mem:65.08M (Peak 65.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.154
-Fra:0 Mem:65.08M (Peak 65.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.153
-Fra:0 Mem:65.08M (Peak 65.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.152
-Fra:0 Mem:65.08M (Peak 65.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.151
-Fra:0 Mem:65.08M (Peak 65.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.150
-Fra:0 Mem:65.09M (Peak 65.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.149
-Fra:0 Mem:65.09M (Peak 65.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.148
-Fra:0 Mem:65.09M (Peak 65.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.147
-Fra:0 Mem:65.09M (Peak 65.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.146
-Fra:0 Mem:65.09M (Peak 65.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.145
-Fra:0 Mem:65.40M (Peak 65.40M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.144
-Fra:0 Mem:65.41M (Peak 65.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.143
-Fra:0 Mem:65.41M (Peak 65.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.142
-Fra:0 Mem:65.41M (Peak 65.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.141
-Fra:0 Mem:65.41M (Peak 65.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.140
-Fra:0 Mem:65.41M (Peak 65.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.139
-Fra:0 Mem:65.42M (Peak 65.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.138
-Fra:0 Mem:65.42M (Peak 65.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.137
-Fra:0 Mem:65.42M (Peak 65.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.136
-Fra:0 Mem:65.42M (Peak 65.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.135
-Fra:0 Mem:65.43M (Peak 65.43M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.134
-Fra:0 Mem:65.43M (Peak 65.43M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.133
-Fra:0 Mem:65.66M (Peak 65.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.132
-Fra:0 Mem:65.66M (Peak 65.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.131
-Fra:0 Mem:65.66M (Peak 65.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.130
-Fra:0 Mem:65.66M (Peak 65.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.129
-Fra:0 Mem:65.67M (Peak 65.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.128
-Fra:0 Mem:65.67M (Peak 65.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.127
-Fra:0 Mem:65.67M (Peak 65.67M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.126
-Fra:0 Mem:65.67M (Peak 65.67M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.125
-Fra:0 Mem:65.67M (Peak 65.67M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.124
-Fra:0 Mem:65.68M (Peak 65.68M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.123
-Fra:0 Mem:65.68M (Peak 65.68M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.122
-Fra:0 Mem:65.68M (Peak 65.68M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.121
-Fra:0 Mem:65.68M (Peak 65.68M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.120
-Fra:0 Mem:65.69M (Peak 65.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.119
-Fra:0 Mem:65.69M (Peak 65.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.118
-Fra:0 Mem:65.69M (Peak 65.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.117
-Fra:0 Mem:65.69M (Peak 65.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.116
-Fra:0 Mem:65.69M (Peak 65.69M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.115
-Fra:0 Mem:65.70M (Peak 65.70M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.114
-Fra:0 Mem:65.70M (Peak 65.70M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.113
-Fra:0 Mem:65.70M (Peak 65.70M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.112
-Fra:0 Mem:65.70M (Peak 65.70M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.111
-Fra:0 Mem:65.70M (Peak 65.70M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.110
-Fra:0 Mem:65.71M (Peak 65.71M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.109
-Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.108
-Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.107
-Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.106
-Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.105
-Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.104
-Fra:0 Mem:65.80M (Peak 65.80M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.103
-Fra:0 Mem:65.80M (Peak 65.80M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.102
-Fra:0 Mem:65.80M (Peak 65.80M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.101
-Fra:0 Mem:65.80M (Peak 65.80M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.100
-Fra:0 Mem:65.81M (Peak 65.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.099
-Fra:0 Mem:65.81M (Peak 65.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.098
-Fra:0 Mem:65.81M (Peak 65.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.097
-Fra:0 Mem:65.81M (Peak 65.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.096
-Fra:0 Mem:65.81M (Peak 65.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.095
-Fra:0 Mem:65.82M (Peak 65.82M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.094
-Fra:0 Mem:65.82M (Peak 65.82M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.093
-Fra:0 Mem:65.82M (Peak 65.82M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.092
-Fra:0 Mem:65.82M (Peak 65.82M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.091
-Fra:0 Mem:65.82M (Peak 65.82M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.090
-Fra:0 Mem:65.83M (Peak 65.83M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.089
-Fra:0 Mem:65.83M (Peak 65.83M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.088
-Fra:0 Mem:65.83M (Peak 65.83M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.087
-Fra:0 Mem:65.83M (Peak 65.83M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.086
-Fra:0 Mem:65.84M (Peak 65.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.085
-Fra:0 Mem:65.84M (Peak 65.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.084
-Fra:0 Mem:65.84M (Peak 65.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.083
-Fra:0 Mem:65.84M (Peak 65.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.082
-Fra:0 Mem:65.84M (Peak 65.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.081
-Fra:0 Mem:65.85M (Peak 65.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.080
-Fra:0 Mem:65.85M (Peak 65.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.079
-Fra:0 Mem:66.16M (Peak 66.16M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.078
-Fra:0 Mem:66.23M (Peak 66.23M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.077
-Fra:0 Mem:66.24M (Peak 66.24M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.076
-Fra:0 Mem:66.24M (Peak 66.24M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.075
-Fra:0 Mem:66.24M (Peak 66.24M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.074
-Fra:0 Mem:66.24M (Peak 66.24M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.073
-Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.072
-Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.071
-Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.070
-Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.069
-Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.068
-Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.067
-Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.066
-Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.065
-Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.064
-Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.063
-Fra:0 Mem:66.27M (Peak 66.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.062
-Fra:0 Mem:66.27M (Peak 66.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.061
-Fra:0 Mem:66.27M (Peak 66.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.060
-Fra:0 Mem:66.27M (Peak 66.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.059
-Fra:0 Mem:66.28M (Peak 66.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.058
-Fra:0 Mem:66.28M (Peak 66.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.057
-Fra:0 Mem:66.28M (Peak 66.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.056
-Fra:0 Mem:66.28M (Peak 66.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.055
-Fra:0 Mem:66.28M (Peak 66.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.054
-Fra:0 Mem:66.29M (Peak 66.29M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.053
-Fra:0 Mem:66.29M (Peak 66.29M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.052
-Fra:0 Mem:66.29M (Peak 66.29M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.051
-Fra:0 Mem:66.29M (Peak 66.29M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.050
-Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.049
-Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.048
-Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.047
-Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.046
-Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.045
-Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.044
-Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.043
-Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.042
-Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.041
-Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.040
-Fra:0 Mem:66.32M (Peak 66.32M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.039
-Fra:0 Mem:66.32M (Peak 66.32M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.038
-Fra:0 Mem:66.32M (Peak 66.32M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.037
-Fra:0 Mem:66.32M (Peak 66.32M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.036
-Fra:0 Mem:66.33M (Peak 66.33M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.035
-Fra:0 Mem:66.33M (Peak 66.33M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.034
-Fra:0 Mem:66.33M (Peak 66.33M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.033
-Fra:0 Mem:66.33M (Peak 66.33M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.032
-Fra:0 Mem:66.33M (Peak 66.33M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.031
-Fra:0 Mem:66.34M (Peak 66.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.030
-Fra:0 Mem:66.34M (Peak 66.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.029
-Fra:0 Mem:66.34M (Peak 66.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.028
-Fra:0 Mem:66.34M (Peak 66.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.027
-Fra:0 Mem:66.34M (Peak 66.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.026
-Fra:0 Mem:66.27M (Peak 66.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.025
-Fra:0 Mem:66.50M (Peak 66.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.024
-Fra:0 Mem:66.50M (Peak 66.50M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.023
-Fra:0 Mem:66.51M (Peak 66.51M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.022
-Fra:0 Mem:66.51M (Peak 66.51M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.021
-Fra:0 Mem:66.51M (Peak 66.51M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.020
-Fra:0 Mem:66.51M (Peak 66.51M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.019
-Fra:0 Mem:66.52M (Peak 66.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.018
-Fra:0 Mem:66.52M (Peak 66.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.017
-Fra:0 Mem:66.52M (Peak 66.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.016
-Fra:0 Mem:66.52M (Peak 66.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.015
-Fra:0 Mem:66.85M (Peak 66.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.014
-Fra:0 Mem:66.85M (Peak 66.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.013
-Fra:0 Mem:66.85M (Peak 66.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.012
-Fra:0 Mem:66.85M (Peak 66.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.011
-Fra:0 Mem:66.85M (Peak 66.85M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.010
-Fra:0 Mem:66.86M (Peak 66.86M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.009
-Fra:0 Mem:66.86M (Peak 66.86M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.008
-Fra:0 Mem:66.86M (Peak 66.86M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.007
-Fra:0 Mem:66.86M (Peak 66.86M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.006
-Fra:0 Mem:66.86M (Peak 66.86M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.005
-Fra:0 Mem:66.87M (Peak 66.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.004
-Fra:0 Mem:66.87M (Peak 66.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.003
-Fra:0 Mem:66.87M (Peak 66.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.002
-Fra:0 Mem:66.87M (Peak 66.87M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.001
-Fra:0 Mem:66.88M (Peak 66.88M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch
-Fra:0 Mem:66.88M (Peak 66.88M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_MausoleumRoof
-Fra:0 Mem:66.88M (Peak 66.88M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Mausoleum
-Fra:0 Mem:66.89M (Peak 66.89M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop9
-Fra:0 Mem:66.91M (Peak 66.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb9
-Fra:0 Mem:66.92M (Peak 66.92M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop8
-Fra:0 Mem:66.94M (Peak 66.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb8
-Fra:0 Mem:66.95M (Peak 66.95M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop7
-Fra:0 Mem:66.97M (Peak 66.97M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb7
-Fra:0 Mem:66.97M (Peak 66.97M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop6
-Fra:0 Mem:67.00M (Peak 67.00M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb6
-Fra:0 Mem:67.07M (Peak 67.07M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop5
-Fra:0 Mem:67.09M (Peak 67.09M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb5
-Fra:0 Mem:67.10M (Peak 67.10M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop4
-Fra:0 Mem:67.16M (Peak 67.16M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb4
-Fra:0 Mem:67.17M (Peak 67.17M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop3
-Fra:0 Mem:67.26M (Peak 67.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb3
-Fra:0 Mem:67.20M (Peak 67.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_jaw
-Fra:0 Mem:67.20M (Peak 67.26M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop2
-Fra:0 Mem:67.34M (Peak 67.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb2
-Fra:0 Mem:67.52M (Peak 67.52M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop1
-Fra:0 Mem:67.66M (Peak 67.66M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb1
-Fra:0 Mem:67.72M (Peak 67.72M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop0
-Fra:0 Mem:67.74M (Peak 67.74M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb0
-Fra:0 Mem:67.77M (Peak 67.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Ground
-Fra:0 Mem:68.84M (Peak 68.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_TailAura
-Fra:0 Mem:68.77M (Peak 68.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_crown
-Fra:0 Mem:69.08M (Peak 69.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_HeadAura
-Fra:0 Mem:69.20M (Peak 69.20M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_ClothTail
-Fra:0 Mem:70.29M (Peak 70.29M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_L
-Fra:0 Mem:71.14M (Peak 71.14M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_R
-Fra:0 Mem:73.09M (Peak 73.09M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_L
-Fra:0 Mem:73.23M (Peak 73.23M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_L
-Fra:0 Mem:74.91M (Peak 74.91M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_R
-Fra:0 Mem:74.99M (Peak 74.99M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_R
-Fra:0 Mem:76.18M (Peak 76.18M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_R
-Fra:0 Mem:77.68M (Peak 77.68M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_L
-Fra:0 Mem:79.11M (Peak 79.11M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_R
-Fra:0 Mem:83.06M (Peak 83.25M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:0 Mem:69.25M (Peak 83.25M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:0 Mem:69.26M (Peak 83.25M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:0 Mem:69.26M (Peak 83.25M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:0 Mem:69.26M (Peak 83.25M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:0 Mem:69.41M (Peak 83.25M) | Time:00:00.17 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Procedurals
-Fra:0 Mem:69.41M (Peak 83.25M) | Time:00:00.17 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Background
-Fra:0 Mem:69.41M (Peak 83.25M) | Time:00:00.17 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Camera
-Fra:0 Mem:69.41M (Peak 83.25M) | Time:00:00.17 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes Flags
-Fra:0 Mem:69.41M (Peak 83.25M) | Time:00:00.17 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects
-Fra:0 Mem:69.41M (Peak 83.25M) | Time:00:00.17 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:0 Mem:69.47M (Peak 83.25M) | Time:00:00.17 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:0 Mem:69.47M (Peak 83.25M) | Time:00:00.17 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems
-Fra:0 Mem:69.47M (Peak 83.25M) | Time:00:00.17 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:0 Mem:69.47M (Peak 83.25M) | Time:00:00.17 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Meshes
-Fra:0 Mem:74.25M (Peak 83.25M) | Time:00:00.18 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:0 Mem:76.11M (Peak 83.25M) | Time:00:00.18 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:0 Mem:76.07M (Peak 83.25M) | Time:00:00.18 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:0 Mem:76.07M (Peak 83.25M) | Time:00:00.18 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:0 Mem:76.07M (Peak 83.25M) | Time:00:00.18 | Mem:11.52M, Peak:11.52M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:0 Mem:76.07M (Peak 83.25M) | Time:00:00.32 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:0 Mem:76.07M (Peak 83.25M) | Time:00:00.32 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.33 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.33 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Objects Flags
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.33 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.33 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Images
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.33 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Camera Volume
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.33 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Lookup Tables
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.33 | Mem:32.82M, Peak:32.82M | Scene, ViewLayer | Updating Lights
-Fra:0 Mem:86.88M (Peak 86.88M) | Time:00:00.33 | Mem:32.82M, Peak:32.82M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.58 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Integrator
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.58 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Film
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.58 | Mem:42.43M, Peak:42.51M | Scene, ViewLayer | Updating Lookup Tables
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.58 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Baking
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.58 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:0 Mem:96.57M (Peak 126.86M) | Time:00:00.58 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:0 Mem:96.57M (Peak 126.86M) | Time:00:00.58 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Sample 0/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:03.96 | Remaining:01:04.35 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 1/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:29.59 | Remaining:00:35.46 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 9/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:49.79 | Remaining:00:08.68 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 17/20
-Fra:0 Mem:133.67M (Peak 150.15M) | Time:00:59.54 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 20/20
-Fra:0 Mem:133.67M (Peak 150.15M) | Time:00:59.54 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Finished
+Fra:0 Mem:62.29M (Peak 62.29M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Fog
+Fra:0 Mem:62.29M (Peak 62.29M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.039
+Fra:0 Mem:62.30M (Peak 62.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.038
+Fra:0 Mem:62.30M (Peak 62.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.037
+Fra:0 Mem:62.30M (Peak 62.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.036
+Fra:0 Mem:62.30M (Peak 62.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.035
+Fra:0 Mem:62.30M (Peak 62.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.034
+Fra:0 Mem:62.30M (Peak 62.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.033
+Fra:0 Mem:62.31M (Peak 62.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.032
+Fra:0 Mem:62.31M (Peak 62.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.031
+Fra:0 Mem:62.31M (Peak 62.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.030
+Fra:0 Mem:62.31M (Peak 62.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.029
+Fra:0 Mem:62.31M (Peak 62.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.028
+Fra:0 Mem:62.32M (Peak 62.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.027
+Fra:0 Mem:62.32M (Peak 62.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.026
+Fra:0 Mem:62.32M (Peak 62.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.025
+Fra:0 Mem:62.32M (Peak 62.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.024
+Fra:0 Mem:62.32M (Peak 62.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.023
+Fra:0 Mem:62.32M (Peak 62.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.022
+Fra:0 Mem:62.33M (Peak 62.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.021
+Fra:0 Mem:62.33M (Peak 62.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.020
+Fra:0 Mem:62.33M (Peak 62.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.019
+Fra:0 Mem:62.33M (Peak 62.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.018
+Fra:0 Mem:62.33M (Peak 62.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.017
+Fra:0 Mem:62.34M (Peak 62.34M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.016
+Fra:0 Mem:62.34M (Peak 62.34M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.015
+Fra:0 Mem:62.34M (Peak 62.34M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.014
+Fra:0 Mem:62.34M (Peak 62.34M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.013
+Fra:0 Mem:62.34M (Peak 62.34M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.012
+Fra:0 Mem:62.34M (Peak 62.34M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.011
+Fra:0 Mem:62.35M (Peak 62.35M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.010
+Fra:0 Mem:62.35M (Peak 62.35M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.009
+Fra:0 Mem:62.35M (Peak 62.35M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.008
+Fra:0 Mem:62.35M (Peak 62.35M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.007
+Fra:0 Mem:62.35M (Peak 62.35M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.006
+Fra:0 Mem:62.36M (Peak 62.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.005
+Fra:0 Mem:62.36M (Peak 62.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.004
+Fra:0 Mem:62.36M (Peak 62.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.003
+Fra:0 Mem:62.36M (Peak 62.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.002
+Fra:0 Mem:62.36M (Peak 62.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.001
+Fra:0 Mem:62.36M (Peak 62.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember
+Fra:0 Mem:62.37M (Peak 62.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.162
+Fra:0 Mem:62.37M (Peak 62.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.161
+Fra:0 Mem:62.37M (Peak 62.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.160
+Fra:0 Mem:62.37M (Peak 62.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.159
+Fra:0 Mem:62.38M (Peak 62.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.158
+Fra:0 Mem:62.38M (Peak 62.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.157
+Fra:0 Mem:62.38M (Peak 62.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.156
+Fra:0 Mem:62.38M (Peak 62.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.155
+Fra:0 Mem:62.38M (Peak 62.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.154
+Fra:0 Mem:62.39M (Peak 62.39M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.153
+Fra:0 Mem:62.39M (Peak 62.39M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.152
+Fra:0 Mem:62.39M (Peak 62.39M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.151
+Fra:0 Mem:62.39M (Peak 62.39M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.150
+Fra:0 Mem:62.39M (Peak 62.39M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.149
+Fra:0 Mem:62.40M (Peak 62.40M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.148
+Fra:0 Mem:62.40M (Peak 62.40M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.147
+Fra:0 Mem:62.40M (Peak 62.40M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.146
+Fra:0 Mem:62.40M (Peak 62.40M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.145
+Fra:0 Mem:62.41M (Peak 62.41M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.144
+Fra:0 Mem:62.41M (Peak 62.41M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.143
+Fra:0 Mem:62.41M (Peak 62.41M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.142
+Fra:0 Mem:62.41M (Peak 62.41M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.141
+Fra:0 Mem:62.41M (Peak 62.41M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.140
+Fra:0 Mem:62.42M (Peak 62.42M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.139
+Fra:0 Mem:62.42M (Peak 62.42M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.138
+Fra:0 Mem:62.42M (Peak 62.42M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.137
+Fra:0 Mem:62.42M (Peak 62.42M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.136
+Fra:0 Mem:62.43M (Peak 62.43M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.135
+Fra:0 Mem:62.43M (Peak 62.43M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.134
+Fra:0 Mem:62.43M (Peak 62.43M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.133
+Fra:0 Mem:62.43M (Peak 62.43M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.132
+Fra:0 Mem:62.43M (Peak 62.43M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.131
+Fra:0 Mem:62.44M (Peak 62.44M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.130
+Fra:0 Mem:62.44M (Peak 62.44M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.129
+Fra:0 Mem:62.44M (Peak 62.44M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.128
+Fra:0 Mem:62.44M (Peak 62.44M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.127
+Fra:0 Mem:62.44M (Peak 62.44M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.126
+Fra:0 Mem:62.45M (Peak 62.45M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.125
+Fra:0 Mem:62.45M (Peak 62.45M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.124
+Fra:0 Mem:62.45M (Peak 62.45M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.123
+Fra:0 Mem:62.45M (Peak 62.45M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.122
+Fra:0 Mem:62.46M (Peak 62.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.121
+Fra:0 Mem:62.46M (Peak 62.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.120
+Fra:0 Mem:62.46M (Peak 62.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.119
+Fra:0 Mem:62.46M (Peak 62.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.118
+Fra:0 Mem:62.46M (Peak 62.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_TorsoSkin
+Fra:0 Mem:65.52M (Peak 65.52M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_chest
+Fra:0 Mem:65.66M (Peak 65.66M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.117
+Fra:0 Mem:65.75M (Peak 65.75M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.116
+Fra:0 Mem:65.76M (Peak 65.76M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.115
+Fra:0 Mem:65.78M (Peak 65.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.114
+Fra:0 Mem:65.78M (Peak 65.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.113
+Fra:0 Mem:65.78M (Peak 65.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.112
+Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.111
+Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.110
+Fra:0 Mem:65.79M (Peak 65.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.109
+Fra:0 Mem:65.82M (Peak 65.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.108
+Fra:0 Mem:65.84M (Peak 65.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.107
+Fra:0 Mem:65.84M (Peak 65.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.106
+Fra:0 Mem:65.87M (Peak 65.87M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.105
+Fra:0 Mem:65.85M (Peak 65.87M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.104
+Fra:0 Mem:65.85M (Peak 65.87M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hips
+Fra:0 Mem:65.85M (Peak 65.87M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.103
+Fra:0 Mem:65.92M (Peak 65.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.102
+Fra:0 Mem:65.92M (Peak 65.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.101
+Fra:0 Mem:65.92M (Peak 65.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.100
+Fra:0 Mem:65.93M (Peak 65.93M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.099
+Fra:0 Mem:65.94M (Peak 65.94M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.098
+Fra:0 Mem:65.95M (Peak 65.95M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.097
+Fra:0 Mem:65.95M (Peak 65.95M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.096
+Fra:0 Mem:65.98M (Peak 65.98M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.095
+Fra:0 Mem:66.13M (Peak 66.13M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.094
+Fra:0 Mem:66.13M (Peak 66.13M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.093
+Fra:0 Mem:66.17M (Peak 66.17M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.092
+Fra:0 Mem:66.17M (Peak 66.17M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.091
+Fra:0 Mem:66.17M (Peak 66.17M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.090
+Fra:0 Mem:66.18M (Peak 66.18M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.089
+Fra:0 Mem:66.19M (Peak 66.19M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.088
+Fra:0 Mem:66.19M (Peak 66.19M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.087
+Fra:0 Mem:66.24M (Peak 66.24M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.086
+Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.085
+Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.084
+Fra:0 Mem:66.25M (Peak 66.25M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.083
+Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.082
+Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.081
+Fra:0 Mem:66.26M (Peak 66.26M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.080
+Fra:0 Mem:66.25M (Peak 66.26M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.079
+Fra:0 Mem:66.29M (Peak 66.29M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.078
+Fra:0 Mem:66.29M (Peak 66.29M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.077
+Fra:0 Mem:66.29M (Peak 66.29M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.076
+Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.075
+Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.074
+Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.073
+Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.072
+Fra:0 Mem:66.30M (Peak 66.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.071
+Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.070
+Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.069
+Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.068
+Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.067
+Fra:0 Mem:66.31M (Peak 66.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.066
+Fra:0 Mem:66.32M (Peak 66.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.065
+Fra:0 Mem:66.32M (Peak 66.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.064
+Fra:0 Mem:66.32M (Peak 66.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.063
+Fra:0 Mem:66.37M (Peak 66.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.062
+Fra:0 Mem:66.37M (Peak 66.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.061
+Fra:0 Mem:66.37M (Peak 66.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.060
+Fra:0 Mem:66.38M (Peak 66.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.059
+Fra:0 Mem:66.38M (Peak 66.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.058
+Fra:0 Mem:66.38M (Peak 66.38M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.057
+Fra:0 Mem:66.41M (Peak 66.41M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.056
+Fra:0 Mem:66.41M (Peak 66.41M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.055
+Fra:0 Mem:66.46M (Peak 66.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.054
+Fra:0 Mem:66.46M (Peak 66.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.053
+Fra:0 Mem:66.41M (Peak 66.46M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_neck
+Fra:0 Mem:67.10M (Peak 67.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_head
+Fra:0 Mem:70.30M (Peak 70.30M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.051
+Fra:0 Mem:70.31M (Peak 70.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.050
+Fra:0 Mem:70.31M (Peak 70.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.049
+Fra:0 Mem:70.31M (Peak 70.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.048
+Fra:0 Mem:70.31M (Peak 70.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.047
+Fra:0 Mem:70.31M (Peak 70.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.046
+Fra:0 Mem:70.32M (Peak 70.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.045
+Fra:0 Mem:70.32M (Peak 70.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.044
+Fra:0 Mem:70.32M (Peak 70.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.043
+Fra:0 Mem:70.32M (Peak 70.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.042
+Fra:0 Mem:70.32M (Peak 70.32M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.041
+Fra:0 Mem:70.33M (Peak 70.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.040
+Fra:0 Mem:70.33M (Peak 70.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.039
+Fra:0 Mem:70.33M (Peak 70.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.038
+Fra:0 Mem:70.33M (Peak 70.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.037
+Fra:0 Mem:70.34M (Peak 70.34M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.036
+Fra:0 Mem:70.34M (Peak 70.34M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.035
+Fra:0 Mem:70.34M (Peak 70.34M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.034
+Fra:0 Mem:70.34M (Peak 70.34M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.033
+Fra:0 Mem:70.34M (Peak 70.34M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.032
+Fra:0 Mem:70.35M (Peak 70.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.031
+Fra:0 Mem:70.35M (Peak 70.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.030
+Fra:0 Mem:70.35M (Peak 70.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.029
+Fra:0 Mem:70.35M (Peak 70.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.028
+Fra:0 Mem:70.35M (Peak 70.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.027
+Fra:0 Mem:70.36M (Peak 70.36M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.026
+Fra:0 Mem:70.36M (Peak 70.36M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.025
+Fra:0 Mem:70.36M (Peak 70.36M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.024
+Fra:0 Mem:70.36M (Peak 70.36M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.023
+Fra:0 Mem:70.37M (Peak 70.37M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.022
+Fra:0 Mem:70.37M (Peak 70.37M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.021
+Fra:0 Mem:70.37M (Peak 70.37M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.020
+Fra:0 Mem:70.37M (Peak 70.37M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.019
+Fra:0 Mem:70.37M (Peak 70.37M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.018
+Fra:0 Mem:70.38M (Peak 70.38M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.017
+Fra:0 Mem:70.38M (Peak 70.38M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.016
+Fra:0 Mem:70.38M (Peak 70.38M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.015
+Fra:0 Mem:70.38M (Peak 70.38M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.014
+Fra:0 Mem:70.39M (Peak 70.39M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.013
+Fra:0 Mem:70.39M (Peak 70.39M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.012
+Fra:0 Mem:70.39M (Peak 70.39M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.011
+Fra:0 Mem:70.39M (Peak 70.39M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.010
+Fra:0 Mem:70.39M (Peak 70.39M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.009
+Fra:0 Mem:70.40M (Peak 70.40M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.008
+Fra:0 Mem:70.40M (Peak 70.40M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.007
+Fra:0 Mem:70.40M (Peak 70.40M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.006
+Fra:0 Mem:70.40M (Peak 70.40M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.005
+Fra:0 Mem:70.40M (Peak 70.40M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.004
+Fra:0 Mem:70.41M (Peak 70.41M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.003
+Fra:0 Mem:70.41M (Peak 70.41M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.002
+Fra:0 Mem:70.41M (Peak 70.41M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.001
+Fra:0 Mem:70.41M (Peak 70.41M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch
+Fra:0 Mem:70.42M (Peak 70.42M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_MausoleumRoof
+Fra:0 Mem:70.42M (Peak 70.42M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Mausoleum
+Fra:0 Mem:70.42M (Peak 70.42M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop9
+Fra:0 Mem:70.45M (Peak 70.45M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb9
+Fra:0 Mem:70.45M (Peak 70.45M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop8
+Fra:0 Mem:70.47M (Peak 70.47M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb8
+Fra:0 Mem:70.48M (Peak 70.48M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop7
+Fra:0 Mem:70.50M (Peak 70.50M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb7
+Fra:0 Mem:70.51M (Peak 70.51M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop6
+Fra:0 Mem:70.53M (Peak 70.53M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb6
+Fra:0 Mem:70.54M (Peak 70.54M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop5
+Fra:0 Mem:70.56M (Peak 70.56M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb5
+Fra:0 Mem:70.57M (Peak 70.57M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop4
+Fra:0 Mem:70.59M (Peak 70.59M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb4
+Fra:0 Mem:70.60M (Peak 70.60M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop3
+Fra:0 Mem:70.62M (Peak 70.62M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb3
+Fra:0 Mem:70.63M (Peak 70.63M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop2
+Fra:0 Mem:70.65M (Peak 70.65M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb2
+Fra:0 Mem:70.66M (Peak 70.66M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop1
+Fra:0 Mem:70.68M (Peak 70.68M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb1
+Fra:0 Mem:70.69M (Peak 70.69M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop0
+Fra:0 Mem:70.71M (Peak 70.71M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb0
+Fra:0 Mem:70.72M (Peak 70.72M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Ground
+Fra:0 Mem:71.17M (Peak 71.17M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_TailAura
+Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_HeadAura
+Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_ClothTail
+Fra:0 Mem:72.65M (Peak 72.65M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_jaw
+Fra:0 Mem:74.02M (Peak 74.02M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_crown
+Fra:0 Mem:74.72M (Peak 74.72M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_L
+Fra:0 Mem:76.04M (Peak 76.04M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_L
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_R
+Fra:0 Mem:80.23M (Peak 80.23M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_R
+Fra:0 Mem:80.32M (Peak 80.32M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_R
+Fra:0 Mem:81.43M (Peak 81.43M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_R
+Fra:0 Mem:82.66M (Peak 82.66M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_L
+Fra:0 Mem:82.79M (Peak 82.79M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_L
+Fra:0 Mem:84.71M (Peak 84.71M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_R
+Fra:0 Mem:86.85M (Peak 86.85M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_L
+Fra:0 Mem:88.64M (Peak 88.64M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.20 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.21 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Procedurals
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.21 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Background
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.21 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Camera
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.21 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes Flags
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.21 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.21 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.21 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.21 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.21 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.21 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Meshes
+Fra:0 Mem:79.99M (Peak 88.64M) | Time:00:00.25 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:0 Mem:82.05M (Peak 88.64M) | Time:00:00.25 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.25 | Mem:2.16M, Peak:2.16M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.25 | Mem:2.16M, Peak:2.16M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.27 | Mem:12.87M, Peak:12.87M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.52 | Mem:33.00M, Peak:33.00M | Scene, ViewLayer | Updating Scene BVH | Building BVH 86%
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.53 | Mem:25.64M, Peak:36.36M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.53 | Mem:25.64M, Peak:36.36M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:25.64M, Peak:36.36M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:37.72M, Peak:37.72M | Scene, ViewLayer | Updating Objects Flags
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:37.72M, Peak:37.72M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:37.73M, Peak:37.73M | Scene, ViewLayer | Updating Images
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:37.73M, Peak:37.73M | Scene, ViewLayer | Updating Camera Volume
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:37.73M, Peak:37.73M | Scene, ViewLayer | Updating Lookup Tables
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:37.81M, Peak:37.81M | Scene, ViewLayer | Updating Lights
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.79 | Mem:37.81M, Peak:37.81M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:0 Mem:107.80M (Peak 142.66M) | Time:00:01.26 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Integrator
+Fra:0 Mem:107.80M (Peak 142.66M) | Time:00:01.26 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Film
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:01.26 | Mem:51.43M, Peak:51.51M | Scene, ViewLayer | Updating Lookup Tables
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:01.26 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Baking
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:01.26 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:01.26 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:01.26 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Sample 0/20
+Fra:0 Mem:133.92M (Peak 142.66M) | Time:00:05.67 | Remaining:01:23.65 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Sample 1/20
+Fra:0 Mem:133.92M (Peak 142.66M) | Time:00:39.28 | Remaining:00:46.46 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Sample 9/20
+Fra:0 Mem:133.92M (Peak 142.66M) | Time:00:57.98 | Remaining:00:10.00 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Sample 17/20
+Fra:0 Mem:144.91M (Peak 161.39M) | Time:01:15.70 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Sample 20/20
+Fra:0 Mem:144.91M (Peak 161.39M) | Time:01:15.70 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Finished
 Saved: '/home/user/CardWars/assets/characters/ember_wraith/renders/wraith_front_preview.png'
-Time: 00:59.73 (Saving: 00:00.18)
+Time: 01:16.02 (Saving: 00:00.31)
 
-Fra:0 Mem:68.82M (Peak 68.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_TorsoSkin
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Fog
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.039
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.038
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.037
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.036
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.035
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.034
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.033
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.032
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.031
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.030
-Fra:0 Mem:71.18M (Peak 71.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.029
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.028
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.027
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.026
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.025
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.024
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.023
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.022
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.021
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.020
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.019
-Fra:0 Mem:71.19M (Peak 71.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.018
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.017
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.016
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.015
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.014
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.013
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.012
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.011
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.010
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.009
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.008
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.007
-Fra:0 Mem:71.20M (Peak 71.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.006
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.005
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.004
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.003
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.002
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.001
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.162
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.161
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.160
-Fra:0 Mem:71.21M (Peak 71.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.159
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.158
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.157
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.156
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.155
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.154
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.153
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.152
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.151
-Fra:0 Mem:71.22M (Peak 71.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.150
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.149
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.148
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.147
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.146
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.145
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.144
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.143
-Fra:0 Mem:71.23M (Peak 71.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.142
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.141
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.140
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.139
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.138
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.137
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.136
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.135
-Fra:0 Mem:71.24M (Peak 71.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.134
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.133
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.132
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.131
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.130
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.129
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.128
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.127
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.126
-Fra:0 Mem:71.25M (Peak 71.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.125
-Fra:0 Mem:71.58M (Peak 71.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.124
-Fra:0 Mem:71.58M (Peak 71.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.123
-Fra:0 Mem:71.58M (Peak 71.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.122
-Fra:0 Mem:71.58M (Peak 71.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.121
-Fra:0 Mem:71.58M (Peak 71.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.120
-Fra:0 Mem:71.58M (Peak 71.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.119
-Fra:0 Mem:71.58M (Peak 71.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.118
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.117
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.116
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.115
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.114
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.113
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.112
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.111
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.110
-Fra:0 Mem:71.59M (Peak 71.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.109
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.108
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.107
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.106
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.105
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.104
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.103
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.102
-Fra:0 Mem:71.60M (Peak 71.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.101
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.100
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.099
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.098
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.097
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.096
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.095
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.094
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.093
-Fra:0 Mem:71.61M (Peak 71.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.092
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.091
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.090
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.089
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.088
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.087
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.086
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.085
-Fra:0 Mem:71.62M (Peak 71.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.084
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.083
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.082
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.081
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.080
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.079
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.078
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.077
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.076
-Fra:0 Mem:71.63M (Peak 71.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.075
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.074
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.073
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.072
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.071
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.070
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.069
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.068
-Fra:0 Mem:71.64M (Peak 71.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.067
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.066
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.065
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.064
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.063
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.062
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.061
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.060
-Fra:0 Mem:71.65M (Peak 71.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.059
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.058
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.057
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.056
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.055
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.054
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.053
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.052
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.051
-Fra:0 Mem:71.66M (Peak 71.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.050
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.049
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.048
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.047
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.046
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.045
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.044
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.043
-Fra:0 Mem:71.67M (Peak 71.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.042
-Fra:0 Mem:71.68M (Peak 71.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.041
-Fra:0 Mem:71.68M (Peak 71.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.040
-Fra:0 Mem:71.68M (Peak 71.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.039
-Fra:0 Mem:71.68M (Peak 71.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.038
-Fra:0 Mem:71.68M (Peak 71.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.037
-Fra:0 Mem:71.68M (Peak 71.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.036
-Fra:0 Mem:71.68M (Peak 71.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.035
-Fra:0 Mem:72.00M (Peak 72.00M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.034
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.033
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.032
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.031
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.030
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.029
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.028
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.027
-Fra:0 Mem:72.01M (Peak 72.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.026
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.025
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.024
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.023
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.022
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.021
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.020
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.019
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.018
-Fra:0 Mem:72.02M (Peak 72.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.017
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.016
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.015
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.014
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.013
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.012
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.011
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.010
-Fra:0 Mem:72.03M (Peak 72.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.009
-Fra:0 Mem:72.04M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.008
-Fra:0 Mem:72.04M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.007
-Fra:0 Mem:71.72M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.006
-Fra:0 Mem:72.04M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.005
-Fra:0 Mem:72.04M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.004
-Fra:0 Mem:72.04M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.003
-Fra:0 Mem:72.04M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.002
-Fra:0 Mem:72.04M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.001
-Fra:0 Mem:71.72M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch
-Fra:0 Mem:71.73M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_MausoleumRoof
-Fra:0 Mem:71.73M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Mausoleum
-Fra:0 Mem:71.73M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop9
-Fra:0 Mem:71.75M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb9
-Fra:0 Mem:71.76M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop8
-Fra:0 Mem:71.78M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb8
-Fra:0 Mem:71.79M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop7
-Fra:0 Mem:71.81M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb7
-Fra:0 Mem:71.82M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop6
-Fra:0 Mem:71.84M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb6
-Fra:0 Mem:71.85M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop5
-Fra:0 Mem:71.87M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb5
-Fra:0 Mem:71.88M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop4
-Fra:0 Mem:71.90M (Peak 72.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_neck
-Fra:0 Mem:71.90M (Peak 72.04M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb4
-Fra:0 Mem:72.20M (Peak 72.20M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop3
-Fra:0 Mem:72.22M (Peak 72.22M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb3
-Fra:0 Mem:72.30M (Peak 72.30M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop2
-Fra:0 Mem:72.32M (Peak 72.32M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb2
-Fra:0 Mem:72.33M (Peak 72.33M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop1
-Fra:0 Mem:72.42M (Peak 72.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb1
-Fra:0 Mem:72.36M (Peak 72.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_head
-Fra:0 Mem:72.36M (Peak 72.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop0
-Fra:0 Mem:73.33M (Peak 73.33M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb0
-Fra:0 Mem:73.34M (Peak 73.34M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Ground
-Fra:0 Mem:74.41M (Peak 74.41M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_TailAura
-Fra:0 Mem:74.42M (Peak 74.42M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_HeadAura
-Fra:0 Mem:74.43M (Peak 74.43M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_ClothTail
-Fra:0 Mem:76.17M (Peak 76.17M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_jaw
-Fra:0 Mem:76.55M (Peak 76.55M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_crown
-Fra:0 Mem:76.73M (Peak 76.73M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_L
-Fra:0 Mem:77.93M (Peak 78.13M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_L
-Fra:0 Mem:77.98M (Peak 78.13M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_L
-Fra:0 Mem:78.01M (Peak 78.13M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_R
-Fra:0 Mem:78.74M (Peak 78.74M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_R
-Fra:0 Mem:78.98M (Peak 78.98M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_R
-Fra:0 Mem:79.94M (Peak 79.94M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_R
-Fra:0 Mem:80.24M (Peak 80.24M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_R
-Fra:0 Mem:81.77M (Peak 81.77M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_L
-Fra:0 Mem:81.92M (Peak 81.92M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_L
-Fra:0 Mem:83.06M (Peak 83.22M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:0 Mem:69.25M (Peak 83.22M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:0 Mem:69.26M (Peak 83.22M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:0 Mem:69.26M (Peak 83.22M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:0 Mem:69.26M (Peak 83.22M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:0 Mem:69.41M (Peak 83.22M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Procedurals
-Fra:0 Mem:69.41M (Peak 83.22M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Background
-Fra:0 Mem:69.41M (Peak 83.22M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Camera
-Fra:0 Mem:69.41M (Peak 83.22M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes Flags
-Fra:0 Mem:69.41M (Peak 83.22M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects
-Fra:0 Mem:69.41M (Peak 83.22M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:0 Mem:69.47M (Peak 83.22M) | Time:00:00.05 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:0 Mem:69.47M (Peak 83.22M) | Time:00:00.05 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems
-Fra:0 Mem:69.47M (Peak 83.22M) | Time:00:00.05 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:0 Mem:69.47M (Peak 83.22M) | Time:00:00.05 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Meshes
-Fra:0 Mem:74.25M (Peak 83.22M) | Time:00:00.05 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:0 Mem:76.11M (Peak 83.22M) | Time:00:00.06 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:0 Mem:76.07M (Peak 83.22M) | Time:00:00.06 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:0 Mem:76.07M (Peak 83.22M) | Time:00:00.06 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:0 Mem:76.07M (Peak 83.22M) | Time:00:00.06 | Mem:11.52M, Peak:11.52M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:0 Mem:76.07M (Peak 83.22M) | Time:00:00.12 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:0 Mem:76.07M (Peak 83.22M) | Time:00:00.12 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.13 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.13 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Objects Flags
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.13 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.13 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Images
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.13 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Camera Volume
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.13 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Lookup Tables
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.13 | Mem:32.82M, Peak:32.82M | Scene, ViewLayer | Updating Lights
-Fra:0 Mem:86.88M (Peak 86.88M) | Time:00:00.13 | Mem:32.82M, Peak:32.82M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.37 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Integrator
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.37 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Film
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.37 | Mem:42.43M, Peak:42.51M | Scene, ViewLayer | Updating Lookup Tables
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.37 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Baking
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.37 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:0 Mem:96.57M (Peak 126.86M) | Time:00:00.37 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:0 Mem:96.57M (Peak 126.86M) | Time:00:00.37 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Sample 0/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:02.05 | Remaining:00:31.98 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 1/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:30.39 | Remaining:00:05.29 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 17/20
-Fra:0 Mem:133.67M (Peak 150.15M) | Time:00:39.13 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 20/20
-Fra:0 Mem:133.67M (Peak 150.15M) | Time:00:39.13 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Finished
-Saved: '/home/user/CardWars/assets/characters/ember_wraith/renders/wraith_hero_preview.png'
-Time: 00:39.30 (Saving: 00:00.15)
-
-Fra:0 Mem:68.82M (Peak 69.09M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_TorsoSkin
-Fra:0 Mem:71.13M (Peak 71.13M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_chest
-Fra:0 Mem:71.28M (Peak 71.28M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hips
-Fra:0 Mem:71.53M (Peak 71.53M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_neck
-Fra:0 Mem:71.90M (Peak 71.90M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_head
-Fra:0 Mem:73.49M (Peak 73.49M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Fog
-Fra:0 Mem:73.49M (Peak 73.49M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.039
-Fra:0 Mem:73.49M (Peak 73.49M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.038
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.037
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.036
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.035
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.034
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.033
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.032
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.031
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.030
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.029
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.028
-Fra:0 Mem:73.50M (Peak 73.50M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.027
-Fra:0 Mem:73.51M (Peak 73.51M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.026
-Fra:0 Mem:73.51M (Peak 73.51M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.025
-Fra:0 Mem:73.51M (Peak 73.51M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.024
-Fra:0 Mem:73.81M (Peak 73.81M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.023
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.022
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.021
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.020
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.019
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.018
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.017
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.016
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.015
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.014
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.013
-Fra:0 Mem:73.82M (Peak 73.82M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.012
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.011
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.010
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.009
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.008
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.007
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.006
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.005
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.004
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.003
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.002
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.001
-Fra:0 Mem:73.83M (Peak 73.83M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.162
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.161
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.160
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.159
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.158
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.157
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.156
-Fra:0 Mem:73.84M (Peak 73.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.155
-Fra:0 Mem:73.85M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.154
-Fra:0 Mem:73.85M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.153
-Fra:0 Mem:73.85M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.152
-Fra:0 Mem:73.85M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.151
-Fra:0 Mem:73.85M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.150
-Fra:0 Mem:73.54M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.149
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.148
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.147
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.146
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.145
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.144
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.143
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.142
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.141
-Fra:0 Mem:73.55M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.140
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.139
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.138
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.137
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.136
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.135
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.134
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.133
-Fra:0 Mem:73.56M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.132
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.131
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.130
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.129
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.128
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.127
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.126
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.125
-Fra:0 Mem:73.57M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.124
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.123
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.122
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.121
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.120
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.119
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.118
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.117
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.116
-Fra:0 Mem:73.58M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.115
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.114
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.113
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.112
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.111
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.110
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.109
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.108
-Fra:0 Mem:73.59M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.107
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.106
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.105
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.104
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.103
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.102
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.101
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.100
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.099
-Fra:0 Mem:73.60M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.098
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.097
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.096
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.095
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.094
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.093
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.092
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.091
-Fra:0 Mem:73.61M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.090
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.089
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.088
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.087
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.086
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.085
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.084
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.083
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.082
-Fra:0 Mem:73.62M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.081
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.080
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.079
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.078
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.077
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.076
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.075
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.074
-Fra:0 Mem:73.63M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.073
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.072
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.071
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.070
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.069
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.068
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.067
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.066
-Fra:0 Mem:73.64M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.065
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.064
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.063
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.062
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.061
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.060
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.059
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.058
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.057
-Fra:0 Mem:73.65M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.056
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.055
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.054
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.053
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.052
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.051
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.050
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.049
-Fra:0 Mem:73.66M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.048
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.047
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.046
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.045
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.044
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.043
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.042
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.041
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.040
-Fra:0 Mem:73.67M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.039
-Fra:0 Mem:73.68M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.038
-Fra:0 Mem:73.68M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.037
-Fra:0 Mem:73.68M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.036
-Fra:0 Mem:73.68M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_jaw
-Fra:0 Mem:73.68M (Peak 73.85M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.035
-Fra:0 Mem:73.91M (Peak 73.91M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.034
-Fra:0 Mem:73.91M (Peak 73.91M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.033
-Fra:0 Mem:73.91M (Peak 73.91M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.032
-Fra:0 Mem:73.91M (Peak 73.91M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.031
-Fra:0 Mem:73.91M (Peak 73.91M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.030
-Fra:0 Mem:73.92M (Peak 73.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.029
-Fra:0 Mem:73.92M (Peak 73.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.028
-Fra:0 Mem:73.92M (Peak 73.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.027
-Fra:0 Mem:73.92M (Peak 73.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.026
-Fra:0 Mem:73.92M (Peak 73.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.025
-Fra:0 Mem:73.92M (Peak 73.92M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.024
-Fra:0 Mem:74.00M (Peak 74.00M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.023
-Fra:0 Mem:74.00M (Peak 74.00M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.022
-Fra:0 Mem:74.00M (Peak 74.00M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.021
-Fra:0 Mem:74.00M (Peak 74.00M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.020
-Fra:0 Mem:74.07M (Peak 74.07M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.019
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.018
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.017
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.016
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.015
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.014
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.013
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.012
-Fra:0 Mem:74.08M (Peak 74.08M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.011
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.010
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.009
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.008
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.007
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.006
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.005
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.004
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.003
-Fra:0 Mem:74.09M (Peak 74.09M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.002
-Fra:0 Mem:74.10M (Peak 74.10M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.001
-Fra:0 Mem:74.10M (Peak 74.10M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch
-Fra:0 Mem:74.10M (Peak 74.10M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_MausoleumRoof
-Fra:0 Mem:74.10M (Peak 74.10M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Mausoleum
-Fra:0 Mem:74.18M (Peak 74.18M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop9
-Fra:0 Mem:74.12M (Peak 74.18M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_crown
-Fra:0 Mem:74.24M (Peak 74.24M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb9
-Fra:0 Mem:74.28M (Peak 74.28M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop8
-Fra:0 Mem:74.30M (Peak 74.30M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb8
-Fra:0 Mem:74.31M (Peak 74.31M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop7
-Fra:0 Mem:74.33M (Peak 74.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb7
-Fra:0 Mem:74.34M (Peak 74.34M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop6
-Fra:0 Mem:74.36M (Peak 74.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb6
-Fra:0 Mem:74.37M (Peak 74.37M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop5
-Fra:0 Mem:74.39M (Peak 74.39M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb5
-Fra:0 Mem:74.40M (Peak 74.40M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop4
-Fra:0 Mem:74.42M (Peak 74.42M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb4
-Fra:0 Mem:74.43M (Peak 74.43M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop3
-Fra:0 Mem:74.45M (Peak 74.45M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb3
-Fra:0 Mem:74.45M (Peak 74.45M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop2
-Fra:0 Mem:74.48M (Peak 74.48M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb2
-Fra:0 Mem:74.48M (Peak 74.48M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop1
-Fra:0 Mem:74.51M (Peak 74.51M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb1
-Fra:0 Mem:74.51M (Peak 74.51M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop0
-Fra:0 Mem:74.53M (Peak 74.53M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb0
-Fra:0 Mem:74.54M (Peak 74.54M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Ground
-Fra:0 Mem:75.32M (Peak 75.32M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_TailAura
-Fra:0 Mem:75.33M (Peak 75.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_HeadAura
-Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_ClothTail
-Fra:0 Mem:75.65M (Peak 75.66M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_L
-Fra:0 Mem:77.84M (Peak 77.84M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_L
-Fra:0 Mem:77.89M (Peak 77.89M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_R
-Fra:0 Mem:78.53M (Peak 78.53M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_R
-Fra:0 Mem:78.57M (Peak 78.57M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_R
-Fra:0 Mem:79.36M (Peak 79.36M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_L
-Fra:0 Mem:79.43M (Peak 79.43M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_L
-Fra:0 Mem:80.66M (Peak 80.66M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_R
-Fra:0 Mem:81.47M (Peak 81.47M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_L
-Fra:0 Mem:83.06M (Peak 83.06M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:0 Mem:69.25M (Peak 83.06M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:0 Mem:69.26M (Peak 83.06M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:0 Mem:69.26M (Peak 83.06M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:0 Mem:69.26M (Peak 83.06M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:0 Mem:69.41M (Peak 83.06M) | Time:00:00.08 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Procedurals
-Fra:0 Mem:69.41M (Peak 83.06M) | Time:00:00.08 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Background
-Fra:0 Mem:69.41M (Peak 83.06M) | Time:00:00.08 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Camera
-Fra:0 Mem:69.41M (Peak 83.06M) | Time:00:00.08 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes Flags
-Fra:0 Mem:69.41M (Peak 83.06M) | Time:00:00.08 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects
-Fra:0 Mem:69.41M (Peak 83.06M) | Time:00:00.08 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:0 Mem:69.47M (Peak 83.06M) | Time:00:00.08 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:0 Mem:69.47M (Peak 83.06M) | Time:00:00.08 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems
-Fra:0 Mem:69.47M (Peak 83.06M) | Time:00:00.08 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:0 Mem:69.47M (Peak 83.06M) | Time:00:00.08 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Meshes
-Fra:0 Mem:74.25M (Peak 83.06M) | Time:00:00.08 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:0 Mem:76.11M (Peak 83.06M) | Time:00:00.08 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:0 Mem:76.07M (Peak 83.06M) | Time:00:00.08 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:0 Mem:76.07M (Peak 83.06M) | Time:00:00.08 | Mem:1.94M, Peak:1.94M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:0 Mem:76.07M (Peak 83.06M) | Time:00:00.08 | Mem:11.52M, Peak:11.52M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:0 Mem:76.07M (Peak 83.06M) | Time:00:00.16 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:0 Mem:76.07M (Peak 83.06M) | Time:00:00.16 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.16 | Mem:21.94M, Peak:31.52M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.16 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Objects Flags
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.16 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.16 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Images
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.16 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Camera Volume
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.16 | Mem:32.74M, Peak:32.74M | Scene, ViewLayer | Updating Lookup Tables
-Fra:0 Mem:86.87M (Peak 86.87M) | Time:00:00.16 | Mem:32.82M, Peak:32.82M | Scene, ViewLayer | Updating Lights
-Fra:0 Mem:86.88M (Peak 86.88M) | Time:00:00.16 | Mem:32.82M, Peak:32.82M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.31 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Integrator
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.31 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Film
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.31 | Mem:42.43M, Peak:42.51M | Scene, ViewLayer | Updating Lookup Tables
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.31 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Baking
-Fra:0 Mem:96.56M (Peak 126.86M) | Time:00:00.31 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:0 Mem:96.57M (Peak 126.86M) | Time:00:00.31 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:0 Mem:96.57M (Peak 126.86M) | Time:00:00.31 | Mem:42.51M, Peak:42.51M | Scene, ViewLayer | Sample 0/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:08.55 | Remaining:02:36.66 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 1/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:29.45 | Remaining:01:27.42 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 5/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:00:54.42 | Remaining:01:06.13 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 9/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:01:20.99 | Remaining:00:43.44 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 13/20
-Fra:0 Mem:122.68M (Peak 126.86M) | Time:02:05.06 | Remaining:00:22.01 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 17/20
-Fra:0 Mem:133.67M (Peak 150.15M) | Time:02:35.29 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Sample 20/20
-Fra:0 Mem:133.67M (Peak 150.15M) | Time:02:35.29 | Mem:68.60M, Peak:68.60M | Scene, ViewLayer | Finished
-Saved: '/home/user/CardWars/assets/characters/ember_wraith/renders/wraith_head34_preview.png'
-Time: 02:35.40 (Saving: 00:00.10)
-
-BONES 21 ['root', 'hips', 'spine', 'chest', 'neck', 'head', 'jaw', 'crown', 'shoulder.R', 'flame.R', 'upperarm.R', 'forearm.R', 'hand.R', 'shoulder.L', 'flame.L', 'upperarm.L', 'forearm.L', 'hand.L', 'tail.01', 'tail.02', 'tail.03']
-Info: Saved "ember_wraith.blend"
-RENDERED /home/user/CardWars/assets/characters/ember_wraith/renders/wraith_front_preview.png
-RENDERED /home/user/CardWars/assets/characters/ember_wraith/renders/wraith_hero_preview.png
-RENDERED /home/user/CardWars/assets/characters/ember_wraith/renders/wraith_head34_preview.png
-
-Blender quit
+Fra:0 Mem:72.70M (Peak 72.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_TorsoSkin
+Fra:0 Mem:75.54M (Peak 75.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Fog
+Fra:0 Mem:75.54M (Peak 75.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.039
+Fra:0 Mem:75.54M (Peak 75.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.038
+Fra:0 Mem:75.54M (Peak 75.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.037
+Fra:0 Mem:75.54M (Peak 75.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.036
+Fra:0 Mem:75.54M (Peak 75.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.035
+Fra:0 Mem:75.54M (Peak 75.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.034
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.033
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.032
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.031
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.030
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.029
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.028
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.027
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.026
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.025
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.024
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.023
+Fra:0 Mem:75.55M (Peak 75.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.022
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.021
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.020
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.019
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.018
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.017
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.016
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.015
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.014
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.013
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.012
+Fra:0 Mem:75.56M (Peak 75.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.011
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.010
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.009
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.008
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.007
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.006
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.005
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.004
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.003
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.002
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember.001
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_Ember
+Fra:0 Mem:75.57M (Peak 75.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.162
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.161
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.160
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.159
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.158
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.157
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.156
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.155
+Fra:0 Mem:75.58M (Peak 75.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.154
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.153
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.152
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.151
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.150
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.149
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.148
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.147
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.146
+Fra:0 Mem:75.59M (Peak 75.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.145
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.144
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.143
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.142
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.141
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.140
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.139
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.138
+Fra:0 Mem:75.60M (Peak 75.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.137
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.136
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.135
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.134
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.133
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.132
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.131
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.130
+Fra:0 Mem:75.61M (Peak 75.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.129
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.128
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.127
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.126
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.125
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.124
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.123
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.122
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.121
+Fra:0 Mem:75.62M (Peak 75.62M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.120
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.119
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.118
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.117
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.116
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.115
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.114
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.113
+Fra:0 Mem:75.63M (Peak 75.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.112
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.111
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.110
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.109
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.108
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.107
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.106
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.105
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.104
+Fra:0 Mem:75.64M (Peak 75.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.103
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.102
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.101
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.100
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.099
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.098
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.097
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.096
+Fra:0 Mem:75.65M (Peak 75.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.095
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.094
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.093
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.092
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.091
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.090
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.089
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.088
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.087
+Fra:0 Mem:75.66M (Peak 75.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.086
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.085
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.084
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.083
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.082
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.081
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.080
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.079
+Fra:0 Mem:75.67M (Peak 75.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.078
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.077
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.076
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.075
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.074
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.073
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.072
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.071
+Fra:0 Mem:75.68M (Peak 75.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.070
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.069
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.068
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.067
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.066
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.065
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.064
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.063
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.062
+Fra:0 Mem:75.69M (Peak 75.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.061
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.060
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.059
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.058
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.057
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.056
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.055
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.054
+Fra:0 Mem:75.70M (Peak 75.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.053
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.052
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.051
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.050
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.049
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.048
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.047
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.046
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.045
+Fra:0 Mem:75.71M (Peak 75.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.044
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.043
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.042
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.041
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.040
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.039
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.038
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.037
+Fra:0 Mem:75.72M (Peak 75.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.036
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.035
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.034
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.033
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.032
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.031
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.030
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.029
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.028
+Fra:0 Mem:75.73M (Peak 75.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.027
+Fra:0 Mem:75.74M (Peak 75.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.026
+Fra:0 Mem:75.74M (Peak 75.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.025
+Fra:0 Mem:75.74M (Peak 75.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.024
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.023
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.022
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.021
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.020
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.019
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.018
+Fra:0 Mem:76.13M (Peak 76.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.017
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.016
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.015
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.014
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.013
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.012
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.011
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_chest
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.010
+Fra:0 Mem:76.14M (Peak 76.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.009
+Fra:0 Mem:76.15M (Peak 76.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.008
+Fra:0 Mem:76.24M (Peak 76.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.007
+Fra:0 Mem:76.24M (Peak 76.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.006
+Fra:0 Mem:76.24M (Peak 76.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.005
+Fra:0 Mem:76.24M (Peak 76.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.004
+Fra:0 Mem:76.24M (Peak 76.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.003
+Fra:0 Mem:76.25M (Peak 76.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.002
+Fra:0 Mem:76.25M (Peak 76.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch.001
+Fra:0 Mem:76.25M (Peak 76.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Branch
+Fra:0 Mem:76.25M (Peak 76.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_MausoleumRoof
+Fra:0 Mem:76.28M (Peak 76.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Mausoleum
+Fra:0 Mem:76.32M (Peak 76.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop9
+Fra:0 Mem:76.34M (Peak 76.34M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb9
+Fra:0 Mem:76.35M (Peak 76.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop8
+Fra:0 Mem:76.37M (Peak 76.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb8
+Fra:0 Mem:76.38M (Peak 76.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hips
+Fra:0 Mem:76.42M (Peak 76.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop7
+Fra:0 Mem:76.54M (Peak 76.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb7
+Fra:0 Mem:76.55M (Peak 76.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop6
+Fra:0 Mem:76.66M (Peak 76.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb6
+Fra:0 Mem:76.67M (Peak 76.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop5
+Fra:0 Mem:76.74M (Peak 76.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb5
+Fra:0 Mem:76.70M (Peak 76.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_neck
+Fra:0 Mem:76.70M (Peak 76.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop4
+Fra:0 Mem:77.01M (Peak 77.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb4
+Fra:0 Mem:77.02M (Peak 77.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop3
+Fra:0 Mem:77.11M (Peak 77.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb3
+Fra:0 Mem:77.12M (Peak 77.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop2
+Fra:0 Mem:77.14M (Peak 77.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb2
+Fra:0 Mem:77.14M (Peak 77.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_head
+Fra:0 Mem:77.15M (Peak 77.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop1
+Fra:0 Mem:78.26M (Peak 78.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb1
+Fra:0 Mem:78.32M (Peak 78.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_TombTop0
+Fra:0 Mem:78.34M (Peak 78.34M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Tomb0
+Fra:0 Mem:78.35M (Peak 78.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Env_Ground
+Fra:0 Mem:79.53M (Peak 79.53M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_TailAura
+Fra:0 Mem:79.54M (Peak 79.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FX_HeadAura
+Fra:0 Mem:79.55M (Peak 79.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_ClothTail
+Fra:0 Mem:80.98M (Peak 80.98M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_jaw
+Fra:0 Mem:81.53M (Peak 81.53M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_crown
+Fra:0 Mem:81.70M (Peak 81.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_L
+Fra:0 Mem:82.96M (Peak 82.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_L
+Fra:0 Mem:83.01M (Peak 83.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_shoulder_R
+Fra:0 Mem:84.17M (Peak 84.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_L
+Fra:0 Mem:84.63M (Peak 84.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_L
+Fra:0 Mem:84.91M (Peak 84.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_flame_R
+Fra:0 Mem:84.96M (Peak 84.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_R
+Fra:0 Mem:85.96M (Peak 85.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_forearm_R
+Fra:0 Mem:87.00M (Peak 87.21M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_upperarm_L
+Fra:0 Mem:87.18M (Peak 87.21M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SM_Wraith_hand_R
+Fra:0 Mem:88.64M (Peak 88.64M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:0 Mem:74.42M (Peak 88.64M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Procedurals
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Background
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Camera
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes Flags
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects
+Fra:0 Mem:74.57M (Peak 88.64M) | Time:00:00.04 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.04 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.04 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.04 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:0 Mem:74.63M (Peak 88.64M) | Time:00:00.04 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Meshes
+Fra:0 Mem:79.99M (Peak 88.64M) | Time:00:00.05 | Mem:0.13M, Peak:0.13M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:0 Mem:82.05M (Peak 88.64M) | Time:00:00.05 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.05 | Mem:2.16M, Peak:2.16M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.05 | Mem:2.16M, Peak:2.16M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.05 | Mem:12.87M, Peak:12.87M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.20 | Mem:25.64M, Peak:36.36M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:0 Mem:82.02M (Peak 88.64M) | Time:00:00.20 | Mem:25.64M, Peak:36.36M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.20 | Mem:25.64M, Peak:36.36M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.20 | Mem:37.72M, Peak:37.72M | Scene, ViewLayer | Updating Objects Flags
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.21 | Mem:37.72M, Peak:37.72M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.21 | Mem:37.73M, Peak:37.73M | Scene, ViewLayer | Updating Images
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.21 | Mem:37.73M, Peak:37.73M | Scene, ViewLayer | Updating Camera Volume
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.21 | Mem:37.73M, Peak:37.73M | Scene, ViewLayer | Updating Lookup Tables
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.21 | Mem:37.81M, Peak:37.81M | Scene, ViewLayer | Updating Lights
+Fra:0 Mem:94.10M (Peak 94.10M) | Time:00:00.21 | Mem:37.81M, Peak:37.81M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:0 Mem:107.80M (Peak 142.66M) | Time:00:00.52 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Integrator
+Fra:0 Mem:107.80M (Peak 142.66M) | Time:00:00.52 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Film
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:00.52 | Mem:51.43M, Peak:51.51M | Scene, ViewLayer | Updating Lookup Tables
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:00.52 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Baking
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:00.52 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:00.52 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:0 Mem:107.81M (Peak 142.66M) | Time:00:00.52 | Mem:51.51M, Peak:51.51M | Scene, ViewLayer | Sample 0/20
+Fra:0 Mem:133.92M (Peak 142.66M) | Time:00:10.18 | Remaining:03:03.56 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Sample 1/20
+Fra:0 Mem:133.92M (Peak 142.66M) | Time:00:28.42 | Remaining:01:23.69 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Sample 5/20
+Fra:0 Mem:133.92M (Peak 142.66M) | Time:00:57.44 | Remaining:01:09.56 | Mem:77.61M, Peak:77.61M | Scene, ViewLayer | Sample 9/20

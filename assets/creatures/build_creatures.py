@@ -41,7 +41,7 @@ REALM = {  # card background tint, rim light colour
 }
 
 # ====================================================================== build state
-GLOW_SCALE = 0.5  # AgX desaturates hot emission; keep glows ~2-3 so they stay coloured
+GLOW_SCALE = 0.45  # glTF emissive strength stays ~1.5-4: coloured glow, not clipped white
 MATS = {}
 PARTS = []
 RNG = random.Random(1)
@@ -638,8 +638,9 @@ def build_pup():
     decal([(-0.04, 0.0), (0.04, 0.0), (0.03, -0.02), (0, -0.03), (-0.03, -0.02)], "navy", hc + V((0, -0.15, -0.06)),
           (0.095, 0.08, 0.065), az=0, el=-30, out=0.004)
     R = (0.2, 0.17, 0.17)
-    mirror(lambda s: decal(circle2d(0.045, 12, sx=0.85), "glow", hc, R, az=30 * s, el=18, out=0.01))
-    mirror(lambda s: decal(circle2d(0.014, 6), "white", hc, R, az=34 * s, el=24, out=0.02, cuts=0))
+    mirror(lambda s: decal(circle2d(0.05, 12, sx=0.85), "navy", hc, R, az=30 * s, el=18, out=0.008))
+    mirror(lambda s: decal(circle2d(0.03, 10, sx=0.85), "glow", hc, R, az=30 * s, el=17, out=0.014, cuts=0))
+    mirror(lambda s: decal(circle2d(0.011, 6), "white", hc, R, az=33 * s, el=22, out=0.02, cuts=0))
     # crystal ears
     mirror(lambda s: crystal(hc + V((0.12 * s, 0.02, 0.1)), (0.5 * s, 0.1, 1), 0.2, 0.05, "crystal", sides=4))
     # legs + paws
@@ -1141,8 +1142,8 @@ def build_pile():
     placements = [(0, 0, -35, -5), (0, 2, 30, 0), (1, 1, -10, 0), (1, 3, 45, 0), (2, 0, 15, 0), (0, 3, 95, 0), (1, 2, -95, 0)]
     for si, gi, az, el in placements:
         c, r, m, rz = stones[si]
-        for o in strokes(G[gi], 0.02):
-            decal(o, "glow", c, (r[0] * 0.98, r[1] * 0.98, r[2] * 0.98), az=az, el=el, scale=r[2] / 0.09 * 1.25,
+        for o in strokes(G[gi], 0.022):
+            decal(o, "glow", c, (r[0] * 0.98, r[1] * 0.98, r[2] * 0.98), az=az, el=el, scale=r[2] / 0.09 * 1.6,
                   out=0.006, inn=0.03, cuts=0)
 
 
@@ -1241,7 +1242,7 @@ def bg_group(tint):
     ramp = N.new("ShaderNodeValToRGB"); L.new(sep.outputs["Y"], ramp.inputs["Fac"])
     t = V(tint)
     ramp.color_ramp.elements[0].color = (0.004, 0.004, 0.006, 1)
-    ramp.color_ramp.elements[1].color = (*(t * 0.07 + V((0.003, 0.003, 0.005))), 1)
+    ramp.color_ramp.elements[1].color = (*(t * 0.045 + V((0.002, 0.002, 0.004))), 1)
     # radial glow behind the model
     comb = N.new("ShaderNodeCombineXYZ")
     sx = N.new("ShaderNodeMath"); sx.operation = "MULTIPLY_ADD"; sx.inputs[1].default_value = 1.33; sx.inputs[2].default_value = -0.665
@@ -1257,7 +1258,7 @@ def bg_group(tint):
     mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "ADD"
     L.new(pw.outputs[0], mix.inputs["Factor"])
     L.new(ramp.outputs["Color"], mix.inputs[6])
-    mix.inputs[7].default_value = (*(t * 0.16), 1)
+    mix.inputs[7].default_value = (*(t * 0.1), 1)
     L.new(mix.outputs[2], out.inputs["Color"])
     return g
 
@@ -1348,11 +1349,9 @@ def render(o, cid, realm):
         pass
     scene.cycles.max_bounces = 4; scene.cycles.transparent_max_bounces = 8
     scene.render.film_transparent = False
-    scene.view_settings.view_transform = "AgX"
-    try:
-        scene.view_settings.look = "AgX - Punchy"
-    except Exception:
-        pass
+    scene.view_settings.view_transform = "Standard"  # keeps saturated stylised colours + coloured glows
+    scene.view_settings.look = "None"
+    scene.view_settings.exposure = -0.35
     scene.render.image_settings.file_format = "PNG"; scene.render.image_settings.color_mode = "RGB"
     scene.render.filepath = os.path.join(OUT_PNG, f"{cid}.png")
     bpy.ops.render.render(write_still=True)

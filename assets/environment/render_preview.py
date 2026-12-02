@@ -26,7 +26,7 @@ OUT = arg('--out', os.path.join(HERE, 'preview_game_camera.png'))
 RES = [int(v) for v in arg('--res', '1280x720').split('x')]
 SAMPLES = int(arg('--samples', '32'))
 CAM = arg('--cam', 'overview')
-FOG_COL = '#0b1a20'
+FOG_COL = arg('--fog', '#132a33')
 FOG_NEAR, FOG_FAR = float(arg('--fognear', '9')), float(arg('--fogfar', '34'))
 
 reset()
@@ -133,7 +133,7 @@ def sun(name, direction_from, col, strength, angle=3.0):
     return o
 
 # moon key (from behind-left, high) and soft frontal fill (where the game's sun is)
-sun('Moon', t2b(-6, 10, -9), '#9fbde0', 1.6, 2.0)
+sun('Moon', t2b(-6, 10, -9), '#8fb4e6', 2.8, 2.0)
 sun('Fill', t2b(-4, 9, 6), '#c8dbe6', 0.45, 10.0)
 nflame = 0
 for o in list(bpy.data.objects):
@@ -153,7 +153,7 @@ sc.world = w
 w.use_nodes = True
 bg = w.node_tree.nodes['Background']
 bg.inputs['Color'].default_value = (*hexlin(FOG_COL), 1)
-bg.inputs['Strength'].default_value = 1.6
+bg.inputs['Strength'].default_value = 1.0
 w.mist_settings.start = FOG_NEAR
 w.mist_settings.depth = FOG_FAR - FOG_NEAR
 w.mist_settings.falloff = 'LINEAR'
@@ -191,6 +191,11 @@ sc.view_settings.view_transform = 'Filmic'
 sc.view_settings.look = 'Medium High Contrast'
 sc.view_settings.exposure = 0.3
 sc.view_layers[0].use_pass_mist = True
+sc.view_layers[0].use_pass_object_index = True
+# far silhouettes (hills, ruin, moon) are excluded from fog, as recommended for three.js (material.fog = false)
+for o in bpy.data.objects:
+    if o.name.startswith(('DistantHills', 'Ruin', 'MOON', 'HillTree')):
+        o.pass_index = 1
 
 sc.use_nodes = True
 nt = sc.node_tree
@@ -200,7 +205,14 @@ rl = nt.nodes.new('CompositorNodeRLayers')
 mix = nt.nodes.new('CompositorNodeMixRGB')
 mix.inputs[2].default_value = (*hexlin(FOG_COL), 1)
 comp = nt.nodes.new('CompositorNodeComposite')
-nt.links.new(rl.outputs['Mist'], mix.inputs[0])
+idm = nt.nodes.new('CompositorNodeIDMask'); idm.index = 1
+inv = nt.nodes.new('CompositorNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+mul = nt.nodes.new('CompositorNodeMath'); mul.operation = 'MULTIPLY'
+nt.links.new(rl.outputs['IndexOB'], idm.inputs[0])
+nt.links.new(idm.outputs[0], inv.inputs[1])
+nt.links.new(inv.outputs[0], mul.inputs[0])
+nt.links.new(rl.outputs['Mist'], mul.inputs[1])
+nt.links.new(mul.outputs[0], mix.inputs[0])
 nt.links.new(rl.outputs['Image'], mix.inputs[1])
 nt.links.new(mix.outputs[0], comp.inputs['Image'])
 sc.render.filepath = OUT

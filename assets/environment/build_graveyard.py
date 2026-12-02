@@ -46,8 +46,8 @@ BARK = hexlin('#2b2a2b')
 BARK_LIGHT = hexlin('#4a4846')
 IRON = hexlin('#1d1f22')
 RUST = hexlin('#4d2e1c')
-HILL = hexlin('#14222a')
-HILL_TOP = hexlin('#1d303a')
+HILL = hexlin('#070e12')
+HILL_TOP = hexlin('#0b161c')
 WAX = hexlin('#d9cdae')
 
 M_STONE = mat_vc('M_stone', rough=0.92)
@@ -59,7 +59,7 @@ M_HILL = mat_vc('M_hill', rough=1.0)
 M_WAX = mat_vc('M_wax', rough=0.6)
 M_CROW = mat_flat('M_crow', hexlin('#0e1014'), rough=0.45, metal=0.1)
 M_FLAME = mat_flat('M_flame', hexlin('#ffb15a'), rough=1.0, emit=hexlin('#ff9a3a'), strength=8.0)
-M_DOOR = mat_flat('M_doorglow', hexlin('#7fe0ff'), rough=1.0, emit=hexlin('#4fc8ff'), strength=5.0)
+M_DOOR = mat_flat('M_doorglow', hexlin('#5fc8f0'), rough=1.0, emit=hexlin('#3ab4f0'), strength=2.4)
 M_SPIRIT = mat_flat('M_spirit', hexlin('#a8ecff'), rough=1.0, emit=hexlin('#62d2ff'), strength=7.0)
 M_WINDOW = mat_flat('M_window', hexlin('#ffb060'), rough=1.0, emit=hexlin('#ff9040'), strength=2.5)
 M_MOON = mat_flat('M_moon', hexlin('#e6eef2'), rough=1.0, emit=hexlin('#dfeaf2'), strength=2.0)
@@ -523,7 +523,7 @@ def build_mausoleum():
     ang = math.atan2(1.15, 2.35)
     L = math.hypot(2.35, 1.15) + 0.25
     for s in (-1, 1):
-        rot = Matrix.Rotation(-s * ang, 3, 'Y')
+        rot = Matrix.Rotation(s * ang, 3, 'Y')
         off = rot @ Vector((0, 0, 0.09))
         bm_box(bm, cx + s * 1.12 + off.x, cy - 0.05, g + 3.75 + 0.575 + off.z, L, 4.25, 0.14, rot)
     # tympanum inner panel (darker inset)
@@ -897,7 +897,7 @@ def build_flagstones():
                 c = p + side * (off + rng.uniform(-0.08, 0.08)) + d * rng.uniform(-0.08, 0.08)
                 if abs(c.x) < 4.35 and abs(c.y) < 3.35:
                     continue  # under the table
-                rad = rng.uniform(0.2, 0.3)
+                rad = rng.uniform(0.15, 0.24)
                 nv = rng.randint(5, 7)
                 zc = ground_z(c.x, c.y) + 0.015
                 top, bot = [], []
@@ -915,7 +915,7 @@ def build_flagstones():
                     parts.faces.new((bot[i], bot[j], top[j], top[i]))
     recalc_normals(parts)
     ob = bm_to_obj(parts, 'Flagstones', M_STONE, C_ENV)
-    paint(ob, lambda p, n, f: lerp3(lerp3(hexlin('#4d575a'), hexlin('#3a4346'), 0.5 + noise.noise(p * 2.7) * 0.8),
+    paint(ob, lambda p, n, f: lerp3(lerp3(hexlin('#353e42'), hexlin('#262e31'), 0.5 + noise.noise(p * 2.7) * 0.8),
                                     MOSS, smoothstep(0.35, 0.8, noise.noise(p * 4.0 + Vector((9, 9, 9)))) * 0.6))
     return ob
 
@@ -1092,7 +1092,7 @@ def build_ruin():
     ob.matrix_world = Matrix.Translation((x, y, zb - 1.0)) @ Matrix.Rotation(math.radians(-10), 4, 'Z')
     mw = ob.matrix_world.copy()
     apply_xform(ob)
-    paint(ob, lambda p, n, f: lerp3(hexlin('#101b22'), hexlin('#1c2c35'), smoothstep(zb, zb + 9, p.z)))
+    paint(ob, lambda p, n, f: lerp3(hexlin('#060c10'), hexlin('#0c171d'), smoothstep(zb, zb + 9, p.z)))
     # faint warm window in the tower
     bm = bmesh.new()
     vs = [bm.verts.new(v) for v in [(-0.25, -1.12, 5.4), (0.25, -1.12, 5.4), (0.25, -1.12, 6.4), (0, -1.12, 6.75), (-0.25, -1.12, 6.4)]]
@@ -1110,7 +1110,7 @@ def build_moon():
     bm = bmesh.new()
     bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=3.2)
     ob = bm_to_obj(bm, 'MOON', M_MOON, C_ENV)
-    ob.matrix_world = Matrix.Translation((-24, 62, 24)) @ Matrix.Rotation(math.radians(90), 4, 'X')
+    ob.matrix_world = Matrix.Translation((-18, 64, 15)) @ Matrix.Rotation(math.radians(90), 4, 'X')
     apply_xform(ob)
     for p in ob.data.polygons:
         if p.normal.y > 0:
@@ -1134,6 +1134,68 @@ def build_spirits():
     return out
 
 
+# ----------------------------------------------------------------------------- ground mist cards
+def fog_image(size=256):
+    img = bpy.data.images.new('T_groundmist', size, size, alpha=True)
+    px = [0.0] * (size * size * 4)
+    col = (0.62, 0.78, 0.84)  # pale teal (stored sRGB-ish; tinted by the material emission)
+    for j in range(size):
+        v = (j + 0.5) / size * 2 - 1
+        for i in range(size):
+            u = (i + 0.5) / size * 2 - 1
+            r = math.sqrt(u * u + v * v)
+            fall = smoothstep(1.0, 0.25, r)
+            nz = fbm((u * 2.2, v * 2.2, 1.7), 4) * 0.9 + 0.45
+            a = max(0.0, min(1.0, fall * nz)) ** 1.4
+            k = (j * size + i) * 4
+            px[k:k + 4] = (col[0], col[1], col[2], a * 0.85)
+    img.pixels = px
+    img.file_format = 'PNG'
+    img.pack()
+    return img
+
+
+def build_fog_cards():
+    img = fog_image()
+    m = bpy.data.materials.new('M_groundmist')
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    t = nt.nodes.new('ShaderNodeTexImage')
+    t.image = img
+    nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+    nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
+    b.inputs['Roughness'].default_value = 1.0
+    b.inputs['Emission Color'].default_value = (*hexlin('#3d6f80'), 1)
+    b.inputs['Emission Strength'].default_value = 0.5
+    for attr, val in (('blend_method', 'BLEND'), ('surface_render_method', 'BLENDED')):
+        if hasattr(m, attr):
+            try:
+                setattr(m, attr, val)
+            except Exception:
+                pass
+    m.use_backface_culling = True
+    cards = [(-6.0, 9.0, 7, 5), (5.5, 10.0, 7, 5), (0.5, 13.5, 9, 5), (-10.0, 4.5, 6, 6), (10.0, 5.0, 6, 6),
+             (-9.0, -3.5, 6, 5), (9.5, -2.5, 6, 5), (-3.2, 6.6, 4, 3), (3.4, 6.8, 4, 3), (0.0, 5.0, 5, 2.5),
+             (-7.0, 0.8, 4, 4), (7.2, 1.0, 4, 4), (-12.5, 10.0, 7, 6), (12.5, 9.0, 7, 6)]
+    out = []
+    for i, (x, y, sx, sy) in enumerate(cards):
+        rng = random.Random(300 + i)
+        bm = bmesh.new()
+        uv = bm.loops.layers.uv.new('UVMap')
+        vs = [bm.verts.new((px * sx / 2, py * sy / 2, 0)) for px, py in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        f = bm.faces.new(vs)
+        for l, (a, c) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+            l[uv].uv = (a, c)
+        ob = bm_to_obj(bm, 'FOGCARD_%02d' % (i + 1), m, C_ENV)
+        z = ground_z(x, y) + rng.uniform(0.12, 0.3)
+        if is_clear(x, y, 0.0):
+            z = GROUND + 0.12
+        ob.matrix_world = Matrix.Translation((x, y, z)) @ Matrix.Rotation(rng.uniform(-0.5, 0.5), 4, 'Z')
+        out.append(ob)
+    return out
+
+
 # ----------------------------------------------------------------------------- build all
 ground = build_ground()
 stones = build_gravestones()
@@ -1142,7 +1204,7 @@ crow_slots = []
 trees = []
 for k, (x, y, h, s) in enumerate(TREES):
     lean = Vector((x, y - 2, 0)).normalized()
-    trees.append(make_tree('DeadTree_%d' % (k + 1), x, y, h, s, 2700, lean, crow_slots))
+    trees.append(make_tree('DeadTree_%d' % (k + 1), x, y, h, s, 2350, lean, crow_slots))
 # two small silhouette trees on the hills
 for k, (a, r, h) in enumerate([(118, 30.5, 5.0), (52, 31.5, 4.4), (160, 29.5, 4.0)]):
     ar = math.radians(a)
@@ -1150,7 +1212,7 @@ for k, (a, r, h) in enumerate([(118, 30.5, 5.0), (52, 31.5, 4.4), (160, 29.5, 4.
     t = make_tree('HillTree_%d' % (k + 1), x, y, h, 100 + k, 700)
     for v in t.data.vertices:
         v.co.z += 5.0 - (ground_z(x, y) - GROUND)  # stand on the ridge
-    paint(t, lambda p, n, f: hexlin('#121c22'))
+    paint(t, lambda p, n, f: hexlin('#060c10'))
 fence, pillars = build_fence()
 lanterns = build_lanterns()
 # candles in front of stones nearest a few visible spots
@@ -1160,13 +1222,14 @@ for tx, ty in [(-3.6, 6.0), (3.7, 6.3), (6.6, 1.2), (-6.8, 2.0), (-6.2, -3.0)]:
     targets.append((best[0] + 0.1, best[1] - 0.45))
 candles = build_candles(targets)
 flag = build_flagstones()
-grass = build_grass()
+grass = build_grass(400)
 rocks = build_rocks()
 grave, pit = build_open_grave()
 hills = build_hills()
 ruin, win = build_ruin()
 moon = build_moon()
 spirits = build_spirits()
+fogcards = build_fog_cards()
 # crows: on branches + mausoleum roof + a fence pillar + a stone
 crows = []
 for i, (p, d) in enumerate(crow_slots[:6]):
@@ -1200,5 +1263,5 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_selection=False, export_apply=True,
                           export_yup=True, export_vertex_color='ACTIVE', export_lights=False, export_cameras=False,
                           export_extras=False, export_materials='EXPORT', export_normals=True,
-                          export_texcoords=False, export_animations=False)
+                          export_texcoords=True, export_animations=False)
 print('EXPORTED', OUT, os.path.getsize(OUT))
