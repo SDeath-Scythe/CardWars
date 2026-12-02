@@ -248,7 +248,7 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1a20); s
 const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
 const camState = { pos: new THREE.Vector3(0, 6.6, 7.4), look: new THREE.Vector3(0, 0, -0.4) };
 const OVERVIEW = { pos: new THREE.Vector3(0, 6.6, 7.4), look: new THREE.Vector3(0, 0, -0.4) };
-scene.add(new THREE.HemisphereLight(0xa9c8d2, 0x241c14, 1.0));
+const hemi = new THREE.HemisphereLight(0xa9c8d2, 0x241c14, 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xdfeaf0, 1.8); sun.position.set(-4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 }); scene.add(sun);
 const blueL = new THREE.PointLight(0x4ab8ff, 8, 9); blueL.position.set(-3, 2.5, 3); scene.add(blueL);
@@ -281,7 +281,7 @@ function setLite(on) { LITE = on; fogSheets.forEach(m => m.visible = !on); candl
       vec3 m = normalize(vec3(-.45, .38, -.8)); float d = max(dot(vP, m), 0.); c += vec3(.35,.5,.6) * pow(d, 60.) * .9 + vec3(.15,.25,.32) * pow(d, 6.) * .25; gl_FragColor = vec4(c, 1.); }` }));
   scene.add(sky);
   const moon = new THREE.Mesh(new THREE.CircleGeometry(2.4, 40), new THREE.MeshBasicMaterial({ color: 0xdfeaf2, fog: false }));
-  moon.position.set(-24, 21, -44); moon.lookAt(0, 0, 0); scene.add(moon);
+  moon.position.set(-24, 21, -44); moon.lookAt(0, 0, 0); scene.add(moon); window.__skyMoon = moon;
   const sg = new THREE.BufferGeometry(), sp = [];
   for (let i = 0; i < 700; i++) { const a = Math.random() * Math.PI * 2, y = .25 + Math.random() * .75, r = Math.sqrt(1 - y * y); sp.push(Math.cos(a) * r * 55, y * 55, Math.sin(a) * r * 55); }
   sg.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3));
@@ -330,7 +330,7 @@ for (const [x, z] of [[-3.75, 2.75], [3.75, 2.75], [-3.75, -2.75], [3.75, -2.75]
   const light = new THREE.PointLight(0xffa24a, 2.2, 4.5, 2); light.position.y = .55; g.add(light);
   g.position.set(x, 0, z); scene.add(g); candles.push({ flame, light, seed: Math.random() * 10 });
 }
-function updateCandles(t) { for (const c of candles) { const f = .85 + Math.sin(t * 13 + c.seed) * .08 + Math.sin(t * 7.3 + c.seed * 2) * .07; c.light.intensity = 2.2 * f; c.flame.scale.set(1, 2.1 * f, 1); } }
+function updateCandles(t) { for (const c of candles) { const f = .85 + Math.sin(t * 13 + c.seed) * .08 + Math.sin(t * 7.3 + c.seed * 2) * .07; c.light.intensity = (c.base || 2.2) * f; if (!c.base) c.flame.scale.set(1, 2.1 * f, 1); } }
 
 // ---- animated field effects on placed lanes (border glow + a realm effect)
 const FIELD_FS = `uniform float t; uniform vec3 col; uniform float kind; varying vec2 vUv;
@@ -363,16 +363,29 @@ for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) {
   m.rotation.x = -Math.PI / 2; if (s === "cpu") m.rotation.z = Math.PI; m.position.set(LANE_X[i], .085, Z[s]); m.visible = false; m.renderOrder = 3; scene.add(m); fieldFx[s].push(m);
 }
 function setFieldFx(s, i, realm) { const m = fieldFx[s][i]; if (!m) return; m.visible = !!realm; if (realm) { m.material.uniforms.col.value.set(REALM[realm].col); m.material.uniforms.kind.value = KIND[realm] ?? 0; } }
-function updateFields(t) { for (const s of ["me", "cpu"]) fieldFx[s].forEach(m => m.material.uniforms.t.value = t); fogSheets.forEach((m, k) => m.material.uniforms.t.value = t + k * 13); }
+function updateFields(t) { fogCards.forEach((o, k) => { const m = o.material; if (m.userData.o0 === undefined) m.userData.o0 = m.opacity; m.opacity = m.userData.o0 * (.7 + .3 * Math.sin(t * .4 + k)); o.position.x += Math.sin(t * .2 + k) * .0015; }); for (const s of ["me", "cpu"]) fieldFx[s].forEach(m => m.material.uniforms.t.value = t); fogSheets.forEach((m, k) => m.material.uniforms.t.value = t + k * 13); }
 
 // graveyard set from the environment artist (replaces the placeholder tombstones when present)
-const placeholderProps = [];
+const placeholderProps = [], fogCards = [];
+function ms_has(root, name) { let f = false; root.traverse(o => { if (o.isMesh && [].concat(o.material).some(m => m.name.startsWith(name))) f = true; }); return f; }
 function loadGraveyard() {
   loadGLB("assets/env/graveyard.glb").then(g => {
     placeholderProps.forEach(o => o.visible = false); floor.visible = false;
     g.scene.traverse(o => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = o.geometry.boundingSphere ? o.geometry.boundingSphere.radius < 3 : false; } });
     scene.add(g.scene);
-    g.scene.traverse(o => { if (o.name && o.name.startsWith("FLAME_")) { const l = new THREE.PointLight(0xffa24a, 3, 6, 2); o.add(l); candles.push({ flame: o, light: l, seed: Math.random() * 10 }); } });
+    // lighting tuned to the set (moon key from behind-left, front fill, lanterns + glowing mausoleum door)
+    scene.background.set(0x132a33); scene.fog.color.set(0x132a33); scene.fog.near = 9; scene.fog.far = 34;
+    hemi.color.set(0x7f9fb4); hemi.groundColor.set(0x1a1712); hemi.intensity = .55;
+    sun.color.set(0x8fb4e6); sun.intensity = 1.6; sun.position.set(-6, 10, -9);
+    const fill = new THREE.DirectionalLight(0xc8dbe6, .6); fill.position.set(-4, 9, 6); scene.add(fill);
+    redL.color.set(0x5cc8ff); redL.intensity = 6; redL.distance = 8; redL.decay = 2; redL.position.set(0, .78, -6.25);
+    g.scene.traverse(o => {
+      const ms = o.isMesh ? [].concat(o.material) : [];
+      ms.forEach(m => { if (/^M_(hill|moon)/.test(m.name)) m.fog = false; });
+      if (o.name && o.name.startsWith("FOGCARD_")) fogCards.push(o);
+      if (o.name && o.name.startsWith("FLAME_lantern")) { const l = new THREE.PointLight(0xff9a48, 3, 5, 2); o.add(l); candles.push({ flame: { scale: new THREE.Vector3() }, light: l, seed: Math.random() * 10, base: 3 }); if (LITE) l.visible = false; }
+    });
+    if (g.scene.getObjectByName("Moon") || ms_has(g.scene, "M_moon")) window.__skyMoon.visible = false;
   }).catch(() => {});
 }
 function glowTile(s, i, on) { const m = tiles[s][i].material[2]; m.emissive = new THREE.Color(on ? 0x6a5000 : 0x000000); m.emissiveIntensity = on ? 1 : 0; }

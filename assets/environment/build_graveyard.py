@@ -215,7 +215,7 @@ while yy < 16.5:
         rr = math.hypot(x, y - 4)
         if rr > 15.5:
             continue
-        if y < -4.5 and R.random() < 0.55:
+        if y < -4.5 and x > -5.0 and R.random() < 0.55:
             continue
         if not free(x, y, 0.55):
             continue
@@ -1222,7 +1222,7 @@ for tx, ty in [(-3.6, 6.0), (3.7, 6.3), (6.6, 1.2), (-6.8, 2.0), (-6.2, -3.0)]:
     targets.append((best[0] + 0.1, best[1] - 0.45))
 candles = build_candles(targets)
 flag = build_flagstones()
-grass = build_grass(400)
+grass = build_grass(360)
 rocks = build_rocks()
 grave, pit = build_open_grave()
 hills = build_hills()
