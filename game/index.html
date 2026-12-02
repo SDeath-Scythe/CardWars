@@ -160,7 +160,22 @@ function resize() { const w = stageEl.clientWidth, h = stageEl.clientHeight; ren
 new ResizeObserver(resize).observe(stageEl); resize();
 
 const loader = new GLTFLoader();
-loader.load("reaper.glb", (gltf) => {
+// Load reaper.glb; where .glb can't be served, fall back to a base64 text copy of the same file.
+async function fetchModel() {
+  const pct = document.getElementById("pct");
+  async function grab(url) {
+    const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status);
+    const reader = r.body.getReader(); const chunks = []; let got = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; pct.textContent = (got / 1e6).toFixed(1) + " MB"; }
+    const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
+  }
+  try { return (await grab("reaper.glb")).buffer; }
+  catch (e) {
+    const txt = new TextDecoder().decode(await grab("reaper.glb.b64.txt"));
+    const bin = atob(txt.trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer;
+  }
+}
+fetchModel().then(buf => new Promise((res, rej) => loader.parse(buf, "", res, rej))).then((gltf) => {
   document.getElementById("loading").remove();
   for (const side of ["me", "cpu"]) {
     const root = side === "me" ? gltf.scene : SkeletonUtils.clone(gltf.scene);
@@ -187,8 +202,7 @@ loader.load("reaper.glb", (gltf) => {
     mixer.addEventListener("finished", e => { if (e.action !== actions.Death) fade(side, "Idle"); });
     heroes[side] = { root, mixer, actions, current: actions.Idle };
   }
-}, (e) => { if (e.total) document.getElementById("pct").textContent = Math.round(e.loaded / e.total * 100) + "%"; else document.getElementById("pct").textContent = (e.loaded / 1e6).toFixed(1) + " MB"; },
-  (err) => { document.getElementById("loading").textContent = "Couldn't load reaper.glb (" + err.message + ")"; });
+}).catch((err) => { const l = document.getElementById("loading"); if (l) l.textContent = "Couldn't load the reaper model (" + err.message + "). The card game still works below."; });
 
 function fade(side, name) {
   const h = heroes[side]; if (!h) return;
