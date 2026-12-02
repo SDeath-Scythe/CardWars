@@ -2,3 +2,4 @@ assets/characters/reaper/build_log.txt
 *.blend1
 assets/characters/reaper/rig_log.txt
 game/reaper.glb.b64.txt
+__pycache__/
