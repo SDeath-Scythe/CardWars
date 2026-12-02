@@ -140,7 +140,7 @@ for o in list(bpy.data.objects):
     if o.name.startswith('FLAME_lantern'):
         point('L_' + o.name, o.matrix_world.translation, '#ff9a48', 40, 0.06); nflame += 1
     elif o.name.startswith('FLAME_candles'):
-        point('L_' + o.name, o.matrix_world.translation + Vector((0, 0, 0.05)), '#ffa050', 14, 0.05); nflame += 1
+        point('L_' + o.name, o.matrix_world.translation + Vector((0, -0.15, 0.08)), '#ffa050', 6, 0.05); nflame += 1
     elif o.name.startswith('SPIRIT_'):
         point('L_' + o.name, o.matrix_world.translation, '#62d2ff', 6, 0.05)
     elif o.name.startswith('LIGHT_door'):

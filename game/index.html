@@ -396,6 +396,7 @@ function makeModelFig(s, i, id, tmpl, isBuilding) {
   const g = new THREE.Group(); const body = tmpl.clone(true); body.scale.setScalar(tmpl.userData.norm);
   body.rotation.y = s === "me" ? Math.PI : 0;   // exported models face +Z: yours turn to face the enemy
   g.add(body); g.userData.body = body; g.userData.model = true;
+  body.traverse(o => { if (o.isMesh) { o.castShadow = true; const ms = [].concat(o.material); ms.forEach(m => { if (m.transparent) m.depthWrite = false; }); } });
   if (!isBuilding) { const base = new THREE.Mesh(new THREE.CylinderGeometry(.46, .52, .08, 28), new THREE.MeshStandardMaterial({ color: s === "me" ? 0x1f4a8a : 0x8a2a1f, roughness: .5, metalness: .3 })); base.position.y = .04; g.add(base); body.position.y = .08; }
   return g;
 }

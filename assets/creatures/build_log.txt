@@ -1,0 +1,17 @@
+MODEL goon      tris= 3374 mats=5 h=1.04 x=[-0.29,0.53] y=[-0.31,0.29] glb=148KB
+MODEL hay       tris= 3090 mats=6 h=1.24 x=[-0.30,0.33] y=[-0.41,0.19] glb=81KB
+MODEL colossus  tris= 6024 mats=5 h=1.71 x=[-0.84,0.84] y=[-0.44,0.45] glb=196KB
+MODEL scare     tris= 2298 mats=6 h=1.41 x=[-0.50,0.51] y=[-0.29,0.32] glb=85KB
+MODEL pup       tris= 2736 mats=5 h=0.90 x=[-0.25,0.25] y=[-0.46,0.51] glb=91KB
+MODEL scholar   tris= 1856 mats=5 h=1.18 x=[-0.30,0.30] y=[-0.42,0.30] glb=49KB
+MODEL sentry    tris=  964 mats=5 h=1.36 x=[-0.53,0.44] y=[-0.33,0.21] glb=55KB
+MODEL muncher   tris= 2562 mats=5 h=0.79 x=[-0.37,0.37] y=[-0.41,0.51] glb=71KB
+MODEL imp       tris= 3426 mats=5 h=0.97 x=[-0.47,0.51] y=[-0.27,0.30] glb=105KB
+MODEL witch     tris= 3670 mats=5 h=1.29 x=[-0.33,0.38] y=[-0.37,0.30] glb=90KB
+MODEL brute     tris= 6026 mats=5 h=1.42 x=[-0.87,0.87] y=[-0.42,0.37] glb=140KB
+MODEL golem     tris= 3472 mats=5 h=1.10 x=[-0.55,0.55] y=[-0.28,0.26] glb=77KB
+MODEL shield    tris= 2384 mats=5 h=0.87 x=[-0.42,0.45] y=[-0.33,0.41] glb=58KB
+MODEL titan     tris= 1964 mats=5 h=1.63 x=[-1.01,1.03] y=[-0.41,0.43] glb=112KB
+MODEL dome      tris= 1390 mats=4 h=0.79 x=[-0.36,0.36] y=[-0.43,0.37] glb=52KB
+MODEL pile      tris= 1530 mats=4 h=0.75 x=[-0.36,0.39] y=[-0.34,0.27] glb=59KB
+MODEL tower     tris= 1672 mats=5 h=0.77 x=[-0.21,0.29] y=[-0.18,0.34] glb=52KB

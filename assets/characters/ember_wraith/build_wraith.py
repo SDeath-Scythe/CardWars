@@ -102,9 +102,9 @@ M = {
     "ember": mat("MAT_Wraith_EmberVein", EMBER, 0, 0.5, emit=EMBER, strength=2.6),
     "ember_hot": mat("MAT_Wraith_EmberHot", EMBER_HOT, 0, 0.4, emit=EMBER_HOT, strength=4.5),
     "eye": mat("MAT_Wraith_EmberEye", EMBER_HOT, 0, 0.4, emit=srgb("#ffc061"), strength=20),
-    "flame": mat("MAT_Wraith_Flame", srgb("#ff7a2a"), 0, 0.5, emit=srgb("#ff5a1f"), strength=3.5, alpha=0.75),
+    "flame": mat("MAT_Wraith_Flame", srgb("#ff6a1a"), 0, 0.5, emit=srgb("#ff7a1f"), strength=2.4, alpha=0.75),
     "wisp": mat("MAT_Wraith_SmokeWisp", srgb("#2a2422"), 0, 1.0, emit=srgb("#ff4a12"), strength=0.4, alpha=0.45),
-    "void": mat("MAT_Wraith_FaceVoid", (0.004, 0.002, 0.002), 0, 0.95, emit=srgb("#5a1000"), strength=0.12),
+    "void": mat("MAT_Wraith_FaceVoid", (0.002, 0.001, 0.001), 0, 1.0),
 }
 
 
@@ -462,8 +462,10 @@ c = active(); c.scale = (1.0, 0.82, 1.3); carve(helm, c)   # the hollow face
 veins(helm, scale=8, w_hot=0.012, w=0.034, inset=0.002, seed=4)
 sphere(H + V((0, -0.068, -0.03)), 0.06, (1.0, 0.25, 1.25), M["void"], "SM_Wraith_FaceVoid", sub=1)
 for sx in (-1, 1):
-    sphere(H + V((0.033 * sx, -0.08, 0.004)), 0.0095, (1.3, 0.7, 0.75), M["eye"], "SM_Wraith_Eye", sub=1, segs=16, rings=10)
-    sphere(H + V((0.033 * sx, -0.082, 0.004)), 0.016, (1.3, 0.7, 0.85), M["halo"], "SM_Wraith_EyeHalo", sub=1, segs=16, rings=10)
+    e1 = sphere(H + V((0.033 * sx, -0.08, 0.006)), 0.011, (1.7, 0.6, 0.5), M["eye"], "SM_Wraith_Eye", sub=1, segs=16, rings=10)
+    e2 = sphere(H + V((0.033 * sx, -0.082, 0.006)), 0.017, (1.6, 0.6, 0.65), M["halo"], "SM_Wraith_EyeHalo", sub=1, segs=16, rings=10)
+    for e_ in (e1, e2):
+        e_.rotation_euler = (0, math.radians(-22 * sx), 0)   # slanted, angry slits
     ld = bpy.data.lights.new("LGT_EyeGlow", "POINT"); ld.energy = 0.35; ld.color = srgb("#ff8a3a"); ld.shadow_soft_size = 0.005
     lo = bpy.data.objects.new("LGT_EyeGlow", ld); CHAR.objects.link(lo); lo.location = H + V((0.034 * sx, -0.09, 0.0))
     for k in range(2):  # upper fangs hanging from the rim
@@ -1163,7 +1165,7 @@ scene.cycles.max_bounces = 6
 scene.render.resolution_x = 800 if PREVIEW else 1440
 scene.render.resolution_y = int(scene.render.resolution_x * 9 / 16)
 scene.view_settings.view_transform = "AgX"
-scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.look = "AgX - Punchy"
 scene.view_settings.exposure = 0.3
 cam_d = bpy.data.cameras.new("CAM_Wraith"); cam_d.lens = 50
 cam = bpy.data.objects.new("CAM_Wraith_Hero", cam_d); ENV.objects.link(cam); scene.camera = cam
@@ -1173,7 +1175,7 @@ shots = {
     "front": ((0, -5.6, 1.2), (0, 0, 1.15), 50),
     "side": ((-5.6, 0, 1.2), (0, 0, 1.15), 50),
     "back": ((1.5, 5.2, 1.4), (0, 0, 1.15), 50),
-    "head34": (tuple(H + V((-0.85, -1.05, 0.12))), tuple(H + V((0, -0.02, 0.07))), 70),
+    "head34": (tuple(H + V((-1.05, -1.35, 0.2))), tuple(H + V((0, -0.02, 0.1))), 70),
     "headfront": (tuple(H + V((0, -1.3, 0.05))), tuple(H + V((0, 0, 0.06))), 70),
 }
 

@@ -34,7 +34,7 @@ C_ENV = collection('Graveyard')
 STONES = [hexlin(h) for h in ('#5b6b72', '#4e5f68', '#62706e', '#55635f', '#6a7678', '#4a5961', '#5f6a66')]
 STONE_DARK = hexlin('#2c363b')
 MOSS = hexlin('#3d5a2a')
-MOSS2 = hexlin('#556f30')
+MOSS2 = hexlin('#4a6131')
 LICHEN = hexlin('#8e9c78')
 GRASS_A = hexlin('#1b2a24')
 GRASS_B = hexlin('#2a3c2b')
@@ -59,7 +59,7 @@ M_HILL = mat_vc('M_hill', rough=1.0)
 M_WAX = mat_vc('M_wax', rough=0.6)
 M_CROW = mat_flat('M_crow', hexlin('#0e1014'), rough=0.45, metal=0.1)
 M_FLAME = mat_flat('M_flame', hexlin('#ffb15a'), rough=1.0, emit=hexlin('#ff9a3a'), strength=8.0)
-M_DOOR = mat_flat('M_doorglow', hexlin('#5fc8f0'), rough=1.0, emit=hexlin('#3ab4f0'), strength=2.4)
+M_DOOR = mat_flat('M_doorglow', hexlin('#5fc8f0'), rough=1.0, emit=hexlin('#3ab4f0'), strength=1.7)
 M_SPIRIT = mat_flat('M_spirit', hexlin('#a8ecff'), rough=1.0, emit=hexlin('#62d2ff'), strength=7.0)
 M_WINDOW = mat_flat('M_window', hexlin('#ffb060'), rough=1.0, emit=hexlin('#ff9040'), strength=2.5)
 M_MOON = mat_flat('M_moon', hexlin('#e6eef2'), rough=1.0, emit=hexlin('#dfeaf2'), strength=2.0)
@@ -1074,8 +1074,8 @@ def build_hills():
 
 def build_ruin():
     # ruined chapel on the back ridge
-    a = math.radians(78)
-    r = 31.5
+    a = math.radians(64)
+    r = 33.0
     x, y = math.cos(a) * r, 6.0 + math.sin(a) * r
     zb = GROUND + 6.0
     bm = bmesh.new()
@@ -1089,7 +1089,7 @@ def build_ruin():
         bm_box(bm, wx, -1.6, (wh * 0.8) / 2, 0.9, 0.5, wh * 0.8)
     bm_box(bm, 9.0, 0, 1.4, 0.5, 3.6, 2.8)
     ob = bm_to_obj(bm, 'Ruin', M_HILL, C_ENV)
-    ob.matrix_world = Matrix.Translation((x, y, zb - 1.0)) @ Matrix.Rotation(math.radians(-10), 4, 'Z')
+    ob.matrix_world = Matrix.Translation((x, y, zb - 1.6)) @ Matrix.Rotation(math.radians(-30), 4, 'Z') @ Matrix.Scale(0.62, 4)
     mw = ob.matrix_world.copy()
     apply_xform(ob)
     paint(ob, lambda p, n, f: lerp3(hexlin('#060c10'), hexlin('#0c171d'), smoothstep(zb, zb + 9, p.z)))
@@ -1110,7 +1110,7 @@ def build_moon():
     bm = bmesh.new()
     bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=3.2)
     ob = bm_to_obj(bm, 'MOON', M_MOON, C_ENV)
-    ob.matrix_world = Matrix.Translation((-18, 64, 15)) @ Matrix.Rotation(math.radians(90), 4, 'X')
+    ob.matrix_world = Matrix.Translation((-24, 64, 11)) @ Matrix.Rotation(math.radians(90), 4, 'X')
     apply_xform(ob)
     for p in ob.data.polygons:
         if p.normal.y > 0:
