@@ -109,6 +109,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
   <div class="menu" id="menu" hidden>
     <label><input type="checkbox" id="optClassic"> Classic magic (5 every turn)</label>
     <label><input type="checkbox" id="optQuick"> Quick fights (auto stances)</label>
+    <label><input type="checkbox" id="optLite"> Low effects (faster on weak devices)</label>
     <button class="btn" id="optRestart">Restart duel</button>
   </div>
   <div class="counters" title="Chests, coins, deck, discard">
@@ -225,7 +226,13 @@ function standeeTexture(id) {
   x.fillStyle = "#efe7d6"; x.font = "900 24px Nunito, sans-serif"; x.textAlign = "center"; x.fillText(C[id].name, 128, 298, 230);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+// painted field textures from the environment artist replace the procedural ones when present
+const landImg = {};
+for (const k of ["gourd", "snow", "fizz", "grumble", "empty"]) { const im = new Image(); im.onload = () => { landImg[k] = im; refreshLands(); }; im.src = `assets/env/land_${k}.png`; }
+function refreshLands() { if (!G) return; for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, G[s].lanes[i].land); }
 function landTexture(realm) {
+  const img = landImg[realm || "empty"];
+  if (img) { const t = new THREE.Texture(img); t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
   const cv = document.createElement("canvas"); cv.width = 256; cv.height = 320; const x = cv.getContext("2d");
   if (!realm) { x.fillStyle = "#13262c"; x.fillRect(0, 0, 256, 320); x.strokeStyle = "#24444e"; x.lineWidth = 2; for (let r = 0; r < 9; r++) for (let q = 0; q < 6; q++) { const cx = q * 46 + (r % 2) * 23, cy = r * 40; x.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6; x.lineTo(cx + 24 * Math.cos(a), cy + 24 * Math.sin(a)); } x.closePath(); x.stroke(); } }
   else { drawArt(x, realm, 256, 320); x.strokeStyle = REALM[realm].col; x.lineWidth = 8; x.strokeRect(4, 4, 248, 312); }
@@ -252,7 +259,8 @@ const table = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.3, 6.4), new THREE.Mes
 const mats = [new THREE.Mesh(new THREE.BoxGeometry(6.6, .04, 2.5), new THREE.MeshStandardMaterial({ color: 0x14303a, roughness: .9 })), new THREE.Mesh(new THREE.BoxGeometry(6.6, .04, 2.5), new THREE.MeshStandardMaterial({ color: 0x3a1a14, roughness: .9 }))];
 mats[0].position.set(0, 0, 1.45); mats[1].position.set(0, 0, -1.45); mats.forEach(m => { m.receiveShadow = true; scene.add(m); });
 const stoneM = new THREE.MeshStandardMaterial({ color: 0x4a5552, roughness: .95 });
-[[-6, -5, .2], [-4.5, -7, -.2], [5, -5.5, .25], [6.5, -3.5, -.3], [1.5, -8, .1], [-7, 1, .3], [7, 1.5, -.2]].forEach(([x, z, r]) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.7, 1.1, .2), stoneM); b.position.y = -.4; g.add(b); const t = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, .2, 20, 1, false, 0, Math.PI), stoneM); t.rotation.set(Math.PI / 2, 0, Math.PI / 2); t.position.y = .15; g.add(t); g.position.set(x, 0, z); g.rotation.y = r; scene.add(g); });
+const tombstones = [];
+[[-6, -5, .2], [-4.5, -7, -.2], [5, -5.5, .25], [6.5, -3.5, -.3], [1.5, -8, .1], [-7, 1, .3], [7, 1.5, -.2]].forEach(([x, z, r]) => { const g = new THREE.Group(); tombstones.push(g); const b = new THREE.Mesh(new THREE.BoxGeometry(.7, 1.1, .2), stoneM); b.position.y = -.4; g.add(b); const t = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, .2, 20, 1, false, 0, Math.PI), stoneM); t.rotation.set(Math.PI / 2, 0, Math.PI / 2); t.position.y = .15; g.add(t); g.position.set(x, 0, z); g.rotation.y = r; scene.add(g); });
 
 const LANE_X = [-2.4, -0.8, 0.8, 2.4], Z = { me: 1.45, cpu: -1.45 };
 const tiles = { me: [], cpu: [] };
@@ -260,7 +268,113 @@ for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(1.42, .06, 2.1), [0, 0, new THREE.MeshStandardMaterial({ map: landTexture(null), roughness: .85 }), 0, 0, 0].map(x => x || new THREE.MeshStandardMaterial({ color: 0x0d1a1f })));
   m.position.set(LANE_X[i], .05, Z[s]); if (s === "cpu") m.rotation.y = Math.PI; m.receiveShadow = true; m.userData = { side: s, lane: i }; scene.add(m); tiles[s].push(m);
 }
-function setLandTile(s, i, realm) { const m = tiles[s][i].material[2]; m.map = landTexture(realm); m.needsUpdate = true; }
+function setLandTile(s, i, realm) { const m = tiles[s][i].material[2]; m.map = landTexture(realm); m.needsUpdate = true; setFieldFx(s, i, realm); }
+
+// ===================================================================================== ATMOSPHERE
+let LITE = /[?&]lite/.test(location.search);
+function setLite(on) { LITE = on; fogSheets.forEach(m => m.visible = !on); candles.forEach(c => { if (c.light) c.light.visible = !on; }); renderer.setPixelRatio(on ? 1 : Math.min(devicePixelRatio, 2)); }
+// night sky dome with gradient, moon and stars
+{
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `varying vec3 vP; void main(){ float h = clamp(vP.y * .5 + .5, 0., 1.); vec3 c = mix(vec3(.05,.12,.14), vec3(.01,.02,.06), smoothstep(.45, .9, h));
+      vec3 m = normalize(vec3(-.45, .38, -.8)); float d = max(dot(vP, m), 0.); c += vec3(.35,.5,.6) * pow(d, 60.) * .9 + vec3(.15,.25,.32) * pow(d, 6.) * .25; gl_FragColor = vec4(c, 1.); }` }));
+  scene.add(sky);
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(2.4, 40), new THREE.MeshBasicMaterial({ color: 0xdfeaf2, fog: false }));
+  moon.position.set(-24, 21, -44); moon.lookAt(0, 0, 0); scene.add(moon);
+  const sg = new THREE.BufferGeometry(), sp = [];
+  for (let i = 0; i < 700; i++) { const a = Math.random() * Math.PI * 2, y = .25 + Math.random() * .75, r = Math.sqrt(1 - y * y); sp.push(Math.cos(a) * r * 55, y * 55, Math.sin(a) * r * 55); }
+  sg.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3));
+  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xcfe3ff, size: .16, fog: false, transparent: true, opacity: .8 })));
+  scene.background = new THREE.Color(0x061014); scene.fog.color.set(0x0a1b20); scene.fog.near = 9; scene.fog.far = 34;
+  sun.color.set(0xa9c6e6); sun.intensity = 1.5; sun.position.set(-6, 9, -5);   // moonlight from behind-left
+}
+// drifting ground fog (soft noise sheets just above the floor)
+const FOG_FS = `uniform float t; uniform float o; varying vec2 vUv;
+float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+void main(){ vec2 p = vUv * 6.; float v = n(p + vec2(t * .05, t * .02)) * .6 + n(p * 2.3 - vec2(t * .08, 0.)) * .4;
+  float edge = smoothstep(0., .25, vUv.x) * smoothstep(1., .75, vUv.x) * smoothstep(0., .25, vUv.y) * smoothstep(1., .75, vUv.y);
+  gl_FragColor = vec4(vec3(.55, .7, .76), smoothstep(.35, .85, v) * edge * o); }`;
+const fogSheets = [];
+for (let k = 0; k < 3; k++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(34, 26), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: k * 13 }, o: { value: .32 - k * .07 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: FOG_FS }));
+  m.rotation.x = -Math.PI / 2; m.position.y = -.85 + k * .22; m.renderOrder = 2; scene.add(m); fogSheets.push(m);
+}
+// fireflies (cold spirit lights) and rising embers (from the enemy side)
+function makeMotes(n, color, size, area) {
+  const g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), seed = new Float32Array(n);
+  for (let i = 0; i < n; i++) { p[i * 3] = (Math.random() - .5) * area.x; p[i * 3 + 1] = area.y0 + Math.random() * area.h; p[i * 3 + 2] = area.z + (Math.random() - .5) * area.d; seed[i] = Math.random() * 100; }
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color, size, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false }));
+  pts.userData = { base: p.slice(), seed, area }; scene.add(pts); return pts;
+}
+const fireflies = makeMotes(70, 0x7fd8ff, .09, { x: 18, y0: -.6, h: 3.2, z: 0, d: 16 });
+const embers = makeMotes(50, 0xff7a3a, .07, { x: 6, y0: -.4, h: 4.5, z: -4.4, d: 2.5 });
+function updateMotes(t) {
+  { const a = fireflies.geometry.attributes.position.array, b = fireflies.userData.base, s = fireflies.userData.seed;
+    for (let i = 0; i < s.length; i++) { a[i * 3] = b[i * 3] + Math.sin(t * .4 + s[i]) * .6; a[i * 3 + 1] = b[i * 3 + 1] + Math.sin(t * .7 + s[i] * 2) * .3; a[i * 3 + 2] = b[i * 3 + 2] + Math.cos(t * .35 + s[i]) * .6; }
+    fireflies.geometry.attributes.position.needsUpdate = true; fireflies.material.opacity = .6 + Math.sin(t * 3) * .2; }
+  { const a = embers.geometry.attributes.position.array, b = embers.userData.base, s = embers.userData.seed, A = embers.userData.area;
+    for (let i = 0; i < s.length; i++) { const life = ((t * .25 + s[i]) % 1); a[i * 3] = b[i * 3] + Math.sin(t + s[i]) * .3; a[i * 3 + 1] = A.y0 + life * A.h; a[i * 3 + 2] = b[i * 3 + 2]; }
+    embers.geometry.attributes.position.needsUpdate = true; }
+}
+// candles on the table corners, with flickering light
+const candles = [];
+for (const [x, z] of [[-3.75, 2.75], [3.75, 2.75], [-3.75, -2.75], [3.75, -2.75]]) {
+  const g = new THREE.Group();
+  const wax = new THREE.Mesh(new THREE.CylinderGeometry(.09, .1, .38, 14), new THREE.MeshStandardMaterial({ color: 0xd9ceb4, roughness: .6 })); wax.position.y = .19; g.add(wax);
+  const drip = new THREE.Mesh(new THREE.CylinderGeometry(.16, .18, .05, 14), new THREE.MeshStandardMaterial({ color: 0xcfc3a6, roughness: .7 })); drip.position.y = .02; g.add(drip);
+  const flame = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffc46b })); flame.scale.set(1, 2.1, 1); flame.position.y = .45; g.add(flame);
+  const light = new THREE.PointLight(0xffa24a, 2.2, 4.5, 2); light.position.y = .55; g.add(light);
+  g.position.set(x, 0, z); scene.add(g); candles.push({ flame, light, seed: Math.random() * 10 });
+}
+function updateCandles(t) { for (const c of candles) { const f = .85 + Math.sin(t * 13 + c.seed) * .08 + Math.sin(t * 7.3 + c.seed * 2) * .07; c.light.intensity = 2.2 * f; c.flame.scale.set(1, 2.1 * f, 1); } }
+
+// ---- animated field effects on placed lanes (border glow + a realm effect)
+const FIELD_FS = `uniform float t; uniform vec3 col; uniform float kind; varying vec2 vUv;
+float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+void main(){
+  vec2 uv = vUv; float a = 0.;
+  float e = min(min(uv.x, 1. - uv.x), min(uv.y, 1. - uv.y));
+  a += smoothstep(.07, 0., e) * (.55 + .25 * sin(t * 2.));                                 // pulsing border
+  if (kind < .5) {                                                                          // gourd: warm floating motes
+    vec2 g = uv * vec2(5., 7.) + vec2(0., -t * .25); vec2 id = floor(g); vec2 f = fract(g) - .5 - (vec2(h(id), h(id + 3.)) - .5) * .6;
+    a += smoothstep(.09, 0., length(f)) * step(.55, h(id + 7.)) * (.6 + .4 * sin(t * 3. + h(id) * 6.));
+  } else if (kind < 1.5) {                                                                  // snow: glittering frost
+    vec2 g = uv * vec2(9., 13.); vec2 id = floor(g); float tw = pow(max(0., sin(t * 2.5 + h(id) * 40.)), 18.);
+    a += smoothstep(.12, 0., length(fract(g) - .5)) * tw * step(.6, h(id + 2.)) * 1.4;
+  } else if (kind < 2.5) {                                                                  // fizz: rising bubbles
+    vec2 g = uv * vec2(6., 8.) + vec2(0., -t * .45); vec2 id = floor(g); vec2 f = fract(g) - .5 - (vec2(h(id), h(id + 5.)) - .5) * .5;
+    float r = .1 + h(id + 1.) * .12; a += smoothstep(.03, 0., abs(length(f) - r)) * step(.5, h(id + 9.)) * .9;
+  } else {                                                                                  // grumble: heat shimmer bands
+    a += smoothstep(.62, .95, n(vec2(uv.x * 4., uv.y * 10. - t * .6))) * .35;
+  }
+  gl_FragColor = vec4(col, a * .55);
+}`;
+const fieldFx = { me: [], cpu: [] };
+const KIND = { gourd: 0, snow: 1, fizz: 2, grumble: 3 };
+for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2.1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { t: { value: 0 }, col: { value: new THREE.Color(0xffffff) }, kind: { value: 0 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: FIELD_FS }));
+  m.rotation.x = -Math.PI / 2; if (s === "cpu") m.rotation.z = Math.PI; m.position.set(LANE_X[i], .085, Z[s]); m.visible = false; m.renderOrder = 3; scene.add(m); fieldFx[s].push(m);
+}
+function setFieldFx(s, i, realm) { const m = fieldFx[s][i]; if (!m) return; m.visible = !!realm; if (realm) { m.material.uniforms.col.value.set(REALM[realm].col); m.material.uniforms.kind.value = KIND[realm] ?? 0; } }
+function updateFields(t) { for (const s of ["me", "cpu"]) fieldFx[s].forEach(m => m.material.uniforms.t.value = t); fogSheets.forEach((m, k) => m.material.uniforms.t.value = t + k * 13); }
+
+// graveyard set from the environment artist (replaces the placeholder tombstones when present)
+const placeholderProps = [];
+function loadGraveyard() {
+  loadGLB("assets/env/graveyard.glb").then(g => {
+    placeholderProps.forEach(o => o.visible = false); floor.visible = false;
+    g.scene.traverse(o => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = o.geometry.boundingSphere ? o.geometry.boundingSphere.radius < 3 : false; } });
+    scene.add(g.scene);
+    g.scene.traverse(o => { if (o.name && o.name.startsWith("FLAME_")) { const l = new THREE.PointLight(0xffa24a, 3, 6, 2); o.add(l); candles.push({ flame: o, light: l, seed: Math.random() * 10 }); } });
+  }).catch(() => {});
+}
 function glowTile(s, i, on) { const m = tiles[s][i].material[2]; m.emissive = new THREE.Color(on ? 0x6a5000 : 0x000000); m.emissiveIntensity = on ? 1 : 0; }
 
 // ---- 3D creature/building models (from the creature artist); standees are the fallback
@@ -375,7 +489,7 @@ renderer.setAnimationLoop(() => {
   for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach((L, i) => { if (!L.fig) return; const f = L.fig;
     if (f.userData.model) { const b = f.userData.body; b.position.y = .08 + Math.abs(Math.sin(tt * 2.2 + i * 1.3)) * .05; b.scale.y = b.scale.x * (1 + Math.sin(tt * 4.4 + i) * .02); }   // idle bob
     else { f.userData.card.rotation.y = Math.atan2(cam.position.x - f.position.x, cam.position.z - f.position.z); } });
-  updateAuras(clock.elapsedTime);
+  updateAuras(clock.elapsedTime); updateMotes(tt); updateCandles(tt); updateFields(tt);
   renderer.render(scene, cam);
   placeLabels();
 });
@@ -685,11 +799,13 @@ $("btnHype").onclick = () => { if (phase !== "play" || G.me.momentum < 10) retur
 $("gear").onclick = () => { $("menu").hidden = !$("menu").hidden; };
 $("optClassic").onchange = e => { opts.classic = e.target.checked; };
 $("optQuick").onchange = e => { opts.quick = e.target.checked; };
+$("optLite").checked = LITE; $("optLite").onchange = e => setLite(e.target.checked);
 $("optRestart").onclick = () => { $("menu").hidden = true; newGame(); };
 $("again").onclick = () => newGame();
 $("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const n = 20 + rnd(60); coins += n; ch.classList.add("open"); ch.textContent = "+" + n + " coins"; hud(); });
 
 // ===================================================================================== BOOT
+placeholderProps.push(...tombstones); loadGraveyard(); if (LITE) setLite(true);
 Promise.all([fetchModel().then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej))), loadGLB("ember_wraith.glb").catch(() => null)])
   .then(([gltf, wraith]) => { setupHeroes(gltf, wraith); })
   .catch(err => console.warn("model:", err.message))
