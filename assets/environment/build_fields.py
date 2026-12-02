@@ -100,6 +100,8 @@ def terrain(name, hfun, cfun, material, nx=220, ny=330):
     for y in ys:
         for x in xs:
             z = hfun(x, y)
+            if abs(x) > IX - 0.004 or abs(y) > IY - 0.004:
+                z = min(z, -0.03)  # keep the terrain under the frame
             verts.append((x, y, z))
             cols.append(cfun(x, y, z))
     faces = []
@@ -293,7 +295,7 @@ def build_gourd():
     m_leaf = mat('leaf', hexlin('#3d7a22'), rough=0.55, ao=True, bump=(40, 0.2))
     m_leaf2 = mat('leaf2', hexlin('#5b8f2a'), rough=0.55, ao=True)
     m_pump = mat('pumpkin', hexlin('#e0781c'), rough=0.42, ao=True, bump=(30, 0.1), coat=0.3)
-    m_pglow = mat('pumpkin_glow', hexlin('#f08a22'), rough=0.4, emit=hexlin('#ff7a10'), es=2.2)
+    m_pglow = mat('pumpkin_glow', hexlin('#e8701a'), rough=0.4, emit=hexlin('#ff6a10'), es=0.55)
     m_stem = mat('stem', hexlin('#5a4a22'), rough=0.7)
     curves = bpy.data.curves.new('vines', 'CURVE')
     curves.dimensions = '3D'
@@ -431,11 +433,11 @@ def build_snow():
     vor2.inputs['Scale'].default_value = 13.0
     ramp = nt.nodes.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].position = 0.0
-    ramp.color_ramp.elements[0].color = (*hexlin('#e8fbff'), 1)
-    ramp.color_ramp.elements[1].position = 0.035
-    ramp.color_ramp.elements[1].color = (*hexlin('#5aa8d8'), 1)
+    ramp.color_ramp.elements[0].color = (*hexlin('#c4ecff'), 1)
+    ramp.color_ramp.elements[1].position = 0.014
+    ramp.color_ramp.elements[1].color = (*hexlin('#7cc0e8'), 1)
     e = ramp.color_ramp.elements.new(0.5)
-    e.color = (*hexlin('#2e7ab8'), 1)
+    e.color = (*hexlin('#5ea6d8'), 1)
     mn = nt.nodes.new('ShaderNodeMath')
     mn.operation = 'MINIMUM'
     nt.links.new(vor.outputs['Distance'], mn.inputs[0])
@@ -448,7 +450,7 @@ def build_snow():
     nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
     glow = nt.nodes.new('ShaderNodeMath')
     glow.operation = 'LESS_THAN'
-    glow.inputs[1].default_value = 0.02
+    glow.inputs[1].default_value = 0.008
     nt.links.new(mn.outputs[0], glow.inputs[0])
     b.inputs['Emission Color'].default_value = (*hexlin('#9ae4ff'), 1)
     nt.links.new(glow.outputs[0], b.inputs['Emission Strength'])
@@ -508,7 +510,7 @@ def build_snow():
         bmesh.ops.translate(bms, verts=r['verts'], vec=(x, y, h(x, y) + 0.004))
     obj_from_bm(bms, 'Sparkles', mat('sparkle', (1, 1, 1), emit=hexlin('#dff6ff'), es=8))
     frame('#7cc8f2')
-    setup_scene(sun_col='#fff4e8', sun_str=2.6, world_col='#7aa6d0', world_str=0.6, exposure=-0.15)
+    setup_scene(sun_col='#fff4e8', sun_str=2.4, world_col='#7aa6d0', world_str=0.55, exposure=-0.35)
 
 
 # ----------------------------------------------------------------------------- FIZZ: soda swamp
@@ -528,7 +530,7 @@ def build_fizz():
         return -0.04 + bank * 0.1 + fbm((x * 9, y * 9, 4), 2) * 0.006
 
     def c(x, y, z):
-        return lerp3(hexlin('#173029'), hexlin('#2f5a3e'), smoothstep(0.0, 0.05, z) + fbm((x * 8, y * 8, 1), 2) * 0.3)
+        return lerp3(hexlin('#1e3d33'), hexlin('#3c6e48'), smoothstep(0.0, 0.05, z) + fbm((x * 8, y * 8, 1), 2) * 0.3)
     terrain('Bank', h, c, mat('bank', vc=True, rough=0.85, bump=(80, 0.3), ao=True))
     # soda water
     m_w = bpy.data.materials.new('soda')
@@ -808,8 +810,10 @@ def np_image(name, arr):
     rgba = np.zeros((hgt, wid, 4), np.float32)
     rgba[..., 0] = rgba[..., 1] = rgba[..., 2] = arr
     rgba[..., 3] = 1
-    img.pixels.foreach_set(rgba.ravel())
     img.colorspace_settings.name = 'Non-Color'
+    img.pixels[:] = rgba.ravel().tolist()
+    img.update()
+    img.pack()
     return img
 
 

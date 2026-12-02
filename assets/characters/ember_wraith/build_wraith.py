@@ -100,9 +100,9 @@ M = {
     "blade": mat("MAT_Wraith_Blade", srgb("#1e1b1c"), 0.85, 0.32, noise_amt=0.3, noise_scale=10, bump=0.05),
     "leather": mat("MAT_Wraith_Leather", srgb("#2e2019"), 0.0, 0.65, noise_amt=0.3, noise_scale=24),
     "ember": mat("MAT_Wraith_EmberVein", EMBER, 0, 0.5, emit=EMBER, strength=2.6),
-    "ember_hot": mat("MAT_Wraith_EmberHot", EMBER_HOT, 0, 0.4, emit=EMBER_HOT, strength=4.5),
+    "ember_hot": mat("MAT_Wraith_EmberHot", EMBER_HOT, 0, 0.4, emit=EMBER_HOT, strength=3.2),
     "eye": mat("MAT_Wraith_EmberEye", EMBER_HOT, 0, 0.4, emit=srgb("#ffc061"), strength=20),
-    "flame": mat("MAT_Wraith_Flame", srgb("#ff6a1a"), 0, 0.5, emit=srgb("#ff7a1f"), strength=2.4, alpha=0.75),
+    "flame": mat("MAT_Wraith_Flame", srgb("#b03a08"), 0, 0.5, emit=srgb("#ff8c1a"), strength=1.6, alpha=0.75),
     "wisp": mat("MAT_Wraith_SmokeWisp", srgb("#2a2422"), 0, 1.0, emit=srgb("#ff4a12"), strength=0.4, alpha=0.45),
     "void": mat("MAT_Wraith_FaceVoid", (0.002, 0.001, 0.001), 0, 1.0),
 }
@@ -934,23 +934,36 @@ for f, ph in ((0, 0), (15, 1), (30, 2), (45, 3), (60, 0)):
 
 # ---- Attack (0..45): rear back, glaive raised high behind the head, then a huge overhead slam into the lane
 A["Attack"] = new_action("Attack")
-WIND = {"spine": ("rot", X, -10), "chest": ("rot", (1, 0, 0.35), -20), "head": ("rot", X, 6), "jaw": ("rot", X, 16),
-        "upperarm.R": ("aim", (-0.25, 0.25, 0.94)), "forearm.R": ("aim", (0.25, 0.55, 0.8)),
-        "hand.R": ("frame", (0.3, 0.7, 0.65), (0.15, 0.85, -0.5)),
+
+
+def grip(deg, x=-0.05):
+    """glaive orientation in the YZ plane: shaft angle deg (0 = +Y back, 90 = up, 180 = forward, 270 = down).
+    The grip fixes the hand axis 90 deg further round, so ('frame', hand_dir, shaft_dir) stays rigid."""
+    a = math.radians(deg); b = math.radians(deg + 90)
+    return ("frame", (0.0, math.cos(b), math.sin(b)), (x, math.cos(a), math.sin(a)))
+
+
+WIND = {"spine": ("rot", X, -10), "chest": ("rot", (1, 0, 0.3), -16), "head": ("rot", X, 4), "jaw": ("rot", X, 16),
+        "upperarm.R": ("aim", (-0.25, 0.15, 0.95)), "forearm.R": ("aim", (-0.08, 0.05, 1.0)), "hand.R": grip(84),
         "upperarm.L": ("aim", (0.75, -0.35, 0.3)), "forearm.L": ("aim", (0.6, -0.6, 0.45)),
         "tail.01": ("rot", X, -12), "tail.02": ("rot", X, -14), "tail.03": ("rot", X, -18), "crown": ("rot", X, -6)}
 key(A["Attack"], 0, {})
 key(A["Attack"], 11, WIND, {"hips": (0, 0.06, 0.12)}, {"crown": 1.12, "flame.L": (1, 1, 1.35), "flame.R": (1, 1, 1.35)})
-W2 = dict(WIND); W2["chest"] = ("rot", (1, 0, 0.35), -24); W2["hand.R"] = ("frame", (0.3, 0.8, 0.5), (0.1, 0.75, -0.65))
+W2 = dict(WIND); W2["chest"] = ("rot", (1, 0, 0.3), -20); W2["hand.R"] = grip(76); W2["forearm.R"] = ("aim", (-0.05, 0.2, 0.98))
 key(A["Attack"], 15, W2, {"hips": (0, 0.07, 0.15)}, {"crown": 1.15, "flame.L": (1, 1, 1.45), "flame.R": (1, 1, 1.45)})
-SLAM = {"spine": ("rot", X, 22), "chest": ("rot", (1, 0, -0.2), 30), "head": ("rot", X, 10), "jaw": ("rot", X, 22),
-        "upperarm.R": ("aim", (-0.1, -0.95, 0.1)), "forearm.R": ("aim", (0.15, -0.8, -0.55)),
-        "hand.R": ("frame", (0.1, -0.35, -0.93), (0.05, -0.85, -0.5)),
+MID = {"spine": ("rot", X, 4), "chest": ("rot", X, 6), "head": ("rot", X, 6), "jaw": ("rot", X, 20),
+       "upperarm.R": ("aim", (-0.2, -0.6, 0.75)), "forearm.R": ("aim", (-0.1, -0.9, 0.35)), "hand.R": grip(150),
+       "upperarm.L": ("aim", (0.6, 0.1, -0.5)), "forearm.L": ("aim", (0.4, 0.3, -0.85)),
+       "tail.01": ("rot", X, 4), "tail.02": ("rot", X, 8), "tail.03": ("rot", X, 10)}
+key(A["Attack"], 17, MID, {"hips": (0, -0.05, 0.05)}, {"crown": 1.05})
+SLAM = {"spine": ("rot", X, 12), "chest": ("rot", (1, 0, -0.2), 18), "head": ("rot", X, 12), "jaw": ("rot", X, 24),
+        "upperarm.R": ("aim", (-0.15, -0.85, -0.1)), "forearm.R": ("aim", (-0.05, -0.8, -0.6)), "hand.R": grip(218),
         "upperarm.L": ("aim", (0.55, 0.3, -0.75)), "forearm.L": ("aim", (0.35, 0.55, -0.75)),
         "tail.01": ("rot", X, 15), "tail.02": ("rot", X, 22), "tail.03": ("rot", X, 26), "crown": ("rot", X, 8)}
-key(A["Attack"], 20, SLAM, {"hips": (0, -0.14, -0.08)}, {"crown": 0.95})
-S2 = dict(SLAM); S2["spine"] = ("rot", X, 26); S2["hand.R"] = ("frame", (0.1, -0.2, -0.97), (0.05, -0.78, -0.62))
-key(A["Attack"], 27, S2, {"hips": (0, -0.16, -0.11)}, {"crown": 0.97, "flame.L": (1, 1, 0.8), "flame.R": (1, 1, 0.8)})
+key(A["Attack"], 20, SLAM, {"hips": (0, -0.14, -0.1)}, {"crown": 0.95})
+S2 = dict(SLAM); S2["spine"] = ("rot", X, 15); S2["hand.R"] = grip(226)
+S2["upperarm.R"] = ("aim", (-0.15, -0.75, -0.4)); S2["forearm.R"] = ("aim", (-0.05, -0.6, -0.8))
+key(A["Attack"], 27, S2, {"hips": (0, -0.16, -0.13)}, {"crown": 0.97, "flame.L": (1, 1, 0.8), "flame.R": (1, 1, 0.8)})
 key(A["Attack"], 45, {})
 
 # ---- Hit (0..24): blown backwards, head snaps back, tail whips forward, recover
@@ -981,7 +994,7 @@ FALL = {"spine": ("rot", X, 38), "chest": ("rot", (1, 0, 0.15), 40), "head": ("r
         "shoulder.L": ("rot", Y, 35), "shoulder.R": ("rot", Y, -30),
         "upperarm.L": ("aim", (0.45, -0.3, -0.85)), "upperarm.R": ("aim", (-0.4, -0.5, -0.75)),
         "forearm.L": ("aim", (0.2, -0.6, -0.75)), "forearm.R": ("aim", (-0.2, -0.95, -0.2)),
-        "hand.R": ("frame", (0.0, -0.9, -0.4), (-0.95, -0.1, 0.3)),
+        "hand.R": ("frame", (0.0, -0.9, -0.43), (-0.97, 0.1, 0.2)),
         "tail.01": ("rot", X, -45), "tail.02": ("rot", X, -55), "tail.03": ("rot", X, -60), "crown": ("rot", (1, 0, 0.6), 35)}
 key(A["Death"], 36, FALL, {"hips": (0, 0.06, -0.62), "head": (0.05, -0.08, -0.1), "shoulder.L": (0.06, 0, -0.06), "shoulder.R": (-0.06, 0, -0.08)},
     {"crown": 0.45, "flame.L": 0.2, "flame.R": 0.2, "chest": 0.93})
@@ -1146,7 +1159,7 @@ def light(name, kind, loc, energy, color, size=1.0, target=None, parent_bone=Non
 
 
 tgt = bpy.data.objects.new("EMPTY_CamTarget", None); ENV.objects.link(tgt); tgt.location = (0, 0, 1.1)
-light("LGT_Key_Moon", "AREA", (-2.8, -3.2, 4.6), 520, srgb("#aab8c2"), size=4, target=tgt)
+light("LGT_Key_Moon", "AREA", (-2.8, -3.2, 4.6), 750, srgb("#aab8c2"), size=4, target=tgt)
 light("LGT_Rim_Teal", "AREA", (2.2, 2.6, 2.8), 420, srgb("#5aa8d8"), size=2, target=tgt)
 light("LGT_Rim_Ember", "AREA", (-1.8, 2.4, 2.2), 380, srgb("#ff6a2a"), size=1.5, target=tgt)
 light("LGT_Fill", "AREA", (2.6, -2.6, 1.0), 90, srgb("#8a9aa4"), size=3, target=tgt)
@@ -1175,7 +1188,7 @@ shots = {
     "front": ((0, -5.6, 1.2), (0, 0, 1.15), 50),
     "side": ((-5.6, 0, 1.2), (0, 0, 1.15), 50),
     "back": ((1.5, 5.2, 1.4), (0, 0, 1.15), 50),
-    "head34": (tuple(H + V((-1.05, -1.35, 0.2))), tuple(H + V((0, -0.02, 0.1))), 70),
+    "head34": (tuple(H + V((-0.95, -1.25, 0.12))), tuple(H + V((0, -0.02, 0.05))), 50),
     "headfront": (tuple(H + V((0, -1.3, 0.05))), tuple(H + V((0, 0, 0.06))), 70),
 }
 
