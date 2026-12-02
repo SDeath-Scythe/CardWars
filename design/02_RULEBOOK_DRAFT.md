@@ -176,7 +176,7 @@ or turn manual clashes on for every lane.
 | **Shuffle-Tron** | Prism | 2 | Spell | Shuffle your hand into your deck, draw that many +1 |
 
 ## 12. Modes (planned)
-1. **Quest**: an offline story map, boss fights with special rules, the CPU uses the wheel.
+1. **Quest**: an offline story map, boss fights with special rules, the CPU plays Stance Clash with its own style.
 2. **Ghost Rumble**: fight other players' saved decks played by the CPU (like the 2014 PvP) [APP].
 3. **Live Rumble**: real-time 1v1 with a turn timer and Timing Duels [NEW].
 4. **Hot-seat**: 2 players on one device [NEW].
