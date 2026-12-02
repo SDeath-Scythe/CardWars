@@ -97,6 +97,31 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .chest.open{background:#1f3a44;border-color:#4a7d8c;cursor:default;font-size:12px}
 .loading{position:fixed;inset:0;display:grid;place-items:center;background:#071014;font:400 30px/1 "Pirata One",serif;z-index:11}
 [hidden]{display:none!important}
+.cpucard{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-20px);display:flex;gap:10px;align-items:center;background:rgba(40,10,8,.92);border:2px solid var(--red);border-radius:14px;padding:6px 12px 6px 6px;max-width:min(420px,92vw);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.cpucard.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.cpucard img{width:76px;height:57px;border-radius:9px;object-fit:cover}
+.cpucard .nm{font:400 20px/1 "Pirata One",serif}.cpucard .tx{font-size:12px;color:#f0cfc6}
+.logbtn{position:absolute;top:calc(84px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));font-weight:900;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+.log{position:absolute;top:calc(120px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));width:min(320px,80vw);max-height:42vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.log div{border-left:3px solid #3e6b79;padding-left:6px}.log .good{border-color:#5fd38a}.log .bad{border-color:#ff6a55}
+.turnno{font-size:11px;color:var(--sub);font-weight:800;text-align:center}
+.start{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 30%,rgba(16,40,48,.82),rgba(3,8,10,.96));overflow:auto;padding:max(18px,env(safe-area-inset-top,0px)) 16px 24px}
+.start .in{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.start h1{font:400 clamp(44px,8vw,78px)/1 "Pirata One",serif;color:var(--gold);margin:6px 0 0;text-align:center;text-shadow:0 4px 0 #4a3000}
+.start .sub{text-align:center;color:var(--sub);font-weight:800;margin-top:-6px}
+.start h3{font:400 26px/1 "Pirata One",serif;margin:8px 0 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.pick{background:#10232a;border:2px solid #2f5462;border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font:inherit}
+.pick:hover{border-color:#5b95a8}.pick.on{border-color:var(--gold);box-shadow:0 0 16px rgba(255,209,102,.35)}
+.pick .t{font:400 24px/1 "Pirata One",serif}.pick .b{font-size:12.5px;color:var(--sub)}
+.lands{display:flex;gap:4px}.lands img{width:38px;height:56px;border-radius:5px;object-fit:cover;border:1px solid #000}
+.stars{color:var(--gold);font-size:15px;letter-spacing:2px}.stars .off{color:#34505a}
+.won{font-size:11px;font-weight:900;color:#7fe0a6}
+.go{align-self:center;font:400 34px/1 "Pirata One",serif;color:#fff;background:linear-gradient(#2fbf55,#178a36);border:2px solid #8ff0a8;border-radius:16px;padding:12px 44px;cursor:pointer;box-shadow:0 4px 0 #0c5a22;margin-top:6px}
+.howto{font-size:12.5px;color:var(--sub);background:#0d1d23;border:1px solid #23414b;border-radius:12px;padding:10px 12px;line-height:1.5}
+.howto b{color:var(--ink)}
+.battle.confirm{background:linear-gradient(#e0a42a,#a8700f);border-color:#ffe08a;box-shadow:0 4px 0 #6a4300;font-size:22px}
+.shake{animation:shk .35s}@keyframes shk{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
 @media (max-width:760px){.port{min-width:0;padding:6px}.hpbar{width:90px}.face{width:42px;height:42px;font-size:24px}.handWrap{max-width:100vw;bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow-x:auto;padding:0 10px}.card{width:80px;height:118px}.card img{height:50px}.hint{bottom:calc(220px + env(safe-area-inset-bottom,0px))}.counters{grid-template-columns:auto;padding:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.cnt{font-size:13px;min-width:0}.orb{width:44px;height:44px;font-size:26px}.battle{font-size:24px;padding:8px 18px}.preview{width:150px}}
 </style>
 
@@ -110,6 +135,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
     <label><input type="checkbox" id="optClassic"> Classic magic (5 every turn)</label>
     <label><input type="checkbox" id="optQuick"> Quick fights (auto stances)</label>
     <label><input type="checkbox" id="optLite"> Low effects (faster on weak devices)</label>
+    <label><input type="checkbox" id="optFast"> Fast animations</label>
+    <button class="btn" id="optMenu">Change deck / opponent</button>
     <button class="btn" id="optRestart">Restart duel</button>
   </div>
   <div class="counters" title="Chests, coins, deck, discard">
@@ -120,7 +147,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
   </div>
   <div class="handWrap" id="hand"></div>
   <div class="right">
-    <div class="magic"><div class="mom">Momentum<div class="momb" id="momb"></div><button class="btn" id="btnHype" title="Spend 10: your creatures +2/+2 this turn">Hype (10)</button></div><div class="orb" id="orb">5</div></div>
+    <div class="magic"><div class="mom">Momentum<div class="momb" id="momb"></div><button class="btn" id="btnHype" title="Spend 10: your creatures +2/+2 this turn">Hype (10)</button></div><div><div class="orb" id="orb">5</div><div class="turnno" id="turnNo"></div></div></div>
     <button class="battle" id="btnBattle">BATTLE!</button>
   </div>
   <div class="hint" id="hint"></div>
@@ -135,8 +162,18 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
     <div class="mrow"><button id="kSwitch" hidden>Switch-up (4 Momentum)</button><button id="kOk" hidden>Continue</button></div>
   </div>
   <div id="labels"></div>
+  <div class="cpucard" id="cpuCard"></div>
+  <button class="logbtn" id="logBtn">Log</button>
+  <div class="log" id="log" hidden></div>
 </div>
-<div class="modal" id="over" hidden><div class="box"><h2 id="overT"></h2><p id="overP"></p><div class="loot" id="loot"></div><button class="btn" id="again">Play again</button></div></div>
+<div class="start" id="start" hidden><div class="in">
+  <h1>Lane Rumble</h1><div class="sub">Pick your deck, pick your rival, rumble.</div>
+  <h3>Your deck</h3><div class="picks" id="pDecks"></div>
+  <h3>Opponent</h3><div class="picks" id="pOpps"></div>
+  <div class="howto"><b>How to play:</b> place your 4 lands, then each turn drag creatures onto lanes that match their land (Prism goes anywhere). Magic grows every turn. Press <b>BATTLE!</b> and each creature attacks the lane opposite, or the enemy hero if it's empty. In every clash you both secretly pick a stance (<b>Strike / Smash / Feint</b> vs <b>Guard / Dodge / Brace</b>). Winning clashes and kills builds <b>Momentum</b>: spend it to read their stance, pump damage, switch your pick, or HYPE your whole board. Bring the enemy hero to 0.</div>
+  <button class="go" id="goBtn">RUMBLE!</button>
+</div></div>
+<div class="modal" id="over" hidden><div class="box"><h2 id="overT"></h2><p id="overP"></p><div class="loot" id="loot"></div><div style="display:flex;gap:8px;justify-content:center"><button class="btn" id="again">Rematch</button><button class="btn" id="toMenu">Choose next duel</button></div></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -144,12 +181,14 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 const $ = (id) => document.getElementById(id);
-const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+let SPEED = /[?&]fast/.test(location.search) ? .08 : 1;
+const sleep = (ms) => new Promise(r => setTimeout(r, ms * SPEED));
 const rnd = (n) => Math.floor(Math.random() * n);
 
 // ===================================================================================== CARD DATA
 const REALM = { gourd: { name: "Gourdlands", col: "#e08a2a", dark: "#3a2208" }, snow: { name: "Snowcone Steppes", col: "#7cc8f2", dark: "#0e2a3c" },
-  fizz: { name: "Fizzmarsh", col: "#3fd0b8", dark: "#06302a" }, grumble: { name: "Grumblestone", col: "#d2b07a", dark: "#33240f" }, prism: { name: "Prism", col: "#c79bff", dark: "#2a1640" } };
+  fizz: { name: "Fizzmarsh", col: "#3fd0b8", dark: "#06302a" }, grumble: { name: "Grumblestone", col: "#d2b07a", dark: "#33240f" },
+  cinder: { name: "Cinder Wastes", col: "#ff5a2a", dark: "#3a0e06" }, gloom: { name: "Gloomwood", col: "#8fd14f", dark: "#14260c" }, prism: { name: "Prism", col: "#c79bff", dark: "#2a1640" } };
 const C = {
   goon:     { name: "Gourd Goon", realm: "gourd", type: "creature", cost: 1, atk: 2, hp: 4, trait: "Reckless", floop: { cost: 1, text: "This creature +2 attack this turn", fn: (u) => { u.tmpAtk += 2; } } },
   hay:      { name: "Hay Knight", realm: "gourd", type: "creature", cost: 3, atk: 3, hp: 5, text: "+1 health for each of your Gourdlands lanes", onPlay: (u, s) => { const n = G[s].lanes.filter(l => l.land === "gourd").length; u.hp += n; u.maxHp += n; } },
@@ -172,12 +211,53 @@ const C = {
   titan:    { name: "Rubble Titan", realm: "grumble", type: "creature", cost: 7, atk: 8, hp: 12 },
   geyser:   { name: "Soda Geyser", realm: "fizz", type: "spell", cost: 3, target: "enemy", text: "Deal 5 damage to an enemy creature", fn: (s, t) => damage(foe(s), t.lane, 5, s) },
   tower:    { name: "Fizz Tower", realm: "fizz", type: "building", cost: 2, text: "Creature in this lane +2 attack", atkBonus: 2 },
+  // ---- Cinder Wastes: burn and pressure
+  emberling: { name: "Emberling", realm: "cinder", type: "creature", cost: 1, atk: 2, hp: 2, trait: "Reckless", text: "When played, 1 damage to the creature opposite", onPlay: (u, s) => damage(foe(s), u.lane, 1, s) },
+  magmaw:   { name: "Magma Maw", realm: "cinder", type: "creature", cost: 3, atk: 4, hp: 5, floop: { cost: 2, text: "Deal 2 damage to the creature opposite", fn: (u, s) => damage(foe(s), u.lane, 2, s) } },
+  ashhound: { name: "Ash Hound", realm: "cinder", type: "creature", cost: 2, atk: 3, hp: 4, trait: "Sneaky", text: "When it kills a creature, 2 damage to the enemy hero", onKill: (u, s) => hitHero(foe(s), 2) },
+  pyre:     { name: "Pyre Giant", realm: "cinder", type: "creature", cost: 6, atk: 7, hp: 9, trait: "Reckless", floop: { cost: 2, text: "1 damage to every enemy creature", fn: (u, s) => { for (let i = 0; i < 4; i++) damage(foe(s), i, 1, s); } } },
+  hag:      { name: "Cinder Hag", realm: "cinder", type: "creature", cost: 4, atk: 3, hp: 6, floop: { cost: 3, text: "Deal 3 damage to the enemy hero", fn: (u, s) => hitHero(foe(s), 3) } },
+  forge:    { name: "Brimstone Forge", realm: "cinder", type: "building", cost: 3, text: "Creature in this lane +3 attack", atkBonus: 3 },
+  firestorm:{ name: "Firestorm", realm: "cinder", type: "spell", cost: 4, target: "none", text: "Deal 2 damage to every enemy creature", fn: (s) => { for (let i = 0; i < 4; i++) damage(foe(s), i, 2, s); } },
+  // ---- Gloomwood: drain, death and endurance
+  wisp:     { name: "Grave Wisp", realm: "gloom", type: "creature", cost: 1, atk: 1, hp: 3, trait: "Coward", text: "When it dies, draw a card", onDeath: (u, s) => draw(s) },
+  leech:    { name: "Bog Leech", realm: "gloom", type: "creature", cost: 2, atk: 2, hp: 5, text: "Drain: heals itself by the damage it deals", drain: true },
+  stag:     { name: "Hollow Stag", realm: "gloom", type: "creature", cost: 3, atk: 3, hp: 7, trait: "Stubborn", floop: { cost: 2, text: "Heal adjacent allies 3", fn: (u, s) => adjUnits(s, u.lane).forEach(a => heal(s, a, 3)) } },
+  mourner:  { name: "Moss Mourner", realm: "gloom", type: "creature", cost: 4, atk: 4, hp: 6, text: "Whenever another ally dies, +2 attack", onAllyDeath: (u) => { u.atk += 2; } },
+  thornback:{ name: "Elder Thornback", realm: "gloom", type: "creature", cost: 7, atk: 6, hp: 14, trait: "Stubborn", floop: { cost: 2, text: "Heal all your creatures 2", fn: (u, s) => G[s].lanes.forEach(L => L.unit && heal(s, L.unit, 2)) } },
+  shrine:   { name: "Lantern Shrine", realm: "gloom", type: "building", cost: 2, text: "Creature in this lane heals 3 at the start of your turn", healStart: 3 },
+  gravecall:{ name: "Grave Call", realm: "gloom", type: "spell", cost: 3, target: "none", text: "Return a creature from your discard to your hand, then draw 1", fn: (s) => { const P = G[s], i = P.discard.findIndex(c => C[c].type === "creature"); if (i >= 0) P.hand.push(P.discard.splice(i, 1)[0]); draw(s); } },
+  // ---- more for the first four realms + prism
+  snapper:  { name: "Vine Snapper", realm: "gourd", type: "creature", cost: 2, atk: 3, hp: 3, floop: { cost: 2, text: "+1 attack permanently", fn: (u) => { u.atk += 1; } } },
+  yeti:     { name: "Yeti Bruiser", realm: "snow", type: "creature", cost: 5, atk: 5, hp: 10, trait: "Stubborn", text: "When played, freeze the creature opposite (it skips its next attack)", onPlay: (u, s) => { const t = unitAt(foe(s), u.lane); if (t) t.staggered = true; } },
+  rocket:   { name: "Pop Rocket", realm: "fizz", type: "creature", cost: 3, atk: 5, hp: 2, trait: "Reckless", text: "When played, 2 damage to the enemy hero", onPlay: (u, s) => hitHero(foe(s), 2) },
+  drake:    { name: "Dune Drake", realm: "grumble", type: "creature", cost: 5, atk: 5, hp: 8, floop: { cost: 2, text: "2 damage to the creature opposite, heal this 2", fn: (u, s) => { damage(foe(s), u.lane, 2, s); heal(s, u, 2); } } },
+  bard:     { name: "Wandering Bard", realm: "prism", type: "creature", cost: 3, atk: 2, hp: 6, floop: { cost: 1, text: "Adjacent allies +2 attack this turn", fn: (u, s) => adjUnits(s, u.lane).forEach(a => a.tmpAtk += 2) } },
+  mimic:    { name: "Mimic Chest", realm: "prism", type: "creature", cost: 4, atk: 3, hp: 6, text: "When played, copies the attack of the creature opposite (if higher)", onPlay: (u, s) => { const t = unitAt(foe(s), u.lane); if (t && t.atk > u.atk) u.atk = t.atk; } },
+  rally:    { name: "Rally Horn", realm: "prism", type: "spell", cost: 2, target: "none", text: "All your creatures +2 attack this turn", fn: (s) => G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk += 2; }) },
+  frostsnap:{ name: "Frost Snap", realm: "snow", type: "spell", cost: 2, target: "enemy", text: "2 damage and freeze an enemy creature (it skips its next attack)", fn: (s, t) => { t.staggered = true; damage(foe(s), t.lane, 2, s); } },
 };
-const DECKS = {
-  me: ["goon", "goon", "hay", "hay", "colossus", "scare", "scare", "pup", "pup", "scholar", "sentry", "sentry", "muncher", "muncher", "dome", "pile", "lash", "lash", "nap", "volcano"],
-  cpu: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "tower", "pile", "lash", "nap"],
-};
-const MY_LANDS = ["gourd", "gourd", "snow", "snow"], CPU_LANDS = ["fizz", "grumble", "fizz", "grumble"];
+function heal(s, u, n) { if (!u || n <= 0) return; const before = u.hp; u.hp = Math.min(u.maxHp, u.hp + n); if (u.hp > before) floatText(new THREE.Vector3(LANE_X[u.lane], 1.5, Z[s]), "+" + (u.hp - before), "#7fe0a6"); }
+// decks you can bring, and opponents you can challenge (quest-style ladder)
+const PLAYER_DECKS = [
+  { id: "harvest", name: "Harvest & Frost", blurb: "Big gourd hitters behind sturdy ice walls.", lands: ["gourd", "gourd", "snow", "snow"],
+    cards: ["goon", "goon", "snapper", "hay", "hay", "colossus", "scare", "pup", "pup", "scholar", "sentry", "yeti", "muncher", "bard", "dome", "pile", "lash", "frostsnap", "nap", "volcano"] },
+  { id: "ash", name: "Ash & Fizz", blurb: "Fast, reckless burn. End it before they settle.", lands: ["cinder", "cinder", "fizz", "fizz"],
+    cards: ["emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "pyre", "imp", "imp", "witch", "rocket", "brute", "mimic", "forge", "tower", "firestorm", "geyser", "lash", "rally"] },
+  { id: "gloom", name: "Gloom & Stone", blurb: "Outlast them: drain, heal and grind.", lands: ["gloom", "gloom", "grumble", "grumble"],
+    cards: ["wisp", "wisp", "leech", "leech", "stag", "mourner", "thornback", "golem", "golem", "shield", "drake", "titan", "muncher", "bard", "shrine", "pile", "gravecall", "nap", "lash", "volcano"] },
+];
+const OPPONENTS = [
+  { id: "o1", name: "Fizzwater Shade", stars: 1, hp: 26, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
+    cards: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "tower", "pile", "lash", "nap"] },
+  { id: "o2", name: "Cinder Tyrant", stars: 2, hp: 30, blurb: "Burns fast. Keep your lanes filled.", lands: ["cinder", "cinder", "cinder", "fizz"],
+    cards: ["emberling", "emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "hag", "pyre", "rocket", "rocket", "imp", "brute", "forge", "forge", "firestorm", "geyser", "rally", "lash"] },
+  { id: "o3", name: "Gloom Warden", stars: 2, hp: 32, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
+    cards: ["wisp", "wisp", "leech", "leech", "leech", "stag", "stag", "mourner", "mourner", "thornback", "golem", "drake", "shield", "titan", "shrine", "shrine", "gravecall", "nap", "nap", "volcano"] },
+  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 36, blurb: "The final duel. Every realm answers to it.", lands: ["cinder", "gloom", "snow", "fizz"],
+    cards: ["emberling", "ashhound", "magmaw", "pyre", "hag", "leech", "mourner", "thornback", "pup", "sentry", "yeti", "imp", "brute", "rocket", "bard", "bard", "mimic", "mimic", "muncher", "firestorm", "rally", "frostsnap", "lash", "volcano"] },
+];
+let MY_DECK = PLAYER_DECKS[0], OPP = OPPONENTS[0];
 
 // ===================================================================================== PROCEDURAL ART (cards, standees, land tiles)
 function hash(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -228,7 +308,7 @@ function standeeTexture(id) {
 }
 // painted field textures from the environment artist replace the procedural ones when present
 const landImg = {};
-for (const k of ["gourd", "snow", "fizz", "grumble", "empty"]) { const im = new Image(); im.onload = () => { landImg[k] = im; refreshLands(); }; im.src = `assets/env/land_${k}.png`; }
+for (const k of ["gourd", "snow", "fizz", "grumble", "cinder", "gloom", "empty"]) { const im = new Image(); im.onload = () => { landImg[k] = im; refreshLands(); }; im.src = `assets/env/land_${k}.png`; }
 function refreshLands() { if (!G) return; for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, G[s].lanes[i].land); }
 function landTexture(realm) {
   const img = landImg[realm || "empty"];
@@ -349,13 +429,20 @@ void main(){
   } else if (kind < 2.5) {                                                                  // fizz: rising bubbles
     vec2 g = uv * vec2(6., 8.) + vec2(0., -t * .45); vec2 id = floor(g); vec2 f = fract(g) - .5 - (vec2(h(id), h(id + 5.)) - .5) * .5;
     float r = .1 + h(id + 1.) * .12; a += smoothstep(.03, 0., abs(length(f) - r)) * step(.5, h(id + 9.)) * .9;
-  } else {                                                                                  // grumble: heat shimmer bands
+  } else if (kind < 3.5) {                                                                  // grumble: heat shimmer bands
     a += smoothstep(.62, .95, n(vec2(uv.x * 4., uv.y * 10. - t * .6))) * .35;
+  } else if (kind < 4.5) {                                                                  // cinder: pulsing lava cracks + rising embers
+    float c = abs(n(uv * vec2(5., 7.)) - .5); a += smoothstep(.05, 0., c) * (.45 + .35 * sin(t * 1.7 + uv.y * 6.));
+    vec2 g = uv * vec2(7., 9.) + vec2(0., -t * .6); vec2 id = floor(g); a += smoothstep(.08, 0., length(fract(g) - .5)) * step(.7, h(id + 4.)) * 1.2;
+  } else {                                                                                  // gloom: drifting spirit motes + slow mist
+    vec2 g = uv * vec2(5., 7.) + vec2(sin(t * .3) * .4, -t * .12); vec2 id = floor(g); vec2 f = fract(g) - .5 - (vec2(h(id), h(id + 2.)) - .5) * .6;
+    a += smoothstep(.1, 0., length(f)) * step(.6, h(id + 8.)) * (.5 + .5 * sin(t * 2. + h(id) * 9.));
+    a += smoothstep(.55, .9, n(uv * 3. + vec2(t * .07, 0.))) * .25;
   }
   gl_FragColor = vec4(col, a * .55);
 }`;
 const fieldFx = { me: [], cpu: [] };
-const KIND = { gourd: 0, snow: 1, fizz: 2, grumble: 3 };
+const KIND = { gourd: 0, snow: 1, fizz: 2, grumble: 3, cinder: 4, gloom: 5 };
 for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2.1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: { t: { value: 0 }, col: { value: new THREE.Color(0xffffff) }, kind: { value: 0 } },
@@ -436,9 +523,9 @@ function makeBuilding(s, i, id) {
   g.children.forEach(c => c.castShadow = true);
   g.scale.setScalar(.75); g.position.set(LANE_X[i] + .5, .08, Z[s] + (s === "me" ? -.8 : -.75)); scene.add(g); return g;   // behind the creature, seen from your seat
 }
-function tweenScale(o, to, ms) { const from = o.scale.x, t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = 1 - Math.pow(1 - k, 3); o.scale.setScalar(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; step(); }
-function tweenPos(o, to, ms) { return new Promise(res => { const from = o.position.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; o.position.lerpVectors(from, to, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
-function tweenCam(pos, look, ms = 600) { return new Promise(res => { const p0 = camState.pos.clone(), l0 = camState.look.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; camState.pos.lerpVectors(p0, pos, e); camState.look.lerpVectors(l0, look, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
+function tweenScale(o, to, ms) { ms *= SPEED; const from = o.scale.x, t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = 1 - Math.pow(1 - k, 3); o.scale.setScalar(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; step(); }
+function tweenPos(o, to, ms) { ms *= SPEED; return new Promise(res => { const from = o.position.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; o.position.lerpVectors(from, to, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
+function tweenCam(pos, look, ms = 600) { ms *= SPEED; return new Promise(res => { const p0 = camState.pos.clone(), l0 = camState.look.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; camState.pos.lerpVectors(p0, pos, e); camState.look.lerpVectors(l0, look, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
 
 // ---- the spinner: a bone that spins on the table and points at who goes first
 const spinner = new THREE.Group();
@@ -514,7 +601,7 @@ const foe = (s) => s === "me" ? "cpu" : "me";
 const unitAt = (s, i) => G[s].lanes[i].unit;
 const adjUnits = (s, i) => [i - 1, i + 1].filter(j => j >= 0 && j < 4).map(j => unitAt(s, j)).filter(Boolean);
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function newSide(s) { return { hp: 30, magic: 0, momentum: 0, deck: shuffle([...DECKS[s]]), hand: [], discard: [], turn: 0, charge: 3, comeback: false, fatigue: 0, chests: 0, chestThisTurn: false, hype: false, stolen: 0, stolenFrom: 0, lanes: [0, 1, 2, 3].map(() => ({ land: null, unit: null, bld: null, fig: null, bfig: null })) }; }
+function newSide(s) { const hp = s === "me" ? 30 : OPP.hp; return { hp, maxHp: hp, magic: 0, maxMagic: 0, momentum: 0, deck: shuffle([...(s === "me" ? MY_DECK : OPP).cards]), hand: [], discard: [], turn: 0, charge: 3, comeback: false, fatigue: 0, chests: 0, chestThisTurn: false, hype: false, stolen: 0, stolenFrom: 0, lanes: [0, 1, 2, 3].map(() => ({ land: null, unit: null, bld: null, fig: null, bfig: null })) }; }
 function atkOf(s, u) { const b = G[s].lanes[u.lane].bld; return Math.max(0, u.atk + u.tmpAtk + (b && C[b].atkBonus || 0) + (G[s].hype ? 2 : 0)); }
 function canPlace(s, id, i) { const c = C[id], L = G[s].lanes[i]; if (!L.land) return false; const ok = c.realm === "prism" || c.realm === L.land; if (c.type === "creature") return ok; if (c.type === "building") return ok && !L.bld; return false; }
 function draw(s) { const P = G[s]; if (!P.deck.length) { P.fatigue++; hitHero(s, P.fatigue); return; } P.hand.push(P.deck.pop()); }
@@ -534,6 +621,9 @@ function kill(s, i, by, killer) {
   const L = G[s].lanes[i], u = L.unit; if (!u) return;
   L.unit = null; G[s].discard.push(u.id); removeFig(L);
   if (C[u.id].onDeath) C[u.id].onDeath(u, s, killer);
+  G[s].lanes.forEach(A => { if (A.unit && C[A.unit.id].onAllyDeath) { C[A.unit.id].onAllyDeath(A.unit, s); floatText(new THREE.Vector3(LANE_X[A.unit.lane], 1.7, Z[s]), "+2 ⚔", "#ffb08f"); } });
+  if (killer && killer.hp > 0 && C[killer.id].onKill) C[killer.id].onKill(killer, foe(s));
+  logEv(`${u.name} (${s === "me" ? "yours" : "theirs"}) was destroyed`, s === "me" ? "bad" : "good");
   if (by) gainMom(by, 1);
   if (by === "me" && !G.me.chestThisTurn && Math.random() < .45) { G.me.chestThisTurn = true; G.me.chests++; dropChest(i); }
   if (killer && killer.hp <= 0) { const ks = foe(s); if (unitAt(ks, killer.lane) === killer) kill(ks, killer.lane, s, null); }
@@ -547,7 +637,7 @@ function dropChest(i) {
 }
 function hitHero(s, n) {
   if (n <= 0 || G.over) return;
-  G[s].hp -= n; heroAnim(s, "Hit");
+  G[s].hp -= n; heroAnim(s, "Hit"); if (s === "me") shake(); logEv(`${s === "me" ? "You take" : "Wraith takes"} ${n} damage`, s === "me" ? "bad" : "good");
   floatText(s === "cpu" ? new THREE.Vector3(0, 2.6, -3.6) : new THREE.Vector3(-4.6, 2.4, 1.2), "-" + n, s === "me" ? "#4ab8ff" : "#ff5a48");
   if (!G[s].comeback && G[s].hp <= 10 && G[s].hp > 0) { G[s].comeback = true; gainMom(s, 2); }
   if (G[s].hp <= 0) endGame(foe(s));
@@ -610,7 +700,8 @@ async function laneFight(s, i) {
     G.history.push({ role, st: mine });
     const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
     const r = resolveClash(as, ds, A, D, u, t);
-    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); } damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
+    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
+    logEv(`${s === "me" ? "You" : "Wraith"}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
     if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
     if (r.stagger) u.staggered = true;
     if (r.steal) { G[s].stolen++; G[foe(s)].stolenFrom++; }
@@ -619,7 +710,7 @@ async function laneFight(s, i) {
     const home = fig.position.clone();
     await tweenCam(s === "me" ? new THREE.Vector3(LANE_X[i] * .6 + 1.8, 2.6, 3.0) : new THREE.Vector3(LANE_X[i] * .6 + 2.4, 2.6, -1.0), s === "me" ? new THREE.Vector3(0, 1.4, -3.2) : new THREE.Vector3(-4.0, 1.0, 1.4), 380);
     await tweenPos(fig, new THREE.Vector3(home.x * .7, home.y + .3, s === "me" ? -2.6 : 2.6), 260);
-    const n = atkOf(s, u); hitHero(foe(s), n); banner(`${n} damage!`, 600);
+    const n = atkOf(s, u); if (C[u.id].drain) heal(s, u, n); hitHero(foe(s), n); banner(`${n} damage!`, 600);
     await tweenPos(fig, home, 320);
   }
   fightLane = null; hud(); await sleep(350);
@@ -633,12 +724,13 @@ async function newGame() {
   for (const s in heroes) heroAnim(s, "Idle");
   $("over").hidden = true; $("clash").hidden = true; sel = null;
   await tweenCam(OVERVIEW.pos, OVERVIEW.look, 300);
-  phase = "lands"; G.me.hand = [...MY_LANDS]; hud();
+  document.querySelector(".port.cpu .pname").textContent = OPP.name; $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
+  phase = "lands"; G.me.hand = [...MY_DECK.lands]; hud();
   hint("Place your landscapes: drag (or tap) each land card onto one of your four lanes.");
 }
 async function landsPlaced() {
   phase = "spin"; G.me.hand = []; hud();
-  for (let i = 0; i < 4; i++) { G.cpu.lanes[i].land = CPU_LANDS[i]; setLandTile("cpu", i, CPU_LANDS[i]); await sleep(120); }
+  for (let i = 0; i < 4; i++) { G.cpu.lanes[i].land = OPP.lands[i]; setLandTile("cpu", i, OPP.lands[i]); await sleep(120); }
   hint("Spinning to see who goes first…");
   spinner.visible = true; spinner.userData.spin = 22; await sleep(1100);
   const first = Math.random() < .5 ? "me" : "cpu";
@@ -653,7 +745,8 @@ async function startTurn(s) {
   if (G.over) return; G.active = s; const P = G[s]; P.turn++;
   P.magic = (opts.classic ? 5 : Math.min(10, 2 + P.turn) + (s !== G.first && P.turn === 1 ? 1 : 0)) + P.stolen - P.stolenFrom; P.magic = Math.max(0, P.magic); P.stolen = 0; P.stolenFrom = 0;
   P.hype = false; P.chestThisTurn = false;
-  P.lanes.forEach(L => { if (L.unit) { L.unit.flooped = false; L.unit.tmpAtk = 0; } });
+  P.lanes.forEach(L => { if (L.unit) { L.unit.flooped = false; L.unit.tmpAtk = 0; if (L.bld && C[L.bld].healStart) heal(s, L.unit, C[L.bld].healStart); } });
+  P.maxMagic = P.magic;
   if (!(s === G.first && P.turn === 1)) draw(s);
   if (P.charge > 0) P.charge--;
   phase = s === "me" ? "play" : "cpu"; sel = null; hud();
@@ -677,10 +770,10 @@ async function battle(s) {
 }
 function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; startTurn(foe(s)); }
 function endGame(winner) {
-  if (G.over) return; G.over = true; phase = "over"; heroAnim(foe(winner), "Death"); hud();
+  if (G.over) return; G.over = true; phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
   setTimeout(async () => {
     await banner("K.O.!", 1200);
-    $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? "The Ember Wraith crumbles to ash. Tap your chests to open them." : "The Wraith's scythe finds you. Your chests are lost.";
+    $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} crumbles to ash in ${G.me.turn} turns. Tap your chests to open them.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
     $("loot").innerHTML = winner === "me" ? Array.from({ length: G.me.chests + 1 }, (_, k) => `<div class="chest" data-k="${k}">${k === G.me.chests ? "Win" : "Chest"}</div>`).join("") : "";
     $("over").hidden = false;
   }, 1500);
@@ -690,15 +783,16 @@ function endGame(winner) {
 function playCard(s, hi, lane, target) {
   const P = G[s], id = P.hand[hi], c = C[id]; if (c.cost > P.magic) return false;
   P.magic -= c.cost; P.hand.splice(hi, 1);
+  logEv(`${s === "me" ? "You" : "Wraith"} played ${c.name}`); if (s === "cpu") showCpuCard(id);
   if (c.type === "creature") placeUnit(s, lane, id);
   else if (c.type === "building") { setBuilding(s, lane, id); const u = unitAt(s, lane); if (u && c.hpBonus) { u.hp += c.hpBonus; u.maxHp += c.hpBonus; } }
   else { P.discard.push(id); c.fn(s, target); floatText(new THREE.Vector3(target != null && typeof target === "object" ? LANE_X[target.lane] : LANE_X[target ?? 1], 1.8, 0), c.name, REALM[c.realm].col); }
   return true;
 }
-function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; f.fn(u, s); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
+function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; f.fn(u, s); logEv(`${s === "me" ? "You" : "Wraith"} flooped ${u.name}: ${f.text}`); if (s === "cpu") showCpuCard(u.id); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
 function heroPower(s) {
   const P = G[s]; if (P.charge > 0) return false;
-  if (s === "me") { const t = G.cpu.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a))[0]; if (!t) return false; heroAnim("me", "Attack"); const ln = t.lane; damage("cpu", ln, 4, "me"); if (!unitAt("cpu", ln)) { G.me.hp = Math.min(30, G.me.hp + 4); floatText(new THREE.Vector3(-3.4, 2.4, 3.2), "+4", "#7fe0a6"); } banner("Soul Harvest!", 800); }
+  if (s === "me") { const t = G.cpu.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a))[0]; if (!t) return false; heroAnim("me", "Attack"); const ln = t.lane; damage("cpu", ln, 4, "me"); if (!unitAt("cpu", ln)) { G.me.hp = Math.min(G.me.maxHp, G.me.hp + 4); floatText(new THREE.Vector3(-3.4, 2.4, 3.2), "+4", "#7fe0a6"); } banner("Soul Harvest!", 800); }
   else { G.cpu.lanes.forEach(L => { if (L.unit) L.unit.tmpAtk += 2; }); banner("Ember Surge!", 800); }
   P.charge = 4; return true;
 }
@@ -713,27 +807,37 @@ async function cpuTurn() {
     if (!op.length) break; op.sort((a, b) => b.sc - a.sc); playCard("cpu", op[0].hi, op[0].l); hud(); await sleep(600);
   }
   for (const [hi, id] of P.hand.entries()) if (C[id].type === "building" && C[id].cost <= P.magic) { const l = P.lanes.findIndex((L, i) => L.unit && canPlace("cpu", id, i)); if (l >= 0) { playCard("cpu", hi, l); hud(); await sleep(450); break; } }
+  { const hi = P.hand.findIndex(id => id === "firestorm" && C[id].cost <= P.magic); if (hi >= 0 && G.me.lanes.filter(L => L.unit).length >= 2) { playCard("cpu", hi, null, null); hud(); await sleep(650); } }
+  { const hi = P.hand.findIndex(id => id === "gravecall" && C[id].cost <= P.magic); if (hi >= 0 && P.discard.some(c => C[c].type === "creature")) { playCard("cpu", hi, null, null); hud(); await sleep(500); } }
+  { const hi = P.hand.findIndex(id => id === "volcano" && C[id].cost <= P.magic); const ln = G.me.lanes.findIndex((L, i) => L.unit && atkOf("me", L.unit) >= 6 && (!unitAt("cpu", i) || C[unitAt("cpu", i).id].cost <= 3)); if (hi >= 0 && ln >= 0) { playCard("cpu", hi, null, ln); hud(); await sleep(650); } }
   for (const [hi, id] of P.hand.entries()) if (id === "nap" && C[id].cost <= P.magic) { const t = P.lanes.map(L => L.unit).filter(u => u && u.hp <= u.maxHp - 5)[0]; if (t) { playCard("cpu", hi, null, t); hud(); await sleep(450); break; } }
   for (let l = 0; l < 4; l++) { const u = unitAt("cpu", l); if (u && C[u.id].floop && C[u.id].floop.cost <= P.magic && !u.locked) { floop("cpu", l); hud(); await sleep(450); } }
+  { const hi = P.hand.findIndex(id => id === "rally" && C[id].cost <= P.magic); if (hi >= 0 && P.lanes.filter(L => L.unit).length >= 2) { playCard("cpu", hi, null, null); hud(); await sleep(500); } }
   if (P.momentum >= 10) { P.momentum -= 10; P.hype = true; P.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); banner("Wraith: HYPE!", 700); }
   await sleep(300); battle("cpu");
 }
 
 // ===================================================================================== HUD
 function hint(t) { $("hint").textContent = t; $("hint").hidden = !t; }
+function logEv(t, cls = "") { if (!G) return; G.log = G.log || []; G.log.push({ t, cls }); if (G.log.length > 60) G.log.shift(); if (!$("log").hidden) renderLog(); }
+function renderLog() { $("log").innerHTML = (G && G.log || []).slice().reverse().map(e => `<div class="${e.cls}">${e.t}</div>`).join("") || "<div>Nothing yet.</div>"; }
+let cpuCardT = 0;
+function showCpuCard(id) { const c = C[id], el = $("cpuCard"); el.innerHTML = `<img src="${artURL(id)}" alt=""><div><div class="nm">${c.name}</div><div class="tx">${c.floop ? "FLOOP (" + c.floop.cost + "): " + c.floop.text : c.text || (c.type === "creature" ? `⚔ ${c.atk} ♥ ${c.hp}` : c.type)}</div></div>`; el.classList.add("on"); clearTimeout(cpuCardT); cpuCardT = setTimeout(() => el.classList.remove("on"), 1500 * Math.max(SPEED, .5)); }
+function shake() { const c = $("c"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
 function banner(t, ms = 900) { const b = $("banner"); b.textContent = t; b.classList.add("on"); return sleep(ms).then(() => b.classList.remove("on")); }
 function cardHTML(id, i, ok) {
-  if (!C[id]) return `<div class="card land" data-i="${i}"><img src="${artURL(id)}" alt=""><div class="nm">${REALM[id].name}</div><div class="tx">Landscape. ${id === "gourd" ? "Gourd" : "Snow"} creatures go here.</div></div>`;
+  if (!C[id]) return `<div class="card land" data-i="${i}" style="border-color:${REALM[id].col}"><img src="${landImg[id] ? landImg[id].src : artURL(id)}" alt="" style="object-position:center 30%"><div class="nm">${REALM[id].name}</div><div class="tx">Landscape. ${REALM[id].name} creatures go here.</div></div>`;
   const c = C[id]; return `<div class="card ${sel === i ? "sel" : ""} ${ok ? "" : "no"}" data-i="${i}"><span class="cost">${c.cost}</span><img src="${artURL(id)}" alt=""><div class="nm">${c.name}</div><div class="tx">${c.floop ? "FLOOP (" + c.floop.cost + "): " + c.floop.text : c.text || c.type}</div>${c.type === "creature" ? `<div class="st"><span class="atk">${c.atk}</span><span class="def">${c.hp}</span></div>` : ""}</div>`;
 }
 function hud() {
   if (!G) return;
   const myTurn = phase === "play";
   $("myHp").textContent = Math.max(0, G.me.hp); $("cpuHp").textContent = Math.max(0, G.cpu.hp);
-  $("myHpB").style.width = Math.max(0, G.me.hp / 30 * 100) + "%"; $("cpuHpB").style.width = Math.max(0, G.cpu.hp / 30 * 100) + "%";
+  $("myHpB").style.width = Math.max(0, G.me.hp / G.me.maxHp * 100) + "%"; $("cpuHpB").style.width = Math.max(0, G.cpu.hp / G.cpu.maxHp * 100) + "%";
   for (const [s, el] of [["me", "myTurns"], ["cpu", "cpuTurns"]]) { const r = G[s].charge === 0; $(el).textContent = r ? "READY!" : G[s].charge + " TURNS"; $(el).className = "turns" + (r ? " r" : ""); }
   $("myFace").classList.toggle("ready", myTurn && G.me.charge === 0);
   $("orb").textContent = phase === "lands" || phase === "spin" ? "–" : G.me.magic;
+  $("turnNo").textContent = G.me.turn ? `of ${G.me.maxMagic} · turn ${G.me.turn}` : "";
   $("momb").innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < G.me.momentum ? "on" : ""}"></i>`).join("");
   $("btnHype").disabled = !myTurn || G.me.momentum < 10;
   $("btnBattle").disabled = !myTurn;
@@ -742,7 +846,7 @@ function hud() {
   $("hand").innerHTML = G.me.hand.map((id, i) => cardHTML(id, i, phase === "lands" || (myTurn && C[id] && C[id].cost <= G.me.magic))).join("");
   for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) glowTile(s, i, false);
   if (phase === "lands") for (let i = 0; i < 4; i++) if (!G.me.lanes[i].land) glowTile("me", i, true);
-  if (sel != null && myTurn) { const id = G.me.hand[sel], c = C[id]; for (let i = 0; i < 4; i++) { if ((c.type === "creature" || c.type === "building") && canPlace("me", id, i)) glowTile("me", i, true); if (c.target === "enemy" && unitAt("cpu", i)) glowTile("cpu", i, true); if (c.target === "ally" && unitAt("me", i)) glowTile("me", i, true); if (c.target === "lane") glowTile("me", i, true); } }
+  if (sel != null && myTurn) { const id = G.me.hand[sel], c = C[id]; for (let i = 0; i < 4; i++) { if ((c.type === "creature" || c.type === "building") && canPlace("me", id, i)) glowTile("me", i, true); if (c.target === "enemy" && unitAt("cpu", i)) glowTile("cpu", i, true); if (c.target === "ally" && unitAt("me", i)) glowTile("me", i, true); if (c.target === "lane" || c.target === "none") glowTile("me", i, true); } }
   buildLabels();
 }
 let coins = 0, fightLane = null;
@@ -787,6 +891,7 @@ function tryDrop(hi, tl) {
   else if (c.target === "enemy" && tl.side === "cpu" && unitAt("cpu", tl.lane)) playCard("me", hi, null, unitAt("cpu", tl.lane));
   else if (c.target === "ally" && tl.side === "me" && unitAt("me", tl.lane)) playCard("me", hi, null, unitAt("me", tl.lane));
   else if (c.target === "lane") playCard("me", hi, null, tl.lane);
+  else if (c.target === "none") playCard("me", hi, null, null);
   else { if (c.type === "creature" && tl.side === "me") hint(`${c.name} needs a ${REALM[c.realm].name} lane.`); return false; }
   sel = null; hud(); return true;
 }
@@ -803,11 +908,20 @@ addEventListener("pointermove", e => {
 addEventListener("pointerup", e => {
   if (drag) { const d = drag; drag = null; if (d.ghost) d.ghost.remove(); $("preview").hidden = true;
     if (d.moved) { if (!tryDrop(d.i, tileAt(e.clientX, e.clientY))) { sel = null; hud(); } } else { sel = sel === d.i ? null : d.i; hud(); } return; }
-  if (e.target === canvas && sel != null) { if (!tryDrop(sel, tileAt(e.clientX, e.clientY))) { sel = null; hud(); } }
+  if (e.target === canvas && sel != null) { if (!tryDrop(sel, tileAt(e.clientX, e.clientY))) { sel = null; hud(); } return; }
+  if (e.target === canvas && G && phase !== "lands") { const tl = tileAt(e.clientX, e.clientY); const u = tl && unitAt(tl.side, tl.lane); if (u) { showPreview(u.id, u, tl.side); clearTimeout(inspT); inspT = setTimeout(() => $("preview").hidden = true, 3500); } else $("preview").hidden = true; }
 });
-function showPreview(id) { const p = $("preview"); if (!C[id]) { p.hidden = true; return; } const c = C[id]; p.innerHTML = `<img src="${artURL(id)}" alt=""><div class="b"><div class="nm">${c.name}</div><div class="tp">${c.cost} magic · ${c.type} · ${REALM[c.realm].name}${c.trait ? " · " + c.trait : ""}</div><div>${c.floop ? "<b>FLOOP (" + c.floop.cost + "):</b> " + c.floop.text : c.text || ""}</div>${c.type === "creature" ? `<div style="margin-top:6px;font-weight:900"><span class="atk">⚔ ${c.atk}</span> &nbsp; <span class="def">♥ ${c.hp}</span></div>` : ""}</div>`; p.hidden = false; }
+let inspT = 0;
+function showPreview(id, u, side) { const p = $("preview"); if (!C[id]) { p.hidden = true; return; } const c = C[id]; p.innerHTML = `<img src="${artURL(id)}" alt=""><div class="b"><div class="nm">${c.name}</div><div class="tp">${c.cost} magic · ${c.type} · ${REALM[c.realm].name}${c.trait ? " · " + c.trait : ""}</div><div>${c.floop ? "<b>FLOOP (" + c.floop.cost + "):</b> " + c.floop.text : c.text || ""}</div>${c.type === "creature" ? `<div style="margin-top:6px;font-weight:900"><span class="atk">⚔ ${u ? atkOf(side, u) : c.atk}</span> &nbsp; <span class="def">♥ ${u ? u.hp + "/" + u.maxHp : c.hp}</span>${u && u.staggered ? " · Frozen" : ""}</div>` : ""}${u ? `<div style="margin-top:4px;font-size:11px;color:var(--sub)">${side === "me" ? "Yours" : "Theirs"}</div>` : ""}</div>`; p.style.borderColor = REALM[c.realm].col; p.hidden = false; }
+$("hand").addEventListener("pointerover", e => { if (drag || e.pointerType === "touch") return; const el = e.target.closest(".card"); if (el && G) showPreview(G.me.hand[+el.dataset.i]); });
+$("hand").addEventListener("pointerleave", () => { if (!drag) $("preview").hidden = true; });
 $("labels").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b && phase === "play") { floop("me", +b.dataset.f); hud(); } });
-$("btnBattle").onclick = () => { if (phase === "play") { sel = null; battle("me"); } };
+let confirmT = 0;
+function canStillAct() { const P = G.me; return P.hand.some((id, hi) => C[id] && C[id].cost <= P.magic && (C[id].type === "spell" ? (C[id].target === "none" || C[id].target === "lane" || (C[id].target === "enemy" ? G.cpu : G.me).lanes.some(L => L.unit)) : [0, 1, 2, 3].some(l => canPlace("me", id, l)))) || P.lanes.some(L => L.unit && C[L.unit.id].floop && !L.unit.flooped && !L.unit.locked && C[L.unit.id].floop.cost <= P.magic); }
+$("btnBattle").onclick = () => {
+  if (phase !== "play") return; const b = $("btnBattle");
+  if (!b.classList.contains("confirm") && G.me.magic > 0 && canStillAct()) { b.classList.add("confirm"); b.textContent = `${G.me.magic} magic left. Battle?`; clearTimeout(confirmT); confirmT = setTimeout(() => { b.classList.remove("confirm"); b.textContent = "BATTLE!"; }, 2600); return; }
+  b.classList.remove("confirm"); b.textContent = "BATTLE!"; sel = null; battle("me"); };
 $("myFace").onclick = () => { if (phase === "play" && heroPower("me")) hud(); };
 $("btnHype").onclick = () => { if (phase !== "play" || G.me.momentum < 10) return; G.me.momentum -= 10; G.me.hype = true; G.me.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); heroAnim("me", "Attack"); banner("HYPE!", 800); hud(); };
 $("gear").onclick = () => { $("menu").hidden = !$("menu").hidden; };
@@ -815,7 +929,24 @@ $("optClassic").onchange = e => { opts.classic = e.target.checked; };
 $("optQuick").onchange = e => { opts.quick = e.target.checked; };
 $("optLite").checked = LITE; $("optLite").onchange = e => setLite(e.target.checked);
 $("optRestart").onclick = () => { $("menu").hidden = true; newGame(); };
+$("optFast").onchange = e => { SPEED = e.target.checked ? .5 : 1; };
+$("optMenu").onclick = () => { $("menu").hidden = true; openStart(); };
+$("logBtn").onclick = () => { $("log").hidden = !$("log").hidden; if (!$("log").hidden) renderLog(); };
 $("again").onclick = () => newGame();
+$("toMenu").onclick = () => { $("over").hidden = true; openStart(); };
+// ---- deck + opponent select (wins are remembered on this device)
+function loadWins() { try { return JSON.parse(localStorage.getItem("lr_wins") || "{}"); } catch (e) { return {}; } }
+function saveWin(id) { try { const w = loadWins(); w[id] = (w[id] || 0) + 1; localStorage.setItem("lr_wins", JSON.stringify(w)); } catch (e) {} }
+const landSrc = (k) => landImg[k] ? landImg[k].src : artURL(k);
+function openStart() {
+  const wins = loadWins();
+  $("pDecks").innerHTML = PLAYER_DECKS.map(d => `<button class="pick ${d === MY_DECK ? "on" : ""}" data-d="${d.id}"><div class="t">${d.name}</div><div class="lands">${d.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${d.blurb}</div></button>`).join("");
+  $("pOpps").innerHTML = OPPONENTS.map((o, k) => `<button class="pick ${o === OPP ? "on" : ""}" data-o="${o.id}"><div class="t">${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="lands">${o.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${o.blurb} · ${o.hp} health</div>${wins[o.id] ? `<div class="won">Beaten ${wins[o.id]}×</div>` : ""}</button>`).join("");
+  $("start").hidden = false;
+}
+$("pDecks").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; MY_DECK = PLAYER_DECKS.find(d => d.id === b.dataset.d); openStart(); };
+$("pOpps").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; OPP = OPPONENTS.find(o => o.id === b.dataset.o); openStart(); };
+$("goBtn").onclick = () => { $("start").hidden = true; newGame(); };
 $("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const n = 20 + rnd(60); coins += n; ch.classList.add("open"); ch.textContent = "+" + n + " coins"; hud(); });
 
 // ===================================================================================== BOOT
@@ -823,6 +954,6 @@ placeholderProps.push(...tombstones); loadGraveyard(); if (LITE) setLite(true);
 Promise.all([fetchModel().then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej))), loadGLB("ember_wraith.glb").catch(() => null)])
   .then(([gltf, wraith]) => { setupHeroes(gltf, wraith); })
   .catch(err => console.warn("model:", err.message))
-  .finally(() => { $("loading").remove(); newGame(); });
-window.__lr = { get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle };
+  .finally(() => { $("loading").remove(); if (/[?&]fast/.test(location.search) || /[?&]skip/.test(location.search)) newGame(); else openStart(); });
+window.__lr = { pick(d, o) { MY_DECK = PLAYER_DECKS[d]; OPP = OPPONENTS[o]; }, newGame: () => newGame(), get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle, C, canPlace, floop, heroPower, unitAt };
 </script>
