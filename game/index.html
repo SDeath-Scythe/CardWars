@@ -200,10 +200,55 @@ fetchModel().then(buf => new Promise((res, rej) => loader.parse(buf, "", res, re
     ["Attack", "Hit"].forEach(n => { actions[n].setLoop(THREE.LoopOnce); actions[n].clampWhenFinished = false; });
     actions.Idle.play();
     mixer.addEventListener("finished", e => { if (e.action !== actions.Death) fade(side, "Idle"); });
-    heroes[side] = { root, mixer, actions, current: actions.Idle };
+    heroes[side] = { root, mixer, actions, current: actions.Idle, head: root.getObjectByName("head"), auras: makeAura(side) };
   }
 }).catch((err) => { const l = document.getElementById("loading"); if (l) l.textContent = "Couldn't load the reaper model (" + err.message + "). The card game still works below."; });
 
+// ---- burning skull aura: dark smoke with glowing flame edges, rising off the head (billboards, animated FBM)
+const AURA_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const AURA_FS = `uniform float t; uniform vec3 glow; uniform float seed; uniform float alpha; varying vec2 vUv;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0., a = .5; for (int k = 0; k < 5; k++){ v += a * n(p); p *= 2.03; a *= .5; } return v; }
+void main(){
+  vec2 uv = vUv;
+  float f = fbm(vec2(uv.x * 4.2 + seed, uv.y * 3.0 - t * 1.5));
+  float g = fbm(vec2(uv.x * 8.0 - seed, uv.y * 6.0 - t * 2.4));
+  vec2 c = vec2(uv.x - .5, uv.y - .36) + (vec2(f, g) - .5) * vec2(.22, .3);   // noise warps the outline into licks
+  float body = 1. - smoothstep(.1, .46, length(c * vec2(1., .8)));
+  float tongue = smoothstep(.15, .95, uv.y) * (1. - smoothstep(.05, .38, abs(c.x)));
+  float flame = clamp(body * 1.2 + tongue * .9 * g + (f - .5) * 1.0 - uv.y * .55, 0., 1.);
+  flame = smoothstep(.2, .85, flame);
+  float face = smoothstep(.06, .22, length(vec2(uv.x - .5, (uv.y - .35) * 1.3)));
+  float smoke = flame * mix(.45, 1., face);
+  float edge = smoothstep(.06, .3, flame) * (1. - smoothstep(.3, .62, flame)) * smoothstep(.35, .75, g);
+  vec3 col = mix(vec3(.01, .013, .02), glow, edge * .85);
+  gl_FragColor = vec4(col, clamp(max(smoke * .9, edge * .55), 0., 1.) * alpha);
+}`;
+function makeAura(side) {
+  const glow = new THREE.Color(side === "me" ? 0x2a64ff : 0xff3a1a);
+  const mk = (w, hgt, seed, a) => {
+    const m = new THREE.ShaderMaterial({ vertexShader: AURA_VS, fragmentShader: AURA_FS, transparent: true, depthWrite: false,
+      uniforms: { t: { value: 0 }, glow: { value: glow }, seed: { value: seed }, alpha: { value: a } } });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, hgt), m); mesh.renderOrder = 5; scene3.add(mesh); return mesh;
+  };
+  return [mk(0.62, 0.86, side === "me" ? 1.7 : 5.3, 0.95), mk(0.46, 0.62, side === "me" ? 3.1 : 8.9, 0.6)];  // back veil + front wisps
+}
+const _v = new THREE.Vector3(), _up = new THREE.Vector3(), _toCam = new THREE.Vector3();
+function updateAuras(time) {
+  for (const s in heroes) {
+    const H = heroes[s]; if (!H.head) continue;
+    H.head.localToWorld(_v.set(0, 0.1, 0));                       // roughly the skull centre (head bone points up the skull)
+    _toCam.copy(cam.position).sub(_v).normalize();
+    H.auras.forEach((m, i) => {
+      m.quaternion.copy(cam.quaternion);
+      m.position.copy(_v).addScaledVector(_toCam, i === 0 ? -0.06 : 0.07);
+      m.position.y += (i === 0 ? 0.86 : 0.62) * 0.14;               // skull sits at uv.y ~0.36 of each plane
+      m.material.uniforms.t.value = time + i * 0.37;
+    });
+  }
+}
 function fade(side, name) {
   const h = heroes[side]; if (!h) return;
   const next = h.actions[name]; if (h.current === next && name !== "Idle") next.reset();
@@ -213,7 +258,7 @@ function fade(side, name) {
 }
 function anim(side, name) { fade(side, name); }
 const clock = new THREE.Clock();
-renderer.setAnimationLoop(() => { const dt = clock.getDelta(); for (const s in heroes) heroes[s].mixer.update(dt); renderer.render(scene3, cam); });
+renderer.setAnimationLoop(() => { const dt = clock.getDelta(); for (const s in heroes) heroes[s].mixer.update(dt); updateAuras(clock.elapsedTime); renderer.render(scene3, cam); });
 
 // ======================================================================= CARDS
 // realm keys: gourd, snow, fizz, grumble, prism
