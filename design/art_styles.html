@@ -1,0 +1,165 @@
+<title>Lane Rumble Art Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;900&family=Press+Start+2P&family=Bangers&family=Fredoka:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game art-direction board, playful
+   IDEA a toy-shop shelf of six sample cards, the same creature drawn six ways
+   PICTURE each panel is a finished card plus a lane strip in that style
+   COLOUR page ground deep plum, each panel carries its own palette
+   TYPE Lilita One display + Nunito text; each style gets its own card lettering
+   LAYOUT title band, then a 3x2 grid (2 cols at 720px, 1 col on phones) */
+:root{color-scheme:light dark;--bg:light-dark(#fff6ea,#1b1226);--ink:light-dark(#1b1226,#fff3e3);--sub:light-dark(#5a4a63,#cdbfd6);--pick:#ff4f7b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,52px)/1.05 "Lilita One",sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+.lead{color:var(--sub);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:3px solid transparent;transition:transform .15s,border-color .15s}
+.panel.on{border-color:var(--pick);transform:translateY(-3px)}
+.stage{padding:22px 16px 14px;display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:330px}
+.info{background:color-mix(in srgb,var(--bg) 94%,transparent);padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.info h2{font:400 24px/1.1 "Lilita One",sans-serif;margin:0}
+.info p{margin:0;color:var(--sub);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:13px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+button{margin-top:auto;align-self:flex-start;font:800 15px Nunito,sans-serif;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.panel.on button{background:var(--pick);border-color:var(--pick);color:#fff}
+.card{width:200px;flex:0 0 auto;position:relative}
+.card svg{display:block;width:100%;height:auto}
+.hero{width:92px;flex:0 0 auto;align-self:center}
+.hero svg{display:block;width:100%;height:auto}
+.note{margin-top:22px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--pick) 12%,transparent);font-weight:700}
+.foot{color:var(--sub);font-size:14px;margin-top:10px}
+/* panel worlds */
+.s1 .stage{background:#5fd0ff}
+.s2 .stage{background:#20163a}
+.s3 .stage{background:#e9dcc0}
+.s4 .stage{background:#ffe14d}
+.s5 .stage{background:linear-gradient(160deg,#ffd8ea,#c9e8ff)}
+.s6 .stage{background:#f4efe6}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Pick our art style</h1>
+  <p class="lead">Six directions for Lane Rumble. Every panel shows the same creature card (Gourd Goon) and the same hero badge (Pip Thunderboots), so you're only comparing the style. Tap the one you like.</p>
+  <div class="grid" id="grid"></div>
+  <div class="note" id="note">No style picked yet. Tap "This one" on a panel, then tell me its number in chat (mixing two is fine too).</div>
+  <p class="foot">Sample art drawn in code as placeholders. The final game can use these styles for its own art, or yours.</p>
+</div></div>
+
+<script>
+{
+const styles=[
+ {n:1,name:"Saturday Morning Cartoon",feel:"Thick black outlines, flat bright colours, bouncy shapes. Closest to the classic TV-cartoon feel.",tags:["Very readable","Easy to animate","Classic"]},
+ {n:2,name:"16-bit Pixel Art",feel:"Chunky retro pixels like an old handheld. Nostalgic and crisp at any size.",tags:["Retro","Cheap to make","Great on phones"]},
+ {n:3,name:"Paper Cutout Storybook",feel:"Torn-paper shapes with soft shadows, like a craft-table diorama.",tags:["Cosy","Unique","Charming"]},
+ {n:4,name:"Comic Ink & Halftone",feel:"Inky lines, halftone dots and punchy colour, like a comic page. Battles feel loud.",tags:["High energy","Big hits","Bold"]},
+ {n:5,name:"Vinyl Toy 3D",feel:"Soft glossy shapes like collectible figures on a shelf. Cute and modern.",tags:["Polished","Cute","Modern"]},
+ {n:6,name:"Riso Print Sticker",feel:"Two-ink print with slight misprint offsets and grain, like an indie zine.",tags:["Artsy","Distinct","Indie"]}
+];
+// shared creature geometry (viewBox 0 0 200 160)
+const ribs=`<path d="M78 58 Q62 95 78 136 M100 52 L100 140 M122 58 Q138 95 122 136"/>`;
+const body=`<ellipse cx="100" cy="96" rx="58" ry="44"/>`;
+const stem=`<path d="M96 54 Q92 36 104 26 L110 32 Q102 40 106 54 Z"/>`;
+const leaf=`<path d="M106 34 Q128 22 140 34 Q124 44 106 38 Z"/>`;
+const feet=`<ellipse cx="78" cy="140" rx="14" ry="7"/><ellipse cx="122" cy="140" rx="14" ry="7"/>`;
+const face=(k)=>`<path d="M68 80 L92 88 M132 80 L108 88" stroke="${k}" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <circle cx="82" cy="96" r="7" fill="${k}"/><circle cx="118" cy="96" r="7" fill="${k}"/>
+ <circle cx="84" cy="94" r="2.4" fill="#fff"/><circle cx="120" cy="94" r="2.4" fill="#fff"/>
+ <path d="M76 116 L84 110 L92 118 L100 110 L108 118 L116 110 L124 116 Q100 132 76 116 Z" fill="${k}"/>`;
+
+function art(s,id){
+ if(s===1)return `<rect width="200" height="160" fill="#7fdcff"/><circle cx="170" cy="28" r="18" fill="#ffe35a" stroke="#111" stroke-width="4"/>
+  <path d="M0 132 Q60 118 120 130 T200 126 V160 H0Z" fill="#7bd66b" stroke="#111" stroke-width="4"/>
+  <g stroke="#111" stroke-width="5" stroke-linejoin="round"><g fill="#ff8a1f">${feet}${body}</g><g fill="none" stroke-width="4">${ribs}</g><g fill="#3fa34d">${stem}${leaf}</g></g>${face("#111")}`;
+ if(s===2){const map=["........GGG","..........G.GG","....KKKKKKKKKKK","...KOYOoOOOoOYOK","..KOOOOoOOOoOOOOK","..KOKKOoOOOoOKKOK","..KOOWKoOOOoKWOOK","..KOOKKoOOOoKKOOK","..KOOOOoOOOoOOOOK","..KOKWKWKWKWKWKOK","..KOOKKKKKKKKKOOK","...KOOoOOOoOOOOK","....KKKKKKKKKKK",".....KoK....KoK",".....KKK....KKK"];
+  const pal={K:"#1a1030",O:"#ff8f2a",o:"#d0561a",Y:"#ffd47a",G:"#45c44f",W:"#fff"};let r="";
+  map.forEach((row,y)=>[...row].forEach((c,x)=>{if(pal[c])r+=`<rect x="${10+x*9}" y="${12+y*9}" width="9" height="9" fill="${pal[c]}"/>`}));
+  let st="";for(let i=0;i<14;i++)st+=`<rect x="${(i*53)%200}" y="${(i*37)%60}" width="3" height="3" fill="#fff" opacity=".7"/>`;
+  return `<rect width="200" height="160" fill="#3a2a78"/>${st}<rect y="138" width="200" height="22" fill="#2f8f3a"/><rect y="138" width="200" height="4" fill="#57d063"/><g transform="translate(14 0)">${r}</g>`;}
+ if(s===3)return `<defs><filter id="${id}r"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+  <filter id="${id}d"><feDropShadow dx="2" dy="4" stdDeviation="2" flood-color="#3b2a14" flood-opacity=".35"/></filter></defs>
+  <rect width="200" height="160" fill="#cfe6e0"/><g filter="url(#${id}r)"><path d="M0 120 Q50 100 100 118 T200 112 V160 H0Z" fill="#9cc58a" filter="url(#${id}d)"/>
+  <circle cx="160" cy="34" r="16" fill="#f6c86a" filter="url(#${id}d)"/>
+  <g filter="url(#${id}d)"><g fill="#c85e2b">${feet}</g><g fill="#e8863b">${body}</g><g fill="none" stroke="#c96a2a" stroke-width="4">${ribs}</g><g fill="#5d8f45">${stem}</g><g fill="#7fb05a">${leaf}</g></g></g>${face("#3a2412")}`;
+ if(s===4)return `<defs><pattern id="${id}h" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#ff7a00"/></pattern>
+  <pattern id="${id}y" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><circle cx="4" cy="4" r="2.2" fill="#ffd400"/></pattern></defs>
+  <rect width="200" height="160" fill="url(#${id}y)"/><path d="M100 20 L112 60 L160 40 L128 78 L190 92 L126 104 L150 150 L100 116 L50 150 L72 104 L10 92 L72 78 L40 40 L88 60Z" fill="#ff3b3b"/>
+  <g transform="translate(5 5)" fill="#111">${body}${feet}</g>
+  <g stroke="#111" stroke-width="3.5" stroke-linejoin="round"><g fill="#ffb15a">${feet}</g><g fill="url(#${id}h)">${body}</g><g fill="none">${ribs}</g><g fill="#2fbf4a">${stem}${leaf}</g></g>${face("#111")}`;
+ if(s===5)return `<defs><radialGradient id="${id}b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc27a"/><stop offset=".6" stop-color="#ff8a2a"/><stop offset="1" stop-color="#c9520c"/></radialGradient>
+  <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#7be08a"/><stop offset="1" stop-color="#2f9e48"/></linearGradient>
+  <linearGradient id="${id}s" y2="1"><stop offset="0" stop-color="#ffe5f0"/><stop offset="1" stop-color="#d7ecff"/></linearGradient></defs>
+  <rect width="200" height="160" fill="url(#${id}s)"/><ellipse cx="100" cy="146" rx="62" ry="9" fill="#8a6aa0" opacity=".25"/>
+  <g fill="#d9661a">${feet}</g><g fill="url(#${id}b)">${body}</g><g fill="none" stroke="#e0721e" stroke-width="3" opacity=".6">${ribs}</g>
+  <g fill="url(#${id}g)">${stem}${leaf}</g><ellipse cx="76" cy="72" rx="16" ry="9" fill="#fff" opacity=".55" transform="rotate(-25 76 72)"/>${face("#3b1a0a")}`;
+ return `<defs><filter id="${id}n"><feTurbulence baseFrequency=".9" numOctaves="1" seed="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+  <rect width="200" height="160" fill="#f4efe6"/><circle cx="158" cy="38" r="20" fill="#ff48b0" opacity=".85" style="mix-blend-mode:multiply"/>
+  <g style="mix-blend-mode:multiply" fill="#ff48b0" opacity=".9">${body}${feet}</g>
+  <g style="mix-blend-mode:multiply" transform="translate(4 3)" fill="none" stroke="#0078bf" stroke-width="4" stroke-linejoin="round">${body}${ribs}${feet}</g>
+  <g style="mix-blend-mode:multiply" fill="#0078bf" transform="translate(4 3)">${stem}${leaf}</g>
+  <g transform="translate(2 1)">${face("#0b3f73")}</g><rect width="200" height="160" fill="#000" filter="url(#${id}n)" opacity=".5"/>`;
+}
+
+const frames={
+ 1:{bg:"#fff",edge:"#111",ew:5,r:16,nameF:"Lilita One",nameC:"#111",bar:"#ffd23f",txtF:"Nunito",cost:"#7b4dff",stat:["#ff4f4f","#2fbf6a"]},
+ 2:{bg:"#2a1d52",edge:"#ffd47a",ew:4,r:0,nameF:"Press Start 2P",nameC:"#ffd47a",bar:"#3e2f78",txtF:"Press Start 2P",cost:"#45c44f",stat:["#ff5a5a","#45c44f"],light:1},
+ 3:{bg:"#fbf3df",edge:"#b99b6b",ew:2,r:10,nameF:"Patrick Hand",nameC:"#3a2412",bar:"#f0dcb0",txtF:"Patrick Hand",cost:"#c85e2b",stat:["#b8452a","#5d8f45"]},
+ 4:{bg:"#fff",edge:"#111",ew:4,r:4,nameF:"Bangers",nameC:"#fff",bar:"#ff3b3b",txtF:"Nunito",cost:"#111",stat:["#ff3b3b","#1a7fff"]},
+ 5:{bg:"#ffffff",edge:"#e7d8f2",ew:3,r:24,nameF:"Fredoka",nameC:"#4a2a6a",bar:"#f3e8ff",txtF:"Fredoka",cost:"#9b6bff",stat:["#ff6b8a","#4cc9a0"]},
+ 6:{bg:"#fbf7f0",edge:"#0078bf",ew:3,r:8,nameF:"Fredoka",nameC:"#0078bf",bar:"#ffd3ea",txtF:"Patrick Hand",cost:"#ff48b0",stat:["#ff48b0","#0078bf"]}
+};
+function card(s){
+ const f=frames[s],id="c"+s,small=s===2?9:15,big=s===2?11:20;
+ return `<svg viewBox="0 0 200 290" role="img" aria-label="Gourd Goon card in style ${s}">
+ <rect x="3" y="3" width="194" height="284" rx="${f.r}" fill="${f.bg}" stroke="${f.edge}" stroke-width="${f.ew}"/>
+ <rect x="${s===4?14:12}" y="40" width="176" height="128" rx="${Math.min(f.r,10)}" fill="#000"/>
+ <svg x="12" y="40" width="176" height="128" viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice">${art(s,id)}</svg>
+ <rect x="12" y="40" width="176" height="128" rx="${Math.min(f.r,10)}" fill="none" stroke="${f.edge}" stroke-width="${Math.max(2,f.ew-1)}"/>
+ <rect x="${s===4?30:12}" y="10" width="${s===4?160:176}" height="26" rx="${Math.min(f.r,8)}" fill="${f.bar}" ${s===4?'transform="skewX(-8)"':''}/>
+ <text x="${s===4?108:118}" y="${s===2?28:29}" font-family="${f.nameF}" font-size="${s===2?10:18}" fill="${f.nameC}" text-anchor="middle">GOURD GOON</text>
+ <circle cx="22" cy="23" r="16" fill="${f.cost}" stroke="${f.edge}" stroke-width="3"/><text x="22" y="${s===2?28:30}" font-family="${f.nameF}" font-size="${s===2?12:20}" fill="#fff" text-anchor="middle">1</text>
+ <text x="100" y="192" font-family="${f.txtF}" font-weight="700" font-size="${small-2}" fill="${f.light?'#c9b8ff':'#6a5a70'}" text-anchor="middle">Creature · Gourdlands</text>
+ <text x="100" y="${s===2?218:220}" font-family="${f.txtF}" font-weight="700" font-size="${small}" fill="${f.light?'#fff':'#222'}" text-anchor="middle">Floop (1): +1 attack</text>
+ <text x="100" y="${s===2?236:240}" font-family="${f.txtF}" font-size="${small-2}" fill="${f.light?'#c9b8ff':'#6a5a70'}" text-anchor="middle">Reckless</text>
+ <circle cx="30" cy="262" r="17" fill="${f.stat[0]}" stroke="${f.edge}" stroke-width="3"/><text x="30" y="${s===2?267:269}" font-family="${f.nameF}" font-size="${big}" fill="#fff" text-anchor="middle">2</text>
+ <circle cx="170" cy="262" r="17" fill="${f.stat[1]}" stroke="${f.edge}" stroke-width="3"/><text x="170" y="${s===2?267:269}" font-family="${f.nameF}" font-size="${big}" fill="#fff" text-anchor="middle">3</text>
+ </svg>`;
+}
+// hero badge: Pip Thunderboots (kid knight, giant helmet)
+function hero(s){
+ const f=frames[s],k=s===2?"#1a1030":s===6?"#0b3f73":s===3?"#3a2412":"#111",ol=(s===1||s===4)?`stroke="${k}" stroke-width="4"`:"";
+ if(s===2){const map=["...KKKKKK...","..KSSSSSSK..","..KSKKKKSK..","..KSKPPKSK..","..KSKPPKSK..","..KSSSSSSK..","...KRRRRK...","..KRRRRRRK..","..KRRRRRRK..","...KK..KK..."];
+  const pal={K:"#1a1030",S:"#c9d3e8",P:"#ffcf9e",R:"#e8404a"};let r="";map.forEach((row,y)=>[...row].forEach((c,x)=>{if(pal[c])r+=`<rect x="${10+x*6.6}" y="${12+y*7}" width="6.6" height="7" fill="${pal[c]}"/>`}));
+  return `<svg viewBox="0 0 100 110"><rect x="2" y="2" width="96" height="106" fill="#2a1d52" stroke="#ffd47a" stroke-width="3"/>${r}<text x="50" y="104" font-family="Press Start 2P" font-size="6" fill="#ffd47a" text-anchor="middle">PIP</text></svg>`;}
+ const helm=s===5?"#d8e2f5":s===6?"#0078bf":s===3?"#b9c3cc":"#cfd8e6",skin=s===6?"#ff9ccf":"#ffcf9e",red=s===6?"#ff48b0":"#e8404a";
+ const bm=s===6?'style="mix-blend-mode:multiply"':"";
+ return `<svg viewBox="0 0 100 110" role="img" aria-label="Pip Thunderboots hero badge">
+  <circle cx="50" cy="52" r="46" fill="${f.bar}" stroke="${f.edge}" stroke-width="${f.ew}"/>
+  <path d="M30 96 Q50 70 70 96Z" fill="${red}" ${ol} ${bm}/>
+  <path d="M18 58 Q18 14 50 14 Q82 14 82 58 Z" fill="${helm}" ${ol} ${bm}/>
+  <rect x="34" y="42" width="32" height="22" rx="6" fill="${skin}" ${ol} ${bm}/>
+  <rect x="38" y="40" width="24" height="6" fill="${helm}" ${bm}/>
+  <circle cx="44" cy="52" r="3" fill="${k}"/><circle cx="56" cy="52" r="3" fill="${k}"/><path d="M44 58 Q50 62 56 58" stroke="${k}" stroke-width="2.4" fill="none"/>
+  <path d="M50 14 Q60 2 70 8" stroke="${red}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="50" y="108" font-family="${f.nameF}" font-size="${s===4?14:12}" fill="${s===4?'#111':f.nameC}" text-anchor="middle">PIP</text></svg>`;
+}
+const g=document.getElementById('grid');
+g.innerHTML=styles.map(s=>`<article class="panel s${s.n}" id="p${s.n}">
+ <div class="stage"><div class="card">${card(s.n)}</div><div class="hero">${hero(s.n)}</div></div>
+ <div class="info"><h2>${s.n}. ${s.name}</h2><p>${s.feel}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+ <button type="button" data-n="${s.n}">This one</button></div></article>`).join('');
+let picked=null;try{picked=localStorage.getItem('lr-style')}catch(e){}
+function show(n){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p'+n));
+ const s=styles.find(x=>String(x.n)===String(n));if(s)document.getElementById('note').textContent=`You picked style ${s.n}: ${s.name}. Tell me "style ${s.n}" in chat.`;}
+if(picked)show(picked);
+g.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;show(b.dataset.n);try{localStorage.setItem('lr-style',b.dataset.n)}catch(e){}});
+}
+</script>
