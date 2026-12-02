@@ -213,6 +213,9 @@ function drawArt(ctx, id, w, h) {
   }
 }
 const artCache = {};
+// rendered card portraits (from the creature artist) replace the procedural art when present
+const portraitOK = {};
+for (const id of Object.keys(C)) { const im = new Image(); im.onload = () => { portraitOK[id] = true; artCache[id] = im.src; }; im.src = `assets/cards/${id}.png`; }
 function artURL(id) { if (artCache[id]) return artCache[id]; const cv = document.createElement("canvas"); cv.width = 192; cv.height = 128; drawArt(cv.getContext("2d"), id, 192, 128); return artCache[id] = cv.toDataURL(); }
 function standeeTexture(id) {
   const cv = document.createElement("canvas"); cv.width = 256; cv.height = 320; const x = cv.getContext("2d");
@@ -260,18 +263,44 @@ for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) {
 function setLandTile(s, i, realm) { const m = tiles[s][i].material[2]; m.map = landTexture(realm); m.needsUpdate = true; }
 function glowTile(s, i, on) { const m = tiles[s][i].material[2]; m.emissive = new THREE.Color(on ? 0x6a5000 : 0x000000); m.emissiveIntensity = on ? 1 : 0; }
 
-// ---- standees (creature figures) + buildings
+// ---- 3D creature/building models (from the creature artist); standees are the fallback
+const models = {};
+const glbLoader = new GLTFLoader();
+async function loadGLB(path) {
+  let buf;
+  try { const r = await fetch(path); if (!r.ok) throw 0; buf = await r.arrayBuffer(); }
+  catch (e) { const r = await fetch(path + ".b64.txt"); if (!r.ok) throw new Error("missing " + path); const bin = atob((await r.text()).trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); buf = u.buffer; }
+  return new Promise((res, rej) => glbLoader.parse(buf, "", res, rej));
+}
+for (const id of Object.keys(C)) if (C[id].type !== "spell") loadGLB(`assets/creatures/${id}.glb`).then(g => {
+  const m = g.scene; const box = new THREE.Box3().setFromObject(m); const h = box.max.y - box.min.y || 1;
+  m.userData.norm = (C[id].type === "building" ? .75 : Math.min(1.5, .9 + C[id].hp / 30)) / h;   // normalise height on the board
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
+  models[id] = m;
+}).catch(() => {});
+function makeModelFig(s, i, id, tmpl, isBuilding) {
+  const g = new THREE.Group(); const body = tmpl.clone(true); body.scale.setScalar(tmpl.userData.norm);
+  body.rotation.y = s === "me" ? Math.PI : 0;   // exported models face +Z: yours turn to face the enemy
+  g.add(body); g.userData.body = body; g.userData.model = true;
+  if (!isBuilding) { const base = new THREE.Mesh(new THREE.CylinderGeometry(.46, .52, .08, 28), new THREE.MeshStandardMaterial({ color: s === "me" ? 0x1f4a8a : 0x8a2a1f, roughness: .5, metalness: .3 })); base.position.y = .04; g.add(base); body.position.y = .08; }
+  return g;
+}
 const standGeo = new THREE.PlaneGeometry(1.05, 1.31);
 function makeStandee(s, i, id) {
+  if (models[id]) {
+    const g = makeModelFig(s, i, id, models[id], false);
+    g.position.set(LANE_X[i], .08, Z[s] + (s === "me" ? -.15 : .25)); scene.add(g); g.scale.setScalar(.01); tweenScale(g, 1, 260); return g;
+  }
   const g = new THREE.Group();
   const card = new THREE.Mesh(standGeo, new THREE.MeshStandardMaterial({ map: standeeTexture(id), side: THREE.DoubleSide, roughness: .7, transparent: true }));
   card.position.y = .72; card.castShadow = true; g.add(card);
   const base = new THREE.Mesh(new THREE.CylinderGeometry(.42, .48, .1, 28), new THREE.MeshStandardMaterial({ color: s === "me" ? 0x1f4a8a : 0x8a2a1f, roughness: .5, metalness: .3 }));
   base.position.y = .05; base.castShadow = true; g.add(base);
-  g.position.set(LANE_X[i], .08, Z[s] + (s === "me" ? -.15 : .25)); scene.add(g); g.userData.card = card; g.scale.setScalar(.01);
+  g.position.set(LANE_X[i], .08, Z[s] + (s === "me" ? -.15 : .25)); scene.add(g); g.userData.card = card; g.userData.body = card; g.scale.setScalar(.01);
   tweenScale(g, .82, 260); return g;
 }
 function makeBuilding(s, i, id) {
+  if (models[id]) { const g = makeModelFig(s, i, id, models[id], true); g.position.set(LANE_X[i] + .5, .08, Z[s] + (s === "me" ? -.8 : -.75)); scene.add(g); return g; }
   const col = new THREE.Color(REALM[C[id].realm].col);
   const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: col.clone().multiplyScalar(.6), roughness: .8 });
   const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .45, .4), m); b.position.y = .26; g.add(b);
@@ -311,16 +340,18 @@ async function fetchModel() {
   async function grab(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); const rd = r.body.getReader(); const ch = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; $("pct").textContent = (n / 1e6).toFixed(1) + " MB"; } const out = new Uint8Array(n); let o = 0; for (const c of ch) { out.set(c, o); o += c.length; } return out; }
   try { return (await grab("reaper.glb")).buffer; } catch (e) { const txt = new TextDecoder().decode(await grab("reaper.glb.b64.txt")); const bin = atob(txt.trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
 }
-function setupHeroes(gltf) {
+function setupHeroes(gltf, wraith) {
   for (const side of ["cpu", "me"]) {
-    const root = side === "cpu" ? gltf.scene : SkeletonUtils.clone(gltf.scene);
-    if (side === "cpu") root.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (o.material.emissive && o.material.emissive.getHSL({}).l > .05) o.material.emissive.setHex(0xff4a2a); o.material.color.lerp(new THREE.Color(0x5a1f18), .25); } });
+    const src = side === "cpu" && wraith ? wraith : gltf;
+    const root = side === "cpu" ? (wraith ? wraith.scene : gltf.scene) : SkeletonUtils.clone(gltf.scene);
+    if (side === "cpu" && !wraith) root.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (o.material.emissive && o.material.emissive.getHSL({}).l > .05) o.material.emissive.setHex(0xff4a2a); o.material.color.lerp(new THREE.Color(0x5a1f18), .25); } });
     root.traverse(o => { if (o.isMesh) o.castShadow = true; });
     if (side === "cpu") { root.position.set(0, -.95, -4.0); root.scale.setScalar(1.75); root.rotation.y = 0; }
     else { root.position.set(-5.0, -.95, 1.2); root.scale.setScalar(1.45); root.rotation.y = Math.PI * .62; }
     scene.add(root);
     const mixer = new THREE.AnimationMixer(root), actions = {};
-    gltf.animations.forEach(c => actions[c.name] = mixer.clipAction(c));
+    src.animations.forEach(c => actions[c.name] = mixer.clipAction(c));
+    for (const n of ["Idle", "Attack", "Hit", "Death"]) if (!actions[n]) actions[n] = actions.Idle || mixer.clipAction(new THREE.AnimationClip(n, 1, []));
     actions.Death.setLoop(THREE.LoopOnce); actions.Death.clampWhenFinished = true;
     ["Attack", "Hit"].forEach(n => actions[n].setLoop(THREE.LoopOnce));
     actions.Idle.play();
@@ -340,7 +371,10 @@ renderer.setAnimationLoop(() => {
   for (const s in heroes) heroes[s].mixer.update(dt);
   cam.position.copy(camState.pos); cam.lookAt(camState.look);
   if (spinner.userData.spin) spinner.rotation.y += spinner.userData.spin * dt;
-  for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach(L => { if (L.fig) { const c = L.fig.userData.card; c.rotation.y = Math.atan2(cam.position.x - L.fig.position.x, cam.position.z - L.fig.position.z) * (s === "cpu" ? 1 : 1); } });
+  const tt = clock.elapsedTime;
+  for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach((L, i) => { if (!L.fig) return; const f = L.fig;
+    if (f.userData.model) { const b = f.userData.body; b.position.y = .08 + Math.abs(Math.sin(tt * 2.2 + i * 1.3)) * .05; b.scale.y = b.scale.x * (1 + Math.sin(tt * 4.4 + i) * .02); }   // idle bob
+    else { f.userData.card.rotation.y = Math.atan2(cam.position.x - f.position.x, cam.position.z - f.position.z); } });
   updateAuras(clock.elapsedTime);
   renderer.render(scene, cam);
   placeLabels();
@@ -365,7 +399,7 @@ function placeUnit(s, i, id) {
   const u = mkUnit(id, i); L.unit = u; if (L.bld && C[L.bld].hpBonus) { u.hp += C[L.bld].hpBonus; u.maxHp += C[L.bld].hpBonus; }
   if (C[id].onPlay) C[id].onPlay(u, s); L.fig = makeStandee(s, i, id);
 }
-function removeFig(L) { const f = L.fig; L.fig = null; if (!f) return; const t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / 400); f.position.y = .08 - k * .9; f.userData.card.material.opacity = 1 - k; if (k < 1) requestAnimationFrame(step); else scene.remove(f); }; step(); }
+function removeFig(L) { const f = L.fig; L.fig = null; if (!f) return; const t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / 450); f.position.y = .08 - k * .9; f.rotation.z = k * .6; if (f.userData.card) f.userData.card.material.opacity = 1 - k; if (k < 1) requestAnimationFrame(step); else scene.remove(f); }; step(); }
 function floatText(world, txt, col) { const p = world.clone().project(cam); const d = document.createElement("div"); d.className = "dmg"; d.textContent = txt; d.style.color = col; d.style.left = ((p.x + 1) / 2 * innerWidth) + "px"; d.style.top = ((1 - p.y) / 2 * innerHeight) + "px"; $("hud").appendChild(d); setTimeout(() => d.remove(), 1100); }
 function damage(s, i, n, by, killer) { const u = unitAt(s, i); if (!u || n <= 0) return; u.hp -= n; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + n, "#ff8a6a"); if (u.hp <= 0) kill(s, i, by, killer); }
 function kill(s, i, by, killer) {
@@ -533,7 +567,7 @@ function playCard(s, hi, lane, target) {
   else { P.discard.push(id); c.fn(s, target); floatText(new THREE.Vector3(target != null && typeof target === "object" ? LANE_X[target.lane] : LANE_X[target ?? 1], 1.8, 0), c.name, REALM[c.realm].col); }
   return true;
 }
-function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; f.fn(u, s); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); if (u.fig) { const c = u.fig.userData.card; c.position.y = 1.0; setTimeout(() => c.position.y = .72, 180); } }
+function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; f.fn(u, s); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
 function heroPower(s) {
   const P = G[s]; if (P.charge > 0) return false;
   if (s === "me") { const t = G.cpu.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a))[0]; if (!t) return false; heroAnim("me", "Attack"); const ln = t.lane; damage("cpu", ln, 4, "me"); if (!unitAt("cpu", ln)) { G.me.hp = Math.min(30, G.me.hp + 4); floatText(new THREE.Vector3(-3.4, 2.4, 3.2), "+4", "#7fe0a6"); } banner("Soul Harvest!", 800); }
@@ -608,7 +642,14 @@ function placeLabels() {
 
 // ===================================================================================== INPUT: drag or tap cards onto lanes
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
-function tileAt(x, y) { mouse.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects([...tiles.me, ...tiles.cpu, ...[...G.me.lanes, ...G.cpu.lanes].filter(L => L.fig).map(L => L.fig.userData.card)], false)[0]; if (!hit) return null; if (hit.object.userData.side) return hit.object.userData; for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) if (G[s].lanes[i].fig && G[s].lanes[i].fig.userData.card === hit.object) return { side: s, lane: i }; return null; }
+function tileAt(x, y) {
+  mouse.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(mouse, cam);
+  const figs = []; for (const s of ["me", "cpu"]) G[s].lanes.forEach((L, i) => { if (L.fig) figs.push({ s, i, o: L.fig }); });
+  const hit = ray.intersectObjects([...tiles.me, ...tiles.cpu, ...figs.map(f => f.o)], true)[0]; if (!hit) return null;
+  if (hit.object.userData.side) return hit.object.userData;
+  for (const f of figs) { let o = hit.object; while (o) { if (o === f.o) return { side: f.s, lane: f.i }; o = o.parent; } }
+  return null;
+}
 function tryDrop(hi, tl) {
   if (!tl) return false; const id = G.me.hand[hi];
   if (phase === "lands") { if (tl.side !== "me" || G.me.lanes[tl.lane].land) return false; G.me.lanes[tl.lane].land = id; setLandTile("me", tl.lane, id); G.me.hand.splice(hi, 1); sel = null; hud(); if (!G.me.hand.length) landsPlaced(); return true; }
@@ -649,7 +690,8 @@ $("again").onclick = () => newGame();
 $("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const n = 20 + rnd(60); coins += n; ch.classList.add("open"); ch.textContent = "+" + n + " coins"; hud(); });
 
 // ===================================================================================== BOOT
-fetchModel().then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej))).then(gltf => { setupHeroes(gltf); })
+Promise.all([fetchModel().then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej))), loadGLB("ember_wraith.glb").catch(() => null)])
+  .then(([gltf, wraith]) => { setupHeroes(gltf, wraith); })
   .catch(err => console.warn("model:", err.message))
   .finally(() => { $("loading").remove(); newGame(); });
 window.__lr = { get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle };
