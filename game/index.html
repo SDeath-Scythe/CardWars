@@ -474,7 +474,7 @@ function setupHeroes(gltf, wraith) {
     const root = side === "cpu" ? (wraith ? wraith.scene : gltf.scene) : SkeletonUtils.clone(gltf.scene);
     if (side === "cpu" && !wraith) root.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (o.material.emissive && o.material.emissive.getHSL({}).l > .05) o.material.emissive.setHex(0xff4a2a); o.material.color.lerp(new THREE.Color(0x5a1f18), .25); } });
     root.traverse(o => { if (o.isMesh) o.castShadow = true; });
-    if (side === "cpu") { root.position.set(0, -.95, -4.0); root.scale.setScalar(1.75); root.rotation.y = 0; }
+    if (side === "cpu") { root.position.set(0, -.95, -4.0); root.scale.setScalar(wraith ? 1.6 : 1.75); root.rotation.y = 0; }
     else { root.position.set(-5.0, -.95, 1.2); root.scale.setScalar(1.45); root.rotation.y = Math.PI * .62; }
     scene.add(root);
     const mixer = new THREE.AnimationMixer(root), actions = {};

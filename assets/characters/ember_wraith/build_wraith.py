@@ -415,7 +415,7 @@ torso = union("SM_Wraith_Torso", [
     ("ell", (0, -0.01, 1.30), (0.16, 0.12, 0.12)),            # ribcage
     ("ell", (0, 0.0, 1.17), (0.125, 0.1, 0.1)),               # waist
     ("ell", (0, 0.1, 1.38), (0.05, 0.05, 0.18)),              # spine ridge
-], M["obsidian"], voxel=0.0075, smooth=6)
+], M["obsidian"], voxel=0.0095, smooth=6)
 # burning heart: a jagged hole in the sternum with a molten core inside
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.062, location=(0, -0.165, 1.43))
 c = active(); c.scale = (1.0, 0.9, 1.25); carve(torso, c)
@@ -446,7 +446,7 @@ for k in range(12):
 # neck: sinewy charcoal column
 union("SM_Wraith_Neck", [("cap", (0, -0.02, 1.56), (0, -0.08, 1.72), 0.05, 0.04),
                          ("cap", (0.03, -0.03, 1.57), (0.015, -0.07, 1.7), 0.022, 0.018),
-                         ("cap", (-0.03, -0.03, 1.57), (-0.015, -0.07, 1.7), 0.022, 0.018)], M["charcoal"], voxel=0.005, smooth=4)
+                         ("cap", (-0.03, -0.03, 1.57), (-0.015, -0.07, 1.7), 0.022, 0.018)], M["charcoal"], voxel=0.0075, smooth=4)
 
 # ================================================================ HEAD: hollow face plate, ember eyes, flame crown
 helm = union("SM_Wraith_Helm", [
@@ -456,7 +456,7 @@ helm = union("SM_Wraith_Helm", [
     ("ell", H + V((0.07, -0.05, -0.06)), (0.028, 0.05, 0.075), (0.0, -0.25, 0)),   # cheek blades
     ("ell", H + V((-0.07, -0.05, -0.06)), (0.028, 0.05, 0.075), (0.0, 0.25, 0)),
     ("ell", H + V((0, -0.11, 0.005)), (0.012, 0.02, 0.05)),       # nose ridge
-], M["obsidian"], voxel=0.0042, smooth=5)
+], M["obsidian"], voxel=0.0056, smooth=5)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=0.068, location=H + V((0, -0.128, -0.035)))
 c = active(); c.scale = (1.0, 0.82, 1.3); carve(helm, c)   # the hollow face
 veins(helm, scale=8, w_hot=0.012, w=0.034, inset=0.002, seed=4)
@@ -479,7 +479,7 @@ jaw = union("SM_Wraith_Jaw", [
     ("ell", H + V((0, -0.095, -0.145)), (0.02, 0.02, 0.02)),
     ("ell", H + V((0.052, -0.04, -0.11)), (0.018, 0.045, 0.028), (0.3, 0, 0)),
     ("ell", H + V((-0.052, -0.04, -0.11)), (0.018, 0.045, 0.028), (0.3, 0, 0)),
-], M["obsidian"], voxel=0.0035, smooth=4)
+], M["obsidian"], voxel=0.005, smooth=4)
 for k, x in enumerate((-0.036, -0.013, 0.013, 0.036)):
     horn("SM_Wraith_JawFang", H + V((x, -0.092 + abs(x) * 0.5, -0.115)), H + V((x * 0.9, -0.098 + abs(x) * 0.5, -0.08 + 0.008 * (k % 2))),
          0.0085, M["obsidian_trim"], n_seg=5, n_around=6)
@@ -493,7 +493,7 @@ for k, (deg, L, lean) in enumerate(CROWN):
     a = math.radians(deg)
     out = V((math.cos(a), math.sin(a) * 1.08, 0))
     base = CROWN_C + out * 0.1 + V((0, 0, -0.005))
-    tip = base + (out * lean + V((0, 0.08, 1))).normalized() * L
+    tip = base + (out * lean + V((0, 0.08, 1))).normalized() * L * 0.85
     horn(f"SM_Wraith_CrownSpike{k}", base, tip, 0.024 + 0.025 * L, M["obsidian"], bend=out * 0.025 + V((0, 0.02, 0)),
          wave=0.9, wave_freq=1.0, phase=k, flat=0.55, n_seg=10, n_around=10, power=1.1, tip_mat=M["ember_hot"], tip_from=0.62)
 for k in range(6):  # small flame tongues licking up between the spikes
@@ -518,7 +518,7 @@ for sx, side in ((1, "L"), (-1, "R")):
         ("ell", (0.44 * sx, 0.0, 1.55), (0.145, 0.145, 0.07), (0, 0.6 * sx, 0)),
         ("ell", (0.48 * sx, 0.0, 1.47), (0.11, 0.125, 0.055), (0, 0.85 * sx, 0)),
         ("ell", (0.35 * sx, 0.0, 1.71), (0.1, 0.035, 0.04), (0, 0.3 * sx, 0)),   # crest
-    ], M["obsidian"], voxel=0.0065, smooth=5)
+    ], M["obsidian"], voxel=0.0088, smooth=5)
     veins(p, scale=6.0, w_hot=0.016, w=0.045, seed=7 + sx)
     for k, (dy, ang, L) in enumerate(((-0.08, 0.55, 0.24), (0.0, 0.35, 0.36), (0.08, 0.6, 0.26), (0.0, 0.9, 0.18))):
         base = V((0.4 * sx + (0.06 * sx if k == 3 else 0), dy, 1.69 - (0.06 if k == 3 else 0)))
@@ -538,13 +538,13 @@ for side, sh, el, wr in (("R", R_SH, R_EL, R_WR), ("L", L_SH, L_EL, L_WR)):
     d_up = (el - sh).normalized(); d_fo = (wr - el).normalized()
     union(f"SM_Wraith_UpperArm_{side}", [("cap", sh, el, 0.05, 0.034),
                                          ("cap", sh.lerp(el, 0.1) + V((0, -0.025, 0)), el.lerp(sh, 0.15) + V((0, -0.02, 0)), 0.03, 0.02)],
-          M["charcoal"], voxel=0.005, smooth=4)
+          M["charcoal"], voxel=0.0075, smooth=4)
     horn(f"SM_Wraith_ElbowSpike_{side}", el, el + (d_up * 0.6 - d_fo * 0.4 + V((0.3 * sx, 0.5, 0))).normalized() * 0.15, 0.03,
          M["obsidian"], bend=(0, 0.02, -0.02), n_seg=8, tip_mat=M["ember"], tip_from=0.75)
     sphere(el, 0.042, (1, 1, 1), M["obsidian_trim"], f"SM_Wraith_Elbow_{side}", sub=1)
     g = union(f"SM_Wraith_Gauntlet_{side}", [("cap", el.lerp(wr, 0.18), wr, 0.05, 0.043),
                                               ("elld", el.lerp(wr, 0.8), (0.068, 0.064, 0.06), d_fo),
-                                              ("elld", el.lerp(wr, 0.45), (0.058, 0.056, 0.09), d_fo)], M["obsidian"], voxel=0.0045, smooth=4)
+                                              ("elld", el.lerp(wr, 0.45), (0.058, 0.056, 0.09), d_fo)], M["obsidian"], voxel=0.0062, smooth=4)
     veins(g, scale=9, w_hot=0.018, w=0.05, inset=0.0025, seed=13 + sx)
     perp = d_fo.cross(V((0, 0, 1))).normalized() * sx
     for k in range(3):  # cuff spikes sweeping back toward the elbow
@@ -1185,7 +1185,7 @@ cam = bpy.data.objects.new("CAM_Wraith_Hero", cam_d); ENV.objects.link(cam); sce
 c = cam.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 shots = {
     "hero": ((-2.5, -5.6, 1.35), (-0.2, 0, 1.15), 50),
-    "pose": ((-3.1, -6.9, 1.55), (-0.2, 0, 1.35), 50),      # wider: room for the raised glaive
+    "pose": ((-3.4, -7.6, 1.7), (-0.25, 0, 1.55), 50),      # wider: room for the raised glaive
     "front": ((0, -5.6, 1.2), (0, 0, 1.15), 50),
     "side": ((-5.6, 0, 1.2), (0, 0, 1.15), 50),
     "back": ((1.5, 5.2, 1.4), (0, 0, 1.15), 50),
