@@ -22,6 +22,26 @@ These notes are kept up to date with each improvement loop. The loop is: play se
 - The Cinder Tyrant deck was retuned: fewer free hero hits, more bodies, and one heal.
 - New: a battle log, so it's clear what happened during the CPU's turn.
 
+## Loop 2 findings (35 HP heroes, new realms)
+
+| Duel | Deck vs opponent | Result | Notes |
+|---|---|---|---|
+| 1 | Harvest & Frost vs Fizzwater Shade | Won turn 5 (19/35 left) | Warm-up feels right |
+| 2 | Ash & Fizz vs Cinder Tyrant | Lost turn 7, CPU on 6 | Close, swingy: good |
+| 3 | Gloom & Stone vs Gloom Warden | Lost turn 7, CPU on 17 | Warden's healing too strong |
+| 4 | Harvest & Frost vs Ember Wraith (boss) | **Won easily (29/35 left)** | Boss deck split over 4 realms, half its hand unplayable |
+| 5 | Ash & Fizz vs Fizzwater Shade | Test stalled | BATTLE confirm timed out between the bot's presses on the slow renderer |
+
+**Changes made:**
+- **Boss:** now plays only Cinder and Gloom (all of its cards are playable), with 40 HP, +1 magic every turn and 3 starting Momentum.
+- **Gloom Warden:** 32 HP and one shrine fewer.
+- **BATTLE confirm:** now lasts 5 s; the test bot confirms it.
+- **New this loop:**
+  - a deck builder, a VS splash, enemy colour themes per opponent and a quest path that unlocks in order
+  - synthesized sound effects and ambient music
+  - a smarter, board-aware CPU stance choice
+  - first-duel coaching tips
+
 ## The original vs Lane Rumble
 
 | Area | Original app (2014) | Lane Rumble now | Verdict |
@@ -43,9 +63,14 @@ These notes are kept up to date with each improvement loop. The loop is: play se
 | Landscapes | 6 (Corn, Blue Plains, Sandy, Swamp, Nice, Rainbow) | 7 original realms (Gourdlands, Snowcone, Fizzmarsh, Grumblestone, Cinder Wastes, Gloomwood, Prism) | ✅ more |
 
 ## Next-loop backlog
-- A deck builder: pick 20 cards from your collection, with chests unlocking cards.
-- A quest map instead of a list, and a boss intro card before each duel.
-- Opponent hero variety: tint or retheme the enemy hero per opponent.
-- Sound effects and music.
-- CPU AI: smarter use of stances and floops by board state.
-- A one-time first-duel tutorial with arrows.
+- ✅ Deck builder. Next step: chests unlock new cards (a collection).
+- ✅ Quest path that unlocks in order, plus a VS splash.
+- ✅ Opponent colour themes. Next step: unique hero models per opponent.
+- ✅ Synthesized sound effects and ambient music.
+- ✅ Board-aware CPU stances. Next step: smarter floop timing and replacements.
+- ✅ First-duel coaching tips.
+- New:
+  - card rarity and chest unlocks
+  - daily challenge (seeded deck)
+  - a "ghost" PvP mode against your saved decks
+  - creature attack animations: hop, slash VFX
