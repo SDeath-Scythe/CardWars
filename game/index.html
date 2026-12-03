@@ -20,7 +20,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .port{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;min-width:220px}
 .port.me{left:max(10px,env(safe-area-inset-left,0px))}.port.cpu{right:max(10px,env(safe-area-inset-right,0px));flex-direction:row-reverse;padding:8px 8px 8px 12px}
 .face{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:400 30px/1 "Pirata One",serif;position:relative;cursor:pointer;border:2px solid transparent}
-.me .face{background:radial-gradient(#1e3d73,#0c1830);color:#9fd2ff}.cpu .face{background:radial-gradient(#6b1f17,#2a0c09);color:#ffb09f;cursor:default}
+.me .face{background:radial-gradient(#1e3d73,#0c1830);color:#9fd2ff}.cpu .face{background:radial-gradient(#6b1f17,#2a0c09);color:#ffb09f;cursor:help}
 .face.ready{border-color:var(--gold);box-shadow:0 0 14px rgba(255,209,102,.7);animation:pulse 1s infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 22px rgba(255,209,102,1)}}
 .pinfo{display:flex;flex-direction:column;gap:3px;flex:1}
@@ -105,6 +105,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .chest.card-drop{width:92px;height:auto;padding:4px;display:flex;flex-direction:column;gap:3px;font-size:10px;line-height:1.2;animation:pop .45s ease-out}.chest.card-drop img{width:100%;height:58px;object-fit:cover;border-radius:6px}
 .chest.card-drop.rare{border-color:#4fa8ff;box-shadow:0 0 14px #4fa8ff}.chest.card-drop.epic{border-color:#c77dff;box-shadow:0 0 18px #c77dff}
 @keyframes pop{0%{transform:scale(.4) rotate(-8deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.daily{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#3a2a0c,#16303a);border:2px solid #e7b866;border-radius:14px;padding:10px 14px;margin:6px 0 4px}.daily .dt{font:400 24px/1 "Pirata One",serif;color:#ffd77a}.daily .db{font-size:13px;color:#d9e6ea;margin-top:3px}.daily .btn{flex:0 0 auto;font-size:13px;padding:8px 12px;background:#e7b866;color:#2a1a05;border-color:#ffe2a3}
+body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibility:hidden}
 .chest.open{background:#1f3a44;border-color:#4a7d8c;cursor:default;font-size:12px}
 .loading{position:fixed;inset:0;display:grid;place-items:center;background:#071014;font:400 30px/1 "Pirata One",serif;z-index:11}
 [hidden]{display:none!important}
@@ -229,6 +231,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 </div></div>
 <div class="start" id="start" hidden><div class="in">
   <h1>Lane Rumble</h1><div class="sub">Pick your deck, pick your rival, rumble.</div>
+  <div class="daily" id="pDaily"></div>
   <h3>Your deck</h3><div class="picks" id="pDecks"></div>
   <h3>Opponent</h3><div class="picks" id="pOpps"></div>
   <div class="howto"><b>How to play:</b> place your 4 lands, then each turn drag creatures onto lanes that match their land (Prism goes anywhere). Magic grows every turn. Press <b>BATTLE!</b> and each creature attacks the lane opposite, or the enemy hero if it's empty. In every clash you both secretly pick a stance (<b>Strike / Smash / Feint</b> vs <b>Guard / Dodge / Brace</b>). Winning clashes and kills builds <b>Momentum</b>: spend it to read their stance, pump damage, switch your pick, or HYPE your whole board. Bring the enemy hero to 0.</div>
@@ -947,13 +950,13 @@ async function battle(s) {
 }
 function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; startTurn(foe(s)); }
 function endGame(winner) {
-  if (G.over) return; G.over = true; document.querySelectorAll("#ovStats,.unlock").forEach(e => e.remove()); phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
+  if (G.over) return; G.over = true; G.dailyPrize = null; if (winner === "me" && OPP.id === "daily" && !dailyDone()) { keep("lr_daily", dayKey()); const locked = Object.keys(C).filter(id => !isOwned(id)); if (locked.length) { const id = locked[rnd(locked.length)]; unlockCard(id); G.dailyPrize = `Daily prize: ${C[id].name} (${rarityOf(id)}) added to your collection!`; } else { addCoins(150); G.dailyPrize = "Daily prize: 150 coins!"; } } document.querySelectorAll("#ovStats,.unlock").forEach(e => e.remove()); phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
   setTimeout(async () => {
     await banner("K.O.!", 1200);
     (winner === "me" ? snd.win : snd.lose)(); $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} is beaten in ${G.me.turn} turns. Tap your chests: they can hold new cards for the deck builder.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
     $("loot").innerHTML = winner === "me" ? Array.from({ length: G.me.chests + 1 }, (_, k) => `<div class="chest" data-k="${k}">${k === G.me.chests ? "Win" : "Chest"}</div>`).join("") : "";
-    const S = G.stats, nextO = OPPONENTS[OPPONENTS.indexOf(OPP) + 1], fresh = winner === "me" && nextO && loadWins()[OPP.id] === 1;
-    $("loot").insertAdjacentHTML("beforebegin", `<div class="stats" id="ovStats"><div><b>${S.dealt}</b>damage dealt</div><div><b>${S.taken}</b>damage taken</div><div><b>${S.kills}</b>creatures destroyed</div><div><b>${S.won}/${S.clashes}</b>clashes won</div><div><b>${S.big}</b>biggest hit</div><div><b>${S.crits}</b>criticals</div></div>${fresh ? `<div class="unlock">🔓 New duel unlocked: <b>${nextO.name}</b></div>` : ""}`);
+    const S = G.stats, nextO = OPPONENTS[OPPONENTS.indexOf(OPP) + 1], fresh = winner === "me" && OPP.id !== "daily" && nextO && loadWins()[OPP.id] === 1;
+    $("loot").insertAdjacentHTML("beforebegin", `<div class="stats" id="ovStats"><div><b>${S.dealt}</b>damage dealt</div><div><b>${S.taken}</b>damage taken</div><div><b>${S.kills}</b>creatures destroyed</div><div><b>${S.won}/${S.clashes}</b>clashes won</div><div><b>${S.big}</b>biggest hit</div><div><b>${S.crits}</b>criticals</div></div>${fresh ? `<div class="unlock">🔓 New duel unlocked: <b>${nextO.name}</b></div>` : ""}${G.dailyPrize ? `<div class="unlock">☀ ${G.dailyPrize}</div>` : ""}`);
     $("over").hidden = false;
   }, 1500);
 }
@@ -1116,7 +1119,8 @@ $("btnBattle").onclick = () => {
   if (phase !== "play") return; const b = $("btnBattle");
   if (!b.classList.contains("confirm") && G.me.magic > 0 && canStillAct()) { b.classList.add("confirm"); b.textContent = `${G.me.magic} magic left. Battle?`; clearTimeout(confirmT); confirmT = setTimeout(() => { b.classList.remove("confirm"); b.textContent = "BATTLE!"; }, 5000); return; }
   b.classList.remove("confirm"); b.textContent = "BATTLE!"; sel = null; battle("me"); };
-$("myFace").onclick = () => { if (phase === "play" && heroPower("me")) hud(); };
+$("myFace").onclick = () => { if (phase === "play" && G.me.charge === 0) { if (heroPower("me")) hud(); else hint("Soul Harvest needs an enemy creature to hit."); } else if (G) hint(`Soul Harvest: 4 damage to the strongest enemy creature; if it dies, heal 4. ${G.me.charge > 0 ? `Ready in ${G.me.charge} turn${G.me.charge > 1 ? "s" : ""}.` : ""}`); };
+document.querySelector(".port.cpu .face").onclick = () => { if (!G) return; const pw = oppPower(); hint(`${OPP.name}: ${pw.name}. ${pw.text}. ${G.cpu.charge > 0 ? `Ready in ${G.cpu.charge} turn${G.cpu.charge > 1 ? "s" : ""}.` : "Ready now!"}`); };
 $("btnHype").onclick = () => { if (phase !== "play" || G.me.momentum < 10) return; G.me.momentum -= 10; G.me.hype = true; G.me.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); heroAnim("me", "Attack"); banner("HYPE!", 800); hud(); };
 $("gear").onclick = () => { $("menu").hidden = !$("menu").hidden; };
 $("optClassic").onchange = e => { opts.classic = e.target.checked; };
@@ -1134,7 +1138,18 @@ $("toMenu").onclick = () => { $("over").hidden = true; openStart(); };
 function loadWins() { try { return JSON.parse(localStorage.getItem("lr_wins") || "{}"); } catch (e) { return {}; } }
 function saveWin(id) { try { const w = loadWins(); w[id] = (w[id] || 0) + 1; localStorage.setItem("lr_wins", JSON.stringify(w)); } catch (e) {} }
 const landSrc = (k) => landImg[k] ? landImg[k].src : artURL(k);
+// ---- Daily Duel: the date picks a deck for you and a tougher opponent; first win each day pays out
+const dayKey = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+function seeded(n) { let a = n >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function dailySetup() {
+  const r = seeded(dayKey()), pool = [...PLAYER_DECKS, ...OPPONENTS.map(o => ({ id: "d_" + o.id, name: o.name + "'s deck", lands: o.lands, cards: o.cards }))];
+  const deck = pool[Math.floor(r() * pool.length)]; const opps = OPPONENTS.filter(o => o.stars < 3 && "d_" + o.id !== deck.id); const o = opps[Math.floor(r() * opps.length)];
+  return { deck: { ...deck, id: "daily", blurb: "Today's deck." }, opp: { ...o, id: "daily", hp: o.hp + 4, blurb: o.blurb } };
+}
+const dailyDone = () => store("lr_daily", 0) === dayKey();
 function openStart() {
+  if (OPP.id === "daily") OPP = OPPONENTS[0]; if (MY_DECK.id === "daily") MY_DECK = PLAYER_DECKS[0];
+  { const D = dailySetup(); $("pDaily").innerHTML = `<div><div class="dt">☀ Daily Duel</div><div class="db">Play <b>${D.deck.name}</b> against <b>${D.opp.name}</b> (+4 health). ${dailyDone() ? "✓ Beaten today. New duel tomorrow." : "First win today: a new card or 150 coins."}</div></div><button class="btn" id="dailyGo">${dailyDone() ? "Play again" : "Play today's duel"}</button>`; }
   const wins = loadWins();
   const cd = customDeck(); const decks = cd ? [...PLAYER_DECKS, cd] : PLAYER_DECKS; if (MY_DECK.id === "custom" && cd) MY_DECK = cd;
   $("pDecks").innerHTML = decks.map(d => `<button class="pick ${d === MY_DECK ? "on" : ""}" data-d="${d.id}"><div class="t">${d.name}</div><div class="lands">${d.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${d.blurb}</div></button>`).join("") + `<button class="pick" id="openB"><div class="t">${cd ? "Edit My Deck" : "+ Build a deck"}</div><div class="b">Choose 2 realms and 20 cards from all ${Object.keys(C).length} cards.</div></button>`;
@@ -1173,6 +1188,7 @@ $("bAuto").onclick = () => { if (B.realms.length < 2) return; const pool = shuff
 $("bCancel").onclick = () => { $("builder").hidden = true; };
 $("bSave").onclick = () => { if (bCount() !== 20) return; const cards = Object.entries(B.cards).flatMap(([id, n]) => Array(n).fill(id)); try { localStorage.setItem("lr_deck", JSON.stringify({ realms: B.realms, cards })); } catch (e) {} MY_DECK = customDeck() || MY_DECK; $("builder").hidden = true; openStart(); };
 $("goBtn").onclick = () => { $("start").hidden = true; newGame(); };
+$("pDaily").onclick = e => { if (!e.target.closest("#dailyGo")) return; const D = dailySetup(); MY_DECK = D.deck; OPP = D.opp; $("start").hidden = true; newGame(); };
 $("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const r = rollChest(); ch.classList.add("open"); snd.heal();
   if (r.id) { ch.classList.add("card-drop", rarityOf(r.id)); ch.innerHTML = `<img src="${artURL(r.id)}" alt=""><span>${rarityOf(r.id).toUpperCase()}<br>${C[r.id].name}</span>`; } else ch.textContent = "+" + r.n + " coins"; hud(); });
 
