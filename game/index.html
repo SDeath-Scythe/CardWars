@@ -1241,7 +1241,10 @@ function wireCodeBox(code) {
   $("lbCopy").onclick = async () => { try { await navigator.clipboard.writeText(code); } catch (e) { $("lbOut").select(); try { document.execCommand("copy"); } catch (x) {} } $("lbCopy").textContent = "Copied!"; };
   if ($("lbShare")) $("lbShare").onclick = () => navigator.share({ text: code }).catch(() => {});
 }
-async function rtcHost(again) {
+const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error("timed out")), ms))]);
+function rtcBlocked(e) { console.warn("rtc:", e); lobby("Direct link blocked", `This browser wouldn't open a direct connection here (${(e && (e.name !== "Error" ? e.name + ": " : "") + (e && e.message || e)) || "unknown error"}). claude.ai pages limit direct connections, so invite codes may not work on this link. Pass & Play works everywhere.`); }
+async function rtcHost(again) { try { await withTimeout(rtcHostInner(again), 12000); } catch (e) { rtcBlocked(e); } }
+async function rtcHostInner(again) {
   if (!again) { netLeave(); NET = netNew("", "host"); NET.via = "rtc"; }
   lobby(again ? "Reconnect" : "Invite a friend", "Making your invite…");
   const pc = new RTCPeerConnection({ iceServers: ICE }), dc = pc.createDataChannel("lr", { ordered: true }), r = rtcAdapter(pc, dc); r.pc = pc; netAttach(r);
@@ -1254,7 +1257,7 @@ async function rtcHost(again) {
 function rtcGuestUI(again) {
   if (!again) { netLeave(); NET = netNew("", "guest"); NET.via = "rtc"; netSend({ k: "hello", deck: deckWire(MY_DECK) }); }
   lobby(again ? "Connection lost: relink" : "Join a friend", again ? "Ask your friend for a new invite code and paste it here. The duel carries on where it was." : "Paste the invite code your friend sent you.", `<textarea id="lbIn" placeholder="Paste invite code here"></textarea><div class="row"><button class="go" id="lbGo" style="margin:0;font-size:22px;padding:6px 22px">Make my reply</button></div>`);
-  $("lbGo").onclick = () => rtcAnswer($("lbIn").value).catch(e => { $("lbP").textContent = "That invite didn't work: " + (e.message || "check you copied all of it"); });
+  $("lbGo").onclick = () => withTimeout(rtcAnswer($("lbIn").value), 12000).catch(e => { if (/Lane Rumble code|Broken code|reply code/.test(e.message)) $("lbP").textContent = "That invite didn't work: " + e.message; else rtcBlocked(e); });
 }
 async function rtcAnswer(text) {
   const offer = await unpackSdp(text); if (offer.type !== "offer") throw new Error("that's a reply code, not an invite");
