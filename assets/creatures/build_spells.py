@@ -69,20 +69,21 @@ def build_lash():
     # S-curve spine of vertebrae cracking up and to the right
     def curve(t):
         return V((-0.32 + 0.95 * t, -0.03 * math.sin(t * 6), 0.32 + 0.55 * math.sin(t * math.pi * 0.9) + 0.18 * math.sin(t * 9) * t))
-    n = 16
+    n = 13
     pts = [curve(k / (n - 1)) for k in range(n)]
     for k in range(n):
         t = k / (n - 1)
         p = pts[k]
         d = (pts[min(k + 1, n - 1)] - pts[max(k - 1, 0)]).normalized()
-        s = 1.0 - 0.6 * t
-        cyl(p - d * 0.028 * s, p + d * 0.028 * s, 0.035 * s, "bone", verts=8, shade="smooth")
+        s = 1.6 - 0.9 * t
+        ell(p, (0.04 * s, 0.04 * s, 0.04 * s), "glow", segs=8, rings=5) if k % 3 == 1 else None
+        cyl(p - d * 0.03 * s, p + d * 0.03 * s, 0.036 * s, "bone", verts=8, shade="smooth")
         side = d.cross(V((0, -1, 0))).normalized()
         up = side.cross(d).normalized()
         cone(p + up * 0.02 * s, p + up * 0.075 * s - d * 0.02 * s, 0.016 * s, "bone", verts=4, shade="flat")
         for sg in (-1, 1):
             cone(p, p + (V((0, sg, 0)) * 0.06 + side * 0.01) * s, 0.012 * s, "bone", verts=4, shade="flat")
-    tube(pts, 0.012, "glow", sides=5)
+    tube(pts, 0.016, "glow", sides=5)
     # crack burst at the tip
     tip = pts[-1]
     for k in range(9):
@@ -90,7 +91,7 @@ def build_lash():
         d = V((math.cos(a), -0.3, math.sin(a)))
         cone(tip + d * 0.03, tip + d * random.Random(k).uniform(0.12, 0.22), 0.02, "glow", verts=4, shade="flat")
     ell(tip, 0.04, "glow", segs=10, rings=6)
-    for k, (p, d) in enumerate(((pts[6], (0.2, -0.3, 1)), (pts[10], (0.6, -0.3, -1)), (pts[12], (-0.2, -0.3, 1)),
+    for k, (p, d) in enumerate(((pts[6], (0.2, -0.3, 1)), (pts[9], (0.6, -0.3, -1)), (pts[11], (-0.2, -0.3, 1)),
                                 (pts[3], (0.2, -0.3, -1)), (tip, (1, -0.2, 0.3)))):
         zigzag(p, d, 4, 0.05, "glow", r=0.01, seed=k)
     rr = random.Random(3)
@@ -305,37 +306,35 @@ def build_gravecall():
     flat_prism(outline, 0.09, "stone", loc=gs, rot=(-8, 0, 6), shade="auto")
     q = rotq((-8, 0, 6))
     crack = [((0.05, 0.55), (0.0, 0.42)), ((0.0, 0.42), (0.06, 0.3)), ((0.06, 0.3), (-0.02, 0.18)), ((0.0, 0.42), (-0.08, 0.38))]
-    for o in strokes(crack, 0.02):
-        flat_prism(o, 0.1, "glow", loc=gs, rot=(-8, 0, 6))
+    for o in strokes(crack, 0.032):
+        flat_prism(o, 0.11, "glow", loc=gs, rot=(-8, 0, 6))
     for o in strokes([((-0.1, 0.5), (0.1, 0.5)), ((0, 0.58), (0, 0.4))], 0.025):  # simple carved cross (dark)
         flat_prism([(x - 0.0, z) for x, z in o], 0.1, "dark", loc=gs + q @ V((-0.0, -0.002, 0.0)), rot=(-8, 0, 6))
     # broken chunk on the ground + moss
     rock((-0.3, 0.2, 0.06), (0.08, 0.06, 0.05), "stone", seed=2)
     for k in range(5):
         ell(gs + q @ V((rr.uniform(-0.18, 0.18), -0.02, rr.uniform(0.02, 0.15))), (0.05, 0.03, 0.025), "moss", segs=8, rings=4)
-    # spectral hand rising from the dirt, reaching up
-    hb = V((-0.05, -0.12, 0.08))
-    wrist = hb + V((0.0, -0.02, 0.32))
-    cyl(hb, wrist, 0.06, "spirit", r2=0.055, verts=10, shade="smooth")
-    palm = wrist + V((0, -0.01, 0.08))
-    ell(palm, (0.09, 0.045, 0.1), "spirit", segs=12, rings=8)
-    for k, (x, ang, L) in enumerate(((-0.06, -20, 0.13), (-0.02, -6, 0.16), (0.02, 5, 0.17), (0.06, 18, 0.14))):
-        b = palm + V((x, 0, 0.08))
-        d = V((math.sin(math.radians(ang)), -0.25, 1)).normalized()
+    # spectral hand rising from the dirt, palm to the viewer, fingers splayed and clawing upward
+    hb = V((-0.06, -0.12, 0.06))
+    wrist = hb + V((0.0, -0.02, 0.3))
+    cyl(hb, wrist, 0.075, "spirit", r2=0.065, verts=10, shade="smooth")
+    for t in (0.15, 0.45):  # tattered ghostly sleeve rings
+        torus(hb.lerp(wrist, t), 0.08, 0.018, "spirit", seg=12, rseg=4)
+    palm = wrist + V((0, -0.01, 0.1))
+    ell(palm, (0.11, 0.05, 0.11), "spirit", segs=12, rings=8)
+    for k, (x, ang, L) in enumerate(((-0.085, -24, 0.2), (-0.03, -8, 0.25), (0.03, 7, 0.26), (0.085, 22, 0.21))):
+        b = palm + V((x, 0, 0.09))
+        d = V((math.sin(math.radians(ang)), -0.15, 1)).normalized()
         mid = b + d * L * 0.55
-        tip = mid + (d + V((0, -0.45, 0))).normalized() * L * 0.45
-        cyl(b, mid, 0.02, "spirit", verts=6, shade="smooth"); ell(mid, 0.02, "spirit", segs=6, rings=4)
-        cone(mid, tip, 0.019, "spirit", verts=6)
-    tube([palm + V((-0.09, 0, -0.02)), palm + V((-0.15, -0.03, 0.04)), palm + V((-0.17, -0.06, 0.1))], 0.02, "spirit", sides=6,
-         taper=lambda t: 1 - 0.3 * t)
-    ell(palm + V((0, -0.02, 0)), (0.05, 0.03, 0.05), "glow", segs=8, rings=5)
-    # wisps spiralling up around the arm + motes
-    for j in range(2):
-        pts = [hb + V((0.13 * math.cos(t * 9 + j * 3), 0.1 * math.sin(t * 9 + j * 3), t * 0.6)) for t in [k / 16 for k in range(17)]]
-        tube(pts, 0.01, "glow", sides=4, taper=lambda t: 1 - 0.8 * t)
-    for k in range(16):
+        tip = mid + (d + V((0, -0.25, 0))).normalized() * L * 0.5
+        cyl(b, mid, 0.026, "spirit", verts=6, shade="smooth"); ell(mid, 0.026, "spirit", segs=6, rings=4)
+        cyl(mid, tip, 0.024, "spirit", r2=0.02, verts=6, shade="smooth"); ell(tip, 0.021, "spirit", segs=6, rings=4)
+    tube([palm + V((-0.11, 0, -0.04)), palm + V((-0.2, -0.03, 0.02)), palm + V((-0.25, -0.07, 0.08))], 0.026, "spirit", sides=6,
+         taper=lambda t: 1 - 0.4 * t)
+    ell(palm + V((0, -0.035, 0)), (0.06, 0.025, 0.06), "glow", segs=8, rings=5)
+    for k in range(18):
         a = rr.uniform(0, 6.28)
-        ell(hb + V((math.cos(a) * rr.uniform(0.1, 0.35), math.sin(a) * rr.uniform(0.05, 0.2), rr.uniform(0.0, 0.7))),
+        ell(hb + V((math.cos(a) * rr.uniform(0.12, 0.4), math.sin(a) * rr.uniform(0.05, 0.2), rr.uniform(0.0, 0.75))),
             rr.uniform(0.008, 0.02), "glow", segs=6, rings=4)
     # dirt clods around the hole + green mist puffs
     for k in range(7):
@@ -348,7 +347,7 @@ def build_gravecall():
     for k in range(8):
         a = rr.uniform(0, 6.28)
         tuft((math.cos(a) * 0.45, math.sin(a) * 0.35, 0.03), (0, 0, 1), "moss", n=4, length=0.07, r=0.012, seed=k)
-    plight(palm + V((0, -0.2, 0.05)), "#90ff50", 22, 0.15)
+    plight(palm + V((0, -0.2, 0.05)), "#90ff50", 10, 0.15)
     plight(hb + V((0, -0.1, 0.05)), "#70ff30", 8, 0.15)
 
 
@@ -360,23 +359,22 @@ def build_rally():
     # horn arc
     def P(t):
         a = math.radians(200 - 150 * t)
-        return V((0.35 * math.cos(a) + 0.05, -0.05 * t, 0.42 + 0.3 * math.sin(a) + 0.1 * t))
+        return V((0.35 * math.cos(a) + 0.05, -0.05 * t, 0.3 + 0.3 * math.sin(a) + 0.1 * t))
     n = 14
     pts = [P(k / (n - 1)) for k in range(n)]
-    tube(pts, 0.11, "ivory", sides=12, taper=lambda t: 0.18 + 0.82 * t ** 2.2, caps=True)
+    tube(pts, 0.13, "ivory", sides=14, taper=lambda t: 0.22 + 0.78 * t ** 1.7, caps=True)
     for t in (0.25, 0.55, 0.85):
         k = int(t * (n - 1))
         d = (pts[k + 1] - pts[k - 1]).normalized()
-        torus(pts[k], 0.11 * (0.18 + 0.82 * (k / (n - 1)) ** 2.2) + 0.008, 0.012, "gold", rot=Q(V((0, 0, 1)).rotation_difference(d)),
+        torus(pts[k], 0.13 * (0.22 + 0.78 * (k / (n - 1)) ** 1.7) + 0.008, 0.012, "gold", rot=Q(V((0, 0, 1)).rotation_difference(d)),
               seg=14, rseg=4)
     bell, bd = pts[-1], (pts[-1] - pts[-2]).normalized()
-    torus(bell, 0.115, 0.018, "gold", rot=Q(V((0, 0, 1)).rotation_difference(bd)), seg=18, rseg=5)
-    lathe([(0.1, 0), (0.0, 0.01)], "glow", segs=16, loc=bell - bd * 0.01, axis=bd)
+    torus(bell, 0.135, 0.02, "gold", rot=Q(V((0, 0, 1)).rotation_difference(bd)), seg=18, rseg=5)
+    lathe([(0.12, 0), (0.0, 0.01)], "glow", segs=16, loc=bell - bd * 0.01, axis=bd)
     lathe([(0.012, 0), (0.025, 0.03)], "gold", segs=8, loc=pts[0], axis=pts[0] - pts[1])
     # strap
-    tube([pts[2] + V((0, 0, -0.01)), V((-0.1, 0.0, 0.15)), V((0.15, 0.02, 0.13)), pts[8] + V((0, 0, -0.03))], 0.012, "strap", sides=5)
     # resting rock
-    rock((-0.02, 0.05, 0.08), (0.24, 0.2, 0.12), "rock", seed=3, sub=2)
+    rock((-0.12, 0.05, 0.08), (0.26, 0.2, 0.13), "rock", seed=3, sub=2)
     rock((0.25, 0.1, 0.05), (0.1, 0.09, 0.06), "rock", seed=5)
     # sound rings blasting out of the bell
     for k in range(4):

@@ -599,59 +599,66 @@ def build_magmaw():
 
 def build_ashhound():
     mats({**CINDER, "ash": ("#8a847f", 0.0, 0.9)})
+    BZ = 0.5  # torso height
     # torso: deep chest, tucked waist, haunch
-    ell((0, -0.16, 0.62), (0.16, 0.24, 0.19), "ash", segs=16, rings=10)
-    ell((0, 0.2, 0.62), (0.13, 0.2, 0.14), "ash", segs=14, rings=8)
-    # neck + head
-    tube([V((0, -0.3, 0.68)), V((0, -0.4, 0.8)), V((0, -0.46, 0.88))], 0.085, "ash", sides=8, taper=lambda t: 1 - 0.2 * t)
-    hc = V((0, -0.5, 0.92))
-    ell(hc, (0.1, 0.12, 0.09), "ash", segs=12, rings=8)
-    lathe([(0.07, 0), (0.06, 0.08), (0.035, 0.17), (0, 0.19)], "ash", segs=8, loc=hc + V((0, -0.06, -0.02)),
-          axis=(0, -1, -0.25), scale=(1, 0.85, 1), shade="smooth")
-    ell(hc + V((0, -0.24, -0.07)), (0.03, 0.025, 0.025), "char", segs=8, rings=5)
-    # jaw with fangs
-    lathe([(0.05, 0), (0.04, 0.1), (0, 0.15)], "basalt", segs=6, loc=hc + V((0, -0.04, -0.07)), axis=(0, -1, -0.5),
+    cc = V((0, -0.14, BZ + 0.02)); CR = (0.18, 0.25, 0.2)
+    ell(cc, CR, "ash", segs=16, rings=10)
+    ell((0, 0.2, BZ), (0.14, 0.2, 0.15), "ash", segs=14, rings=8)
+    # cinder ruff around the neck
+    for k in range(9):
+        a = math.radians(-160 + k * 40)
+        d = V((math.sin(a), -math.cos(a) * 0.5, 0.35)).normalized()
+        b = V((0, -0.3, BZ + 0.12)) + V((d.x * 0.12, d.y * 0.1, 0))
+        cone(b, b + (d + V((0, 0.6, 0.2))).normalized() * 0.13, 0.04, "basalt", verts=4, shade="flat")
+    # short thick neck + broad head held low and forward
+    tube([V((0, -0.28, BZ + 0.08)), V((0, -0.38, BZ + 0.18)), V((0, -0.44, BZ + 0.24))], 0.1, "ash", sides=8,
+         taper=lambda t: 1 - 0.15 * t)
+    hc = V((0, -0.5, BZ + 0.27))
+    ell(hc, (0.12, 0.12, 0.1), "ash", segs=12, rings=8)
+    lathe([(0.085, 0), (0.075, 0.07), (0.05, 0.15), (0, 0.17)], "ash", segs=8, loc=hc + V((0, -0.06, -0.025)),
+          axis=(0, -1, -0.2), scale=(1, 0.8, 1), shade="smooth")
+    ell(hc + V((0, -0.225, -0.05)), (0.035, 0.028, 0.028), "char", segs=8, rings=5)
+    # snarling jaw with fangs
+    lathe([(0.06, 0), (0.05, 0.09), (0, 0.14)], "basalt", segs=6, loc=hc + V((0, -0.04, -0.075)), axis=(0, -1, -0.45),
           scale=(1, 0.6, 1), shade="smooth")
-    mirror(lambda s: cone(hc + V((0.03 * s, -0.15, -0.075)), hc + V((0.03 * s, -0.155, -0.12)), 0.012, "ash", verts=4, shade="flat"))
-    mirror(lambda s: decal(angry_eye(0.05, 0.03, s), "glow", hc, (0.098, 0.118, 0.088), az=32 * s, el=14, out=0.012, inn=0.04, cuts=0))
-    # swept-back ears
-    mirror(lambda s: lathe([(0.04, 0), (0.025, 0.07), (0, 0.15)], "basalt", segs=5, loc=hc + V((0.06 * s, 0.03, 0.06)),
-                           axis=(0.4 * s, 1, 0.8), scale=(1, 0.45, 1), shade="flat"))
-    # spine cracks + cinder shards
+    mirror(lambda s: cone(hc + V((0.035 * s, -0.16, -0.07)), hc + V((0.035 * s, -0.165, -0.12)), 0.013, "ash", verts=4, shade="flat"))
+    mirror(lambda s: decal(angry_eye(0.06, 0.035, s), "glow", hc, (0.118, 0.118, 0.098), az=30 * s, el=14, out=0.012, inn=0.04, cuts=0))
+    # pointed ears swept back
+    mirror(lambda s: lathe([(0.05, 0), (0.03, 0.07), (0, 0.15)], "basalt", segs=5, loc=hc + V((0.07 * s, 0.03, 0.06)),
+                           axis=(0.45 * s, 0.7, 1), scale=(1, 0.45, 1), shade="flat"))
+    # spine of cinder shards with glowing cores
     for k in range(8):
         t = k / 7
-        y = -0.42 + t * 0.78
-        z = 0.84 - 0.06 * t - 0.12 * (t - 0.3) ** 2 if t < 0.95 else 0.7
-        z = (0.82 if t < 0.15 else 0.8 + 0.0) - 0.1 * t
-        base = V((0, y, z - 0.02))
-        h = 0.12 * (1 - abs(t - 0.3)) + 0.03
-        crystal(base, (0, 0.6, 1), h, 0.028, "basalt", sides=4)
+        y = -0.32 + t * 0.66
+        z = BZ + 0.2 - 0.06 * t
+        h = 0.14 * (1 - abs(t - 0.25)) + 0.04
+        crystal(V((0, y, z)), (0, 0.6, 1), h, 0.03, "basalt", sides=4)
         if k % 2 == 0:
-            crystal(base + V((0, 0.03, 0)), (0, 0.5, 1), h * 0.5, 0.018, "glow", sides=4)
-    for o in strokes([((0.0, -0.18), (0.0, 0.14))], 0.03):
-        decal(o, "glow", (0, -0.16, 0.62), (0.155, 0.235, 0.185), az=180, el=72, out=0.01, inn=0.06, cuts=1)
-    mirror(lambda s: [decal(o, "glow", (0, -0.16, 0.62), (0.155, 0.235, 0.185), az=90 * s, el=10, out=0.01, inn=0.06, cuts=0)
-                      for o in strokes(jag([((-0.08, 0.07), (0.0, 0.0)), ((0.0, 0.0), (0.06, -0.04)), ((0.0, 0.0), (-0.02, -0.08))], seed=633), 0.022)])
-    # legs: front straight, rear with hock
+            crystal(V((0, y + 0.035, z - 0.01)), (0, 0.5, 1), h * 0.6, 0.02, "glow", sides=4)
+    for o in strokes(jag([((0.0, -0.18), (0.0, 0.14))], seed=3), 0.03):
+        decal(o, "glow", cc, CR, az=180, el=72, out=0.01, inn=0.06, cuts=1)
+    mirror(lambda s: [decal(o, "glow", cc, (CR[0] * 0.97, CR[1] * 0.97, CR[2] * 0.97), az=90 * s, el=10, out=0.01, inn=0.06, cuts=0)
+                      for o in strokes(jag([((-0.08, 0.07), (0.0, 0.0)), ((0.0, 0.0), (0.06, -0.04)), ((0.0, 0.0), (-0.02, -0.08))], seed=4), 0.022)])
+    # legs: front straight, rear with hock, soot-black socks
     def leg_f(s):
-        cyl((0.1 * s, -0.22, 0.6), (0.11 * s, -0.25, 0.3), 0.055, "ash", r2=0.04, verts=8, shade="smooth")
-        cyl((0.11 * s, -0.25, 0.3), (0.11 * s, -0.27, 0.05), 0.04, "basalt", r2=0.034, verts=7, shade="smooth")
-        ell((0.11 * s, -0.3, 0.03), (0.05, 0.07, 0.03), "basalt", segs=10, rings=6)
+        cyl((0.11 * s, -0.2, BZ), (0.12 * s, -0.24, 0.24), 0.065, "ash", r2=0.048, verts=8, shade="smooth")
+        cyl((0.12 * s, -0.24, 0.24), (0.12 * s, -0.26, 0.05), 0.046, "basalt", r2=0.04, verts=7, shade="smooth")
+        ell((0.12 * s, -0.29, 0.035), (0.06, 0.08, 0.035), "basalt", segs=10, rings=6)
         for k in (-1, 0, 1):
-            cone((0.11 * s + 0.025 * k, -0.34, 0.02), (0.11 * s + 0.028 * k, -0.38, 0.005), 0.01, "ash", verts=4, shade="flat")
+            cone((0.12 * s + 0.028 * k, -0.34, 0.025), (0.12 * s + 0.03 * k, -0.385, 0.005), 0.011, "ash", verts=4, shade="flat")
     def leg_r(s):
-        ell((0.1 * s, 0.26, 0.56), (0.07, 0.13, 0.13), "ash", segs=10, rings=8)
-        cyl((0.11 * s, 0.27, 0.5), (0.11 * s, 0.38, 0.26), 0.05, "ash", r2=0.036, verts=7, shade="smooth")
-        cyl((0.11 * s, 0.38, 0.26), (0.11 * s, 0.32, 0.05), 0.034, "basalt", verts=7, shade="smooth")
-        ell((0.11 * s, 0.29, 0.03), (0.045, 0.065, 0.03), "basalt", segs=10, rings=6)
+        ell((0.11 * s, 0.25, BZ - 0.03), (0.08, 0.14, 0.14), "ash", segs=10, rings=8)
+        cyl((0.12 * s, 0.27, BZ - 0.08), (0.12 * s, 0.37, 0.22), 0.058, "ash", r2=0.042, verts=7, shade="smooth")
+        cyl((0.12 * s, 0.37, 0.22), (0.12 * s, 0.31, 0.05), 0.04, "basalt", verts=7, shade="smooth")
+        ell((0.12 * s, 0.28, 0.035), (0.055, 0.075, 0.035), "basalt", segs=10, rings=6)
     mirror(leg_f); mirror(leg_r)
     # ember tail
-    tube([V((0, 0.36, 0.66)), V((0, 0.5, 0.72)), V((0, 0.6, 0.8)), V((0, 0.66, 0.9))], 0.03, "ash", sides=6,
+    tube([V((0, 0.36, BZ + 0.04)), V((0, 0.5, BZ + 0.1)), V((0, 0.6, BZ + 0.2)), V((0, 0.64, BZ + 0.3))], 0.035, "ash", sides=6,
          taper=lambda t: 1 - 0.55 * t)
-    flame(V((0, 0.66, 0.88)), 0.14, 0.045, lean=(0, 0.6, 1))
+    flame(V((0, 0.64, BZ + 0.28)), 0.16, 0.05, lean=(0, 0.5, 1))
     rr = random.Random(5)
     for k in range(4):
-        spark((rr.uniform(-0.1, 0.1), 0.6 + rr.uniform(0, 0.15), 0.95 + rr.uniform(0, 0.15)), rr.uniform(0.012, 0.02))
+        spark((rr.uniform(-0.1, 0.1), 0.58 + rr.uniform(0, 0.15), BZ + 0.38 + rr.uniform(0, 0.15)), rr.uniform(0.012, 0.02))
 
 
 def build_pyre():
@@ -667,11 +674,10 @@ def build_pyre():
     fc = V((0, -0.3, 0.95))
     ell(fc, (0.21, 0.07, 0.21), "glow", segs=16, rings=8)
     torus(fc + V((0, -0.03, 0)), 0.23, 0.05, "ash", seg=18, rot=(90, 0, 0))
-    for x in (-0.13, 0.0, 0.13):
-        zr = math.sqrt(max(0.0, 0.22 ** 2 - x ** 2))
-        tube([fc + V((x, -0.02, -zr)), fc + V((x, -0.08, 0)), fc + V((x, -0.02, zr))], 0.025, "char", sides=5)
-    flame(fc + V((-0.06, -0.06, 0.1)), 0.2, 0.06, lean=(-0.2, -0.3, 1))
-    flame(fc + V((0.07, -0.06, 0.1)), 0.15, 0.05, lean=(0.3, -0.3, 1))
+    for z in (-0.12, 0.0, 0.12):  # furnace grate bars
+        xr = math.sqrt(max(0.0, 0.23 ** 2 - z ** 2))
+        tube([fc + V((-xr, -0.03, z)), fc + V((0, -0.07, z)), fc + V((xr, -0.03, z))], 0.024, "char", sides=5)
+    flame(fc + V((0.0, -0.05, 0.17)), 0.2, 0.065, lean=(0.05, -0.45, 1))
     # bonfire on the back hump
     bf = V((0, 0.24, 1.43))
     for k in range(7):
@@ -712,57 +718,57 @@ def build_pyre():
 
 
 def build_hag():
-    mats({"bark": ("#3e2f27", 0.0, 0.9), "char": CINDER["char"], "ash": ("#a29a92", 0.0, 0.9), "glow": CINDER["glow"],
-          "basalt": CINDER["basalt"]})
-    # hunched bark robe
-    lathe([(0.27, 0), (0.28, 0.03), (0.23, 0.28), (0.18, 0.5), (0.16, 0.62), (0, 0.7)], "bark", segs=12, shade="smooth",
-          rot=(16, 0, 0), zfunc=lambda k, i: ((0.05 if i % 2 else -0.01) if k == 0 else 0))
-    ell((0, 0.1, 0.62), (0.21, 0.18, 0.19), "bark", segs=12, rings=8)  # hump
-    for o in strokes(jag([((-0.06, 0.08), (0.0, 0.01)), ((0.0, 0.01), (0.07, 0.05)), ((0.0, 0.01), (-0.01, -0.08))], seed=720), 0.024):
-        decal(o, "glow", (0, 0.1, 0.62), (0.2, 0.17, 0.18), az=180, el=30, out=0.012, inn=0.06, cuts=0)
+    mats({"bark": ("#4d3a2e", 0.0, 0.9), "char": CINDER["char"], "ash": ("#a29a92", 0.0, 0.9), "glow": CINDER["glow"],
+          "basalt": ("#3c3735", 0.3, 0.6)})
+    # flared, ragged bark robe
+    lathe([(0.27, 0), (0.28, 0.03), (0.2, 0.22), (0.15, 0.42), (0.13, 0.55), (0, 0.6)], "bark", segs=12, shade="smooth",
+          rot=(10, 0, 0), zfunc=lambda k, i: ((0.06 if i % 2 else -0.01) if k == 0 else 0))
+    # big hunched back
+    hb = V((0, 0.06, 0.6))
+    ell(hb, (0.2, 0.2, 0.2), "bark", segs=12, rings=8)
+    for o in strokes(jag([((-0.06, 0.08), (0.0, 0.01)), ((0.0, 0.01), (0.07, 0.05)), ((0.0, 0.01), (-0.01, -0.08))], seed=8), 0.024):
+        decal(o, "glow", hb, (0.195, 0.195, 0.195), az=180, el=25, out=0.012, inn=0.06, cuts=0)
     rr = random.Random(3)
     for k in range(9):  # smouldering embers in the hem
         a = rr.uniform(0, 2 * math.pi)
-        ell((math.cos(a) * 0.26, math.sin(a) * 0.25 - 0.03, rr.uniform(0.04, 0.16)), rr.uniform(0.015, 0.025), "glow", segs=6, rings=4)
-    # ragged ash shawl
-    lathe([(0.2, 0.0), (0.21, 0.02), (0.15, 0.1), (0, 0.13)], "ash", segs=10, loc=(0, -0.09, 0.62), rot=(22, 0, 0),
-          shade="flat", zfunc=lambda k, i: ((-0.06 if i % 2 else 0.0) if k == 0 else 0))
-    # head: low, forward
-    hc = V((0, -0.24, 0.84))
-    ell(hc, (0.12, 0.12, 0.13), "bark", segs=12, rings=8)
-    tube([hc + V((0, -0.1, 0.01)), hc + V((0, -0.19, -0.02)), hc + V((0, -0.22, -0.08))], 0.03, "bark", sides=6,
+        ell((math.cos(a) * 0.25, math.sin(a) * 0.24 - 0.02, rr.uniform(0.05, 0.14)), rr.uniform(0.015, 0.025), "glow", segs=6, rings=4)
+    # ragged ash shawl over the hump
+    lathe([(0.21, 0.0), (0.22, 0.02), (0.16, 0.1), (0, 0.13)], "ash", segs=10, loc=(0, -0.02, 0.62), rot=(28, 0, 0),
+          shade="flat", zfunc=lambda k, i: ((-0.07 if i % 2 else 0.0) if k == 0 else 0))
+    # head: low, thrust forward
+    hc = V((0, -0.22, 0.8))
+    ell(hc, (0.11, 0.11, 0.12), "bark", segs=12, rings=8)
+    tube([hc + V((0, -0.09, 0.01)), hc + V((0, -0.18, -0.02)), hc + V((0, -0.21, -0.08))], 0.03, "bark", sides=6,
          taper=lambda t: 1 - 0.75 * t)
-    mirror(lambda s: ell(hc + V((0.05 * s, -0.105, 0.035)), (0.024, 0.014, 0.017), "glow", segs=8, rings=5))
-    decal(jagged_mouth(0.045, 0.022, teeth=2, tooth=0.01), "char", hc, (0.115, 0.115, 0.125), az=0, el=-32, out=0.006, inn=0.03, cuts=0)
-    ell(hc + V((0, -0.08, -0.1)), (0.04, 0.035, 0.03), "bark", segs=8, rings=5)  # chin
-    # wild ash hair
-    for k in range(9):
-        a = math.radians(-150 + k * 37.5)
-        d = V((math.sin(a), math.cos(a) * 0.7 + 0.3, 0)).normalized()
-        p0 = hc + V((d.x * 0.08, d.y * 0.08, 0.09))
-        tube([p0, p0 + d * 0.1 + V((0, 0, 0.03)), p0 + d * 0.17 + V((0, 0, -0.06)), p0 + d * 0.2 + V((0, 0, -0.16))], 0.018,
-             "ash", sides=4, taper=lambda t: 1 - 0.7 * t)
-    # crooked hat of charred bark
-    lathe([(0.17, 0), (0.16, 0.015), (0.08, 0.03), (0.06, 0.12), (0.03, 0.2), (0, 0.22)], "char", segs=10,
-          loc=hc + V((0, 0.02, 0.08)), axis=(0.25, 0.35, 1), shade="smooth")
-    # staff arm (+x) + gnarled staff with hanging lantern
-    cyl((0.14, -0.1, 0.66), (0.24, -0.26, 0.6), 0.032, "bark", verts=6, shade="smooth")
-    ell((0.25, -0.27, 0.6), 0.04, "char", segs=8, rings=6)
-    sb = V((0.27, -0.3, 0.0))
-    tube([sb, sb + V((0.01, 0.0, 0.35)), sb + V((-0.02, 0.01, 0.7)), sb + V((0.01, 0.0, 1.0)), sb + V((0.0, -0.04, 1.1)),
-          sb + V((0.0, -0.12, 1.14)), sb + V((0.0, -0.17, 1.1))], 0.022, "bark", sides=6, taper=lambda t: 1.0 - 0.3 * t)
-    for p, d in ((sb + V((0, 0, 0.82)), (0.6, 0.1, 0.5)), (sb + V((0, 0, 0.55)), (-0.5, 0.2, 0.6))):
+    mirror(lambda s: ell(hc + V((0.047 * s, -0.095, 0.035)), (0.026, 0.015, 0.019), "glow", segs=8, rings=5))
+    decal(jagged_mouth(0.045, 0.022, teeth=2, tooth=0.01), "char", hc, (0.105, 0.105, 0.115), az=0, el=-32, out=0.006, inn=0.03, cuts=0)
+    ell(hc + V((0, -0.07, -0.1)), (0.04, 0.035, 0.03), "bark", segs=8, rings=5)  # chin
+    # wild ash-grey hair: a frizzy mass plus straggly locks hanging down
+    for k, (x, y, z, r) in enumerate(((0, 0.02, 0.09, 0.09), (0.08, 0.04, 0.05, 0.065), (-0.08, 0.04, 0.05, 0.065),
+                                      (0.04, 0.08, 0.1, 0.07), (-0.04, 0.08, 0.1, 0.07), (0, 0.1, 0.02, 0.08))):
+        ell(hc + V((x, y, z)), r, "ash", segs=8, rings=6)
+    for k, x in enumerate((-0.1, -0.06, 0.06, 0.1)):
+        p0 = hc + V((x, 0.0, 0.02))
+        tube([p0, p0 + V((x * 0.4, -0.02, -0.1)), p0 + V((x * 0.6, -0.01, -0.2))], 0.018, "ash", sides=4, taper=lambda t: 1 - 0.7 * t)
+    # staff arm (+x) + gnarled staff; the hook reaches forward so the lantern hangs clear
+    cyl((0.13, -0.08, 0.62), (0.24, -0.24, 0.56), 0.032, "bark", verts=6, shade="smooth")
+    ell((0.26, -0.26, 0.56), 0.042, "char", segs=8, rings=6)
+    sb = V((0.27, -0.27, 0.0))
+    tube([sb, sb + V((0.01, 0.0, 0.35)), sb + V((-0.02, 0.01, 0.7)), sb + V((0.01, 0.0, 0.98)), sb + V((0.04, -0.01, 1.1)),
+          sb + V((0.13, -0.02, 1.15)), sb + V((0.22, -0.02, 1.12)), sb + V((0.25, -0.02, 1.06))], 0.022, "bark", sides=6,
+         taper=lambda t: 1.0 - 0.3 * t)
+    for p, d in ((sb + V((0, 0, 0.82)), (0.6, 0.1, 0.5)), (sb + V((0, 0, 0.4)), (-0.5, 0.2, 0.6))):
         cone(p, p + V(d) * 0.1, 0.012, "bark", verts=4, shade="flat")
-    hook = sb + V((0.0, -0.17, 1.09))
-    lb = lantern(hook, 1.0, "basalt")
-    smoke(hook + V((0, 0, 0.0)), "ash", n=3, r=0.035, seed=4, drift=(-0.03, 0.02))
+    lantern(sb + V((0.25, -0.02, 1.05)), 1.0, "basalt")
+    for k, (x, y, z, r) in enumerate(((0.3, 0.0, 1.17, 0.035), (0.34, 0.02, 1.24, 0.045))):  # wisps of smoke
+        ell(sb + V((x, y, z)), r, "ash", segs=8, rings=5)
     # claw arm (-x) reaching with an ember
-    cyl((-0.14, -0.1, 0.66), (-0.24, -0.27, 0.56), 0.03, "bark", verts=6, shade="smooth")
+    cyl((-0.13, -0.08, 0.62), (-0.22, -0.26, 0.54), 0.03, "bark", verts=6, shade="smooth")
     for k in range(4):
         a = math.radians(-40 + k * 27)
-        p = V((-0.25, -0.28, 0.55))
+        p = V((-0.23, -0.27, 0.53))
         cone(p, p + V((math.sin(a) * 0.06, -0.06, 0.03 + 0.02 * k)), 0.01, "char", verts=4, shade="flat")
-    spark(V((-0.25, -0.33, 0.62)), 0.03)
+    spark(V((-0.24, -0.33, 0.61)), 0.032)
 
 
 def build_forge():
@@ -849,53 +855,65 @@ def build_wisp():
 
 
 def build_leech():
-    mats({"slime": ("#3e5230", 0.0, 0.25), "belly": ("#8c9a5c", 0.0, 0.35), "deep": ("#141a12", 0.0, 0.7),
+    mats({"slime": ("#46602f", 0.0, 0.25), "belly": ("#93a35e", 0.0, 0.35), "deep": ("#141a12", 0.0, 0.7),
           "glow": GLOOM["glow"], "bone": GLOOM["bone"], "violet": GLOOM["violet"]})
-    N = 14
+    N = 16
+    L = 0.85
+    def radius(t):  # 0 tail -> 1 head
+        if t < 0.45:
+            r = 0.06 + 0.17 * math.sin(t / 0.45 * math.pi / 2) ** 0.7
+        else:
+            r = 0.23 - 0.1 * ((t - 0.45) / 0.55) ** 1.2
+        return r * (1.0 + 0.08 * math.cos(t * 2 * math.pi * 6))
     pts, rad = [], []
+    p = V((0, 0.5, 0)); pitch = 0.0
     for k in range(N):
-        t = k / (N - 1)  # 0 tail -> 1 head
-        r = 0.08 + 0.2 * math.sin(math.pi * min(1.0, t * 1.15)) ** 0.8
-        r = max(r, 0.06) if t < 0.95 else 0.15
-        r *= 1.0 + 0.06 * math.cos(t * 2 * math.pi * 6)  # segment rings
-        y = 0.55 - t * 0.85
-        lift = max(0.0, t - 0.55) ** 1.6 * 1.6
-        y += max(0.0, t - 0.75) * 0.5
-        pts.append(V((0.05 * math.sin(t * 3.0), y, r * 0.92 + lift))); rad.append(r)
+        t = k / (N - 1)
+        r = radius(t)
+        if k == 0:
+            p = V((0, 0.5, r))
+        else:
+            pitch = math.radians(42) * max(0.0, (t - 0.45) / 0.55) ** 1.0
+            yaw = 0.25 * math.sin(t * 3.5)
+            step = L / (N - 1)
+            p = p + V((math.sin(yaw) * step * 0.3, -math.cos(pitch) * step, math.sin(pitch) * step))
+            if t < 0.45:
+                p.z = r  # belly rests on the ground
+        pts.append(p.copy()); rad.append(r)
     tube(pts, 1.0, "slime", sides=14, taper=lambda t: rad[min(N - 1, round(t * (N - 1)))])
-    # pale belly sole
-    ell((0.02, 0.15, 0.05), (0.2, 0.4, 0.05), "belly", segs=14, rings=6)
+    # pale belly sole under the resting part
+    for k in range(1, 9):
+        ell(pts[k] - V((0, 0, rad[k] * 0.8)), (rad[k] * 0.85, 0.08, 0.03), "belly", segs=10, rings=5)
     # ring mouth at the head end
     head, prev = pts[-1], pts[-2]
     d = (head - prev).normalized()
     q = look_q(d)
-    mc = head + d * 0.02
-    torus(mc, 0.13, 0.04, "belly", rot=q, seg=16, rseg=6)
-    lathe([(0.12, 0), (0, -0.06)], "deep", segs=14, loc=mc, axis=d)
-    ell(mc - d * 0.04, 0.05, "glow", segs=8, rings=6)
+    mc = head - d * 0.02
+    # flared sucker cup: pale lip, dark hollow, glowing throat, ring of inward teeth
+    lathe([(rad[-1] * 0.95, 0), (0.15, 0.05), (0.17, 0.085), (0.15, 0.1), (0.11, 0.075), (0.05, 0.03), (0, 0.02)], "belly",
+          segs=16, loc=mc, axis=d, shade="smooth", caps=False)
+    ell(mc + d * 0.04, (0.11, 0.11, 0.02), "deep", rot=q, segs=14, rings=5)
+    ell(mc + d * 0.05, (0.035, 0.035, 0.012), "glow", rot=q, segs=8, rings=4)
     for k in range(10):
         a = 2 * math.pi * k / 10
         side = (q @ V((math.cos(a), math.sin(a), 0)))
-        cone(mc + side * 0.11 + d * 0.01, mc + side * 0.05 - d * 0.02, 0.016, "bone", verts=4, shade="flat")
-    for k in range(6):  # tiny glowing eye dots around the rim
-        a = math.radians(30 + k * 24)
-        side = (q @ V((math.cos(a), math.sin(a), 0)))
-        ell(mc + side * 0.17 - d * 0.03, 0.014, "glow", segs=6, rings=4)
-    # glowing spots + violet stripes along the back
+        cone(mc + side * 0.13 + d * 0.085, mc + side * 0.07 + d * 0.06, 0.017, "bone", verts=4, shade="flat")
+    upv0 = (V((0, 0, 1)) - d * d.z).normalized()
+    for k in range(-2, 3):  # glowing eye dots above the mouth
+        side = d.cross(upv0).normalized()
+        ell(mc - d * 0.03 + upv0 * (rad[-1] + 0.005) + side * 0.04 * k, 0.017, "glow", segs=6, rings=4)
+    # glowing spots + violet nubs along the back
     for k in range(2, N - 2):
-        t = k / (N - 1)
         p, r = pts[k], rad[k]
         tang = (pts[k + 1] - pts[k - 1]).normalized()
         upv = (V((0, 0, 1)) - tang * tang.z).normalized()
         sidev = tang.cross(upv).normalized()
         if k % 2 == 0:
-            mirror(lambda s: ell(p + (upv * 0.75 + sidev * 0.62 * s).normalized() * r * 0.95, r * 0.18, "glow", segs=8, rings=5))
+            mirror(lambda s: ell(p + (upv * 0.75 + sidev * 0.62 * s).normalized() * r * 0.95, r * 0.17, "glow", segs=8, rings=5))
         else:
-            ell(p + upv * r * 0.97, (r * 0.12, r * 0.12, r * 0.1), "violet", segs=8, rings=5)
-    # slime drips
-    for k in (4, 7):
-        p, r = pts[k], rad[k]
-        ell(p + V((0.0, 0.0, -r * 0.92)) + V((r * 0.95, 0, 0.05)), (0.03, 0.03, 0.05), "belly", segs=6, rings=4)
+            ell(p + upv * r * 0.97, (r * 0.13, r * 0.13, r * 0.1), "violet", segs=8, rings=5)
+    # slime puddle trail
+    ell((0.0, 0.48, 0.004), (0.1, 0.12, 0.006), "belly", segs=12, rings=4)
 
 
 def build_stag():
@@ -908,34 +926,34 @@ def build_stag():
         cyl(knee, V((x, y - 0.02, 0.06)), 0.028, "bark", r2=0.024, verts=6, shade="smooth")
         lathe([(0.035, 0), (0.03, 0.06), (0.02, 0.07)], "deep", segs=6, loc=(x, y - 0.025, 0.0), shade="flat")
     for s in (-1, 1):
-        leg(0.1 * s, -0.22, True); leg(0.1 * s, 0.24, False)
+        leg(0.1 * s, -0.29, True); leg(0.1 * s, 0.3, False)
     # shoulders + haunch (mossy hide)
-    ell((0, -0.24, 0.7), (0.14, 0.13, 0.13), "moss", segs=12, rings=8)
-    ell((0, 0.26, 0.68), (0.13, 0.12, 0.12), "moss", segs=12, rings=8)
+    ell((0, -0.3, 0.7), (0.14, 0.11, 0.13), "moss", segs=12, rings=8)
+    ell((0, 0.32, 0.68), (0.13, 0.1, 0.12), "moss", segs=12, rings=8)
     # spine + hollow ribcage around a glowing heart
-    tube([V((0, -0.3, 0.8)), V((0, -0.1, 0.83)), V((0, 0.1, 0.82)), V((0, 0.3, 0.77))], 0.035, "bone", sides=6)
-    for k, y in enumerate((-0.15, -0.05, 0.05, 0.15)):
-        rz = 0.15 - 0.012 * k; rx = 0.13 - 0.01 * abs(k - 1)
+    tube([V((0, -0.34, 0.8)), V((0, -0.1, 0.84)), V((0, 0.1, 0.83)), V((0, 0.36, 0.77))], 0.035, "bone", sides=6)
+    for k, y in enumerate((-0.17, -0.06, 0.05, 0.16)):
+        rz = 0.17 - 0.014 * k; rx = 0.15 - 0.012 * abs(k - 1)
         zc = 0.82 - rz
         for s in (-1, 1):
             arc = [V((s * rx * math.cos(math.radians(a)), y + 0.02 * math.cos(math.radians(a)), zc + rz * math.sin(math.radians(a))))
                    for a in range(90, -91, -30)]
             tube(arc, 0.02, "bone", sides=5)
-    tube([V((0, -0.17, 0.82 - 0.3)), V((0, 0.0, 0.82 - 0.29)), V((0, 0.17, 0.82 - 0.27))], 0.022, "bone", sides=5)
-    ell((0, 0.0, 0.66), (0.07, 0.09, 0.08), "glow", segs=10, rings=8)
+    tube([V((0, -0.19, 0.82 - 0.34)), V((0, 0.0, 0.82 - 0.32)), V((0, 0.18, 0.82 - 0.29))], 0.022, "bone", sides=5)
+    ell((0, -0.01, 0.66), (0.085, 0.12, 0.1), "glow", segs=12, rings=8)
     rr = random.Random(2)
     for k in range(4):
         spark((rr.uniform(-0.05, 0.05), rr.uniform(-0.1, 0.1), rr.uniform(0.58, 0.78)), 0.015)
     # moss cloak draped on shoulders and rump
-    ell((0, -0.2, 0.82), (0.16, 0.12, 0.05), "moss", rot=(-10, 0, 0), segs=12, rings=6)
-    ell((0, 0.27, 0.79), (0.14, 0.1, 0.05), "moss", rot=(12, 0, 0), segs=12, rings=6)
-    tuft((0, 0.34, 0.76), (0, 1, 0.3), "moss", n=4, length=0.08, r=0.02, seed=4)
-    for x, y in ((0.13, -0.2), (-0.13, -0.2), (0.12, 0.27), (-0.12, 0.27)):
+    ell((0, -0.3, 0.81), (0.15, 0.09, 0.05), "moss", rot=(-10, 0, 0), segs=12, rings=6)
+    ell((0, 0.33, 0.78), (0.14, 0.08, 0.05), "moss", rot=(12, 0, 0), segs=12, rings=6)
+    tuft((0, 0.4, 0.76), (0, 1, 0.3), "moss", n=4, length=0.08, r=0.02, seed=4)
+    for x, y in ((0.13, -0.3), (-0.13, -0.3), (0.12, 0.33), (-0.12, 0.33)):
         tube([V((x, y, 0.8)), V((x * 1.15, y, 0.7)), V((x * 1.1, y + 0.01, 0.58))], 0.012, "moss", sides=4,
              taper=lambda t: 1 - 0.6 * t)
     # neck + skull head
-    tube([V((0, -0.3, 0.78)), V((0, -0.38, 0.92)), V((0, -0.42, 1.02))], 0.06, "moss", sides=8, taper=lambda t: 1 - 0.25 * t)
-    hc = V((0, -0.45, 1.05))
+    tube([V((0, -0.36, 0.78)), V((0, -0.43, 0.92)), V((0, -0.47, 1.02))], 0.06, "moss", sides=8, taper=lambda t: 1 - 0.25 * t)
+    hc = V((0, -0.5, 1.05))
     ell(hc, (0.08, 0.09, 0.08), "bone", segs=12, rings=8)
     lathe([(0.06, 0), (0.05, 0.08), (0.03, 0.15), (0, 0.16)], "bone", segs=8, loc=hc + V((0, -0.04, -0.01)),
           axis=(0, -1, -0.55), scale=(1, 0.8, 1), shade="smooth")
@@ -958,7 +976,7 @@ def build_stag():
         ell(main[-1] + V((0, 0, 0.01)), 0.02, "glow", segs=6, rings=4)
     mirror(antler)
     # wilted moss tail
-    cone(V((0, 0.36, 0.76)), V((0, 0.42, 0.68)), 0.03, "moss", verts=5)
+    cone(V((0, 0.42, 0.76)), V((0, 0.48, 0.68)), 0.03, "moss", verts=5)
 
 
 def build_mourner():
@@ -1075,7 +1093,7 @@ def build_shrine():
     box((0, 0.02, 0.035), (0.6, 0.5, 0.07), "stone", bevel=0.015, rot=(0, 0, 3))
     box((0, 0.05, 0.1), (0.42, 0.34, 0.07), "stone", bevel=0.015, rot=(0, 0, -4))
     # standing stone with glowing spiral rune
-    sc = V((-0.04, 0.1, 0.33))
+    sc = V((-0.07, 0.1, 0.33))
     rock(sc, (0.13, 0.08, 0.22), "stone", seed=5, sub=2, jitter=0.06, rot=(0, 4, 0))
     spiral = []
     for k in range(14):
@@ -1085,16 +1103,16 @@ def build_shrine():
         decal(o, "glow", sc, (0.125, 0.075, 0.21), az=0, el=5, out=0.012, inn=0.05, cuts=0)
     ell(sc + V((0.01, 0.0, 0.2)), (0.11, 0.07, 0.035), "moss", segs=10, rings=6)
     # crooked bark post arching over the front with the hanging lantern
-    pb = V((0.17, 0.12, 0.12))
-    post = [pb, pb + V((0.01, 0.0, 0.2)), pb + V((-0.01, -0.02, 0.42)), pb + V((-0.04, -0.08, 0.56)),
-            pb + V((-0.1, -0.17, 0.6)), pb + V((-0.16, -0.24, 0.58))]
+    pb = V((0.18, 0.13, 0.12))
+    post = [pb, pb + V((0.01, 0.0, 0.22)), pb + V((-0.01, -0.02, 0.45)), pb + V((0.0, -0.1, 0.58)),
+            pb + V((0.02, -0.2, 0.61)), pb + V((0.03, -0.28, 0.58))]
     tube(post, 0.03, "bark", sides=6, taper=lambda t: 1.0 - 0.45 * t)
-    cone(pb + V((0.0, -0.01, 0.32)), pb + V((0.08, -0.03, 0.38)), 0.012, "bark", verts=4, shade="flat")
+    cone(pb + V((0.0, 0.0, 0.32)), pb + V((0.08, 0.02, 0.38)), 0.012, "bark", verts=4, shade="flat")
     tip = post[-1]
     cyl(tip, tip + V((0, 0, -0.06)), 0.004, "deep", verts=4)
     lantern(tip + V((0, 0, -0.06)), 1.15, "deep")
-    ell(pb + V((-0.06, -0.12, 0.6)), (0.07, 0.05, 0.025), "moss", rot=(0, 10, 30), segs=8, rings=5)
-    tube([pb + V((-0.07, -0.13, 0.59)), pb + V((-0.09, -0.15, 0.48)), pb + V((-0.08, -0.15, 0.38))], 0.008, "moss", sides=4)
+    ell(pb + V((0.0, -0.12, 0.6)), (0.05, 0.07, 0.025), "moss", rot=(10, 0, 0), segs=8, rings=5)
+    tube([pb + V((0.03, -0.12, 0.59)), pb + V((0.05, -0.13, 0.48)), pb + V((0.05, -0.12, 0.38))], 0.008, "moss", sides=4)
     # moss on the steps, offerings, glow mushrooms
     ell((0.18, -0.15, 0.07), (0.1, 0.06, 0.03), "moss", segs=10, rings=5)
     ell((-0.2, 0.15, 0.14), (0.08, 0.07, 0.03), "moss", segs=10, rings=5)
@@ -1113,10 +1131,10 @@ BUILDERS = {
     "mourner": ("gloom", build_mourner), "thornback": ("gloom", build_thornback), "shrine": ("gloom", build_shrine),
 }
 # uniform scale (applied before grounding) to hit each card's target height
-SCALE = {"magmaw": 1.23, "ashhound": 0.91, "pyre": 0.83, "hag": 0.96, "forge": 0.93, "wisp": 0.91, "leech": 1.3,
+SCALE = {"magmaw": 1.23, "ashhound": 0.97, "pyre": 0.83, "hag": 0.98, "forge": 0.93, "wisp": 0.91, "leech": 1.55,
          "stag": 0.93, "thornback": 1.1}
 POST = {cid: (lambda k: (lambda co: co * k))(k) for cid, k in SCALE.items()}
-CAM = {}
+CAM = {"stag": {"az": 48}, "leech": {"az": 72}}
 
 # ====================================================================== assemble / export / render
 def assemble(cid):

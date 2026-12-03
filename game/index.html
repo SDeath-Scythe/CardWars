@@ -251,13 +251,13 @@ const PLAYER_DECKS = [
     cards: ["wisp", "wisp", "leech", "leech", "stag", "mourner", "thornback", "golem", "golem", "shield", "drake", "titan", "muncher", "bard", "shrine", "pile", "gravecall", "nap", "lash", "volcano"] },
 ];
 const OPPONENTS = [
-  { id: "o1", name: "Fizzwater Shade", stars: 1, hp: 26, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
+  { id: "o1", name: "Fizzwater Shade", stars: 1, hp: 28, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
     cards: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "tower", "pile", "lash", "nap"] },
   { id: "o2", name: "Cinder Tyrant", stars: 2, hp: 30, blurb: "Burns fast. Keep your lanes filled.", lands: ["cinder", "cinder", "cinder", "fizz"],
-    cards: ["emberling", "emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "hag", "pyre", "rocket", "rocket", "imp", "brute", "forge", "forge", "firestorm", "geyser", "rally", "lash"] },
-  { id: "o3", name: "Gloom Warden", stars: 2, hp: 32, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
+    cards: ["emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "pyre", "pyre", "rocket", "imp", "imp", "brute", "brute", "witch", "forge", "firestorm", "geyser", "rally", "nap"] },
+  { id: "o3", name: "Gloom Warden", stars: 2, hp: 34, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
     cards: ["wisp", "wisp", "leech", "leech", "leech", "stag", "stag", "mourner", "mourner", "thornback", "golem", "drake", "shield", "titan", "shrine", "shrine", "gravecall", "nap", "nap", "volcano"] },
-  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 36, blurb: "The final duel. Every realm answers to it.", lands: ["cinder", "gloom", "snow", "fizz"],
+  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 38, blurb: "The final duel. Every realm answers to it.", lands: ["cinder", "gloom", "snow", "fizz"],
     cards: ["emberling", "ashhound", "magmaw", "pyre", "hag", "leech", "mourner", "thornback", "pup", "sentry", "yeti", "imp", "brute", "rocket", "bard", "bard", "mimic", "mimic", "muncher", "firestorm", "rally", "frostsnap", "lash", "volcano"] },
 ];
 let MY_DECK = PLAYER_DECKS[0], OPP = OPPONENTS[0];
@@ -604,7 +604,7 @@ const foe = (s) => s === "me" ? "cpu" : "me";
 const unitAt = (s, i) => G[s].lanes[i].unit;
 const adjUnits = (s, i) => [i - 1, i + 1].filter(j => j >= 0 && j < 4).map(j => unitAt(s, j)).filter(Boolean);
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function newSide(s) { const hp = s === "me" ? 30 : OPP.hp; return { hp, maxHp: hp, magic: 0, maxMagic: 0, momentum: 0, deck: shuffle([...(s === "me" ? MY_DECK : OPP).cards]), hand: [], discard: [], turn: 0, charge: 3, comeback: false, fatigue: 0, chests: 0, chestThisTurn: false, hype: false, stolen: 0, stolenFrom: 0, lanes: [0, 1, 2, 3].map(() => ({ land: null, unit: null, bld: null, fig: null, bfig: null })) }; }
+function newSide(s) { const hp = s === "me" ? 35 : OPP.hp; return { hp, maxHp: hp, magic: 0, maxMagic: 0, momentum: 0, deck: shuffle([...(s === "me" ? MY_DECK : OPP).cards]), hand: [], discard: [], turn: 0, charge: 3, comeback: false, fatigue: 0, chests: 0, chestThisTurn: false, hype: false, stolen: 0, stolenFrom: 0, lanes: [0, 1, 2, 3].map(() => ({ land: null, unit: null, bld: null, fig: null, bfig: null })) }; }
 function atkOf(s, u) { const b = G[s].lanes[u.lane].bld; return Math.max(0, u.atk + u.tmpAtk + (b && C[b].atkBonus || 0) + (G[s].hype ? 2 : 0)); }
 function canPlace(s, id, i) { const c = C[id], L = G[s].lanes[i]; if (!L.land) return false; const ok = c.realm === "prism" || c.realm === L.land; if (c.type === "creature") return ok; if (c.type === "building") return ok && !L.bld; return false; }
 function draw(s) { const P = G[s]; if (!P.deck.length) { P.fatigue++; hitHero(s, P.fatigue); return; } P.hand.push(P.deck.pop()); }
