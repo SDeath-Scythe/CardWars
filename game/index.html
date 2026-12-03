@@ -113,7 +113,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 #vign{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(200,20,10,.55) 100%)}#vign.low{animation:lowhp 1.6s ease-in-out infinite}#vign.hit{animation:vhit .5s ease-out}@keyframes vhit{0%{opacity:1}100%{opacity:0}}@keyframes lowhp{0%,100%{opacity:.15}50%{opacity:.55}}
 .daily.pvp{background:linear-gradient(90deg,#16303a,#2a1640);border-color:#8fc7ff}.daily.pvp .dt{color:#bfe0ff}.daily select{background:#10202a;color:#fff;border:1px solid #8fc7ff;border-radius:8px;padding:4px 6px;font-weight:700;max-width:100%}
 .daily.net{background:linear-gradient(90deg,#0e2a24,#152a44);border-color:#7fe0c0}.daily.net .dt{color:#a8f5dc}.daily input{background:#10202a;color:#fff;border:1px solid #7fe0c0;border-radius:8px;padding:6px 8px;font:800 16px/1 monospace;width:92px;text-transform:uppercase;letter-spacing:2px}.netbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-.modal.lobby{z-index:14}.lobby .code{font:800 46px/1 monospace;letter-spacing:8px;color:#ffd77a;margin:10px 0}.netpill{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:6;font:800 12px/1 system-ui;padding:5px 10px;border-radius:99px;background:rgba(10,30,24,.85);border:1px solid #7fe0c0;color:#a8f5dc;pointer-events:none}.netpill.off{border-color:#ff8a6a;color:#ffb09f;background:rgba(40,12,8,.85)}.netpill[hidden]{display:none}
+.modal.lobby{z-index:14}.lobby .box{max-width:min(460px,94vw)}.lobby textarea{width:100%;height:84px;background:#0b1a22;color:#d9f5ea;border:1px solid #7fe0c0;border-radius:10px;padding:8px;font:12px/1.35 monospace;resize:none;word-break:break-all}.lobby .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}.lobby .step{font-weight:800;color:#a8f5dc;margin:10px 0 4px;text-align:left}.daily.net{flex-wrap:wrap}.netbtns small{color:#a8c4cc;font-weight:700}.lobby .code{font:800 46px/1 monospace;letter-spacing:8px;color:#ffd77a;margin:10px 0}.netpill{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:6;font:800 12px/1 system-ui;padding:5px 10px;border-radius:99px;background:rgba(10,30,24,.85);border:1px solid #7fe0c0;color:#a8f5dc;pointer-events:none}.netpill.off{border-color:#ff8a6a;color:#ffb09f;background:rgba(40,12,8,.85)}.netpill[hidden]{display:none}
 .handoff{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#1c2b3a,#05080b);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}.handoff[hidden]{display:none}.handoff h2{font:400 44px/1.05 "Pirata One",serif;color:#ffd77a;margin:10px 0}.handoff p{color:#b9c6d3;font-weight:700;max-width:340px;margin:0 auto 20px}.handoff .hi{font-size:56px}.kmm{color:#ffd77a;font-weight:800;margin-right:6px}
 .daily{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#3a2a0c,#16303a);border:2px solid #e7b866;border-radius:14px;padding:10px 14px;margin:6px 0 4px}.daily .dt{font:400 24px/1 "Pirata One",serif;color:#ffd77a}.daily .db{font-size:13px;color:#d9e6ea;margin-top:3px}.daily .btn{flex:0 0 auto;font-size:13px;padding:8px 12px;background:#e7b866;color:#2a1a05;border-color:#ffe2a3}
 body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibility:hidden}
@@ -252,7 +252,7 @@ body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibi
   <button class="go" id="goBtn">RUMBLE!</button>
 </div></div>
 <div class="handoff" id="handoff" hidden><div><div class="hi">🔄</div><h2 id="hoT"></h2><p id="hoP"></p><button class="go" id="hoGo">I'm ready</button></div></div>
-<div class="modal lobby" id="lobby" hidden><div class="box"><h2 id="lbT">Online duel</h2><div class="code" id="lbCode"></div><p id="lbP"></p><button class="btn" id="lbCancel">Cancel</button></div></div>
+<div class="modal lobby" id="lobby" hidden><div class="box"><h2 id="lbT">Online duel</h2><div class="code" id="lbCode"></div><p id="lbP"></p><div id="lbBody"></div><button class="btn" id="lbCancel">Cancel</button></div></div>
 <div class="netpill" id="netPill" hidden></div>
 <div class="modal" id="over" hidden><div class="box"><h2 id="overT"></h2><p id="overP"></p><div class="loot" id="loot"></div><div style="display:flex;gap:8px;justify-content:center"><button class="btn" id="again">Rematch</button><button class="btn" id="toMenu">Choose next duel</button></div></div></div>
 
@@ -1045,7 +1045,7 @@ async function cpuTurn() {
 // ===================================================================================== SAVE / RESUME + PASS & PLAY
 function saveGame(resume) {
   if (!G || G.over) return; G.resume = resume;
-  try { localStorage.setItem("lr_save", JSON.stringify({ v: 1, deck: MY_DECK, opp: OPP, pvp: PVP, net: NET && { ...NET, room: undefined, wake: undefined, onPick: undefined }, G }, (k, v) => k === "fig" || k === "bfig" ? undefined : v)); } catch (e) {}
+  try { localStorage.setItem("lr_save", JSON.stringify({ v: 1, deck: MY_DECK, opp: OPP, pvp: PVP, net: NET && { ...NET, room: undefined, wake: undefined, onPick: undefined, leaving: undefined }, G }, (k, v) => k === "fig" || k === "bfig" ? undefined : v)); } catch (e) {}
 }
 function clearSave() { try { localStorage.removeItem("lr_save"); } catch (e) {} }
 function loadSave() { try { const sv = JSON.parse(localStorage.getItem("lr_save") || "null"); if (sv && sv.v === 1 && sv.G && sv.G.me && sv.G.cpu && sv.G.resume && !sv.G.over && [sv.G.me, sv.G.cpu].every(P => P.lanes.every(L => !L.unit || C[L.unit.id]))) return sv; } catch (e) {} return null; }
@@ -1133,37 +1133,40 @@ async function resumeGame(sv) {
 // the claude.ai bridge can arrive after this script runs: wait for it, and let the player retry
 let roomTry = 0;
 async function getRoom() {
-  const my = ++roomTry; ROOM = null; if (!$("start").hidden) renderNetTile("checking");
+  const my = ++roomTry; ROOM = null;
   for (let k = 0; k < 60 && !(window.claude && window.claude.use); k++) await sleep(250);
   let r = null; try { r = window.claude && window.claude.use ? await window.claude.use("room") : null; } catch (e) { r = null; }
-  if (my !== roomTry) return; ROOM = r; if (!$("start").hidden) renderNetTile(r ? "" : "off");
+  if (my !== roomTry) return; ROOM = r; if (!$("start").hidden) renderNetTile();
 }
 getRoom();
-function renderNetTile(state) {
-  if (state === undefined) state = ROOM ? "" : roomTry ? "off" : "checking";
-  $("pNet").innerHTML = ROOM ? `<div><div class="dt">🌐 Play Online</div><div class="db">Duel a friend on their own device. Create a room and send them the code; they open this same page and join. You play <b>${MY_DECK.name}</b>.</div></div><div class="netbtns"><button class="btn" id="netHost">Create room</button><input id="netCode" maxlength="4" placeholder="CODE" aria-label="Room code" autocomplete="off"><button class="btn" id="netJoin">Join</button></div>`
-    : state === "checking" ? `<div><div class="dt">🌐 Play Online</div><div class="db">Connecting to claude.ai…</div></div>`
-    : `<div><div class="dt">🌐 Play Online</div><div class="db">Can't reach online play from this view. To fix it: <b>1.</b> sign in to claude.ai; <b>2.</b> ask the owner to share the game with your account from its Share menu (Contributor access; a public "anyone with the link" view can't go online); <b>3.</b> open it from that invite and press Retry. Pass &amp; Play works everywhere.</div></div><div class="netbtns"><button class="btn" id="netRetry">Retry</button></div>`;
+function renderNetTile() {
+  const roomRow = ROOM ? `<div class="netbtns"><small>Same claude.ai team? Use a room code:</small><button class="btn" id="netHost">Create room</button><input id="netCode" maxlength="4" placeholder="CODE" aria-label="Room code" autocomplete="off"><button class="btn" id="netJoin">Join</button></div>` : "";
+  $("pNet").innerHTML = `<div><div class="dt">🌐 Play Online</div><div class="db">Duel a friend anywhere, no sign-in needed: send them an invite code in any chat app, they send a reply code back, and you're linked. You play <b>${MY_DECK.name}</b>.</div></div><div class="netbtns"><button class="btn" id="rtcHost">Invite a friend</button><button class="btn" id="rtcJoin">I have an invite</button></div>${roomRow}`;
 }
-$("pNet").onclick = e => { if (e.target.closest("#netRetry")) return getRoom(); if (e.target.closest("#netHost")) netHost(); else if (e.target.closest("#netJoin")) netJoin(($("netCode").value || "").trim().toUpperCase()); };
+$("pNet").onclick = e => { if (e.target.closest("#rtcHost")) return rtcHost(false); if (e.target.closest("#rtcJoin")) return rtcGuestUI(false); if (e.target.closest("#netHost")) netHost(); else if (e.target.closest("#netJoin")) netJoin(($("netCode").value || "").trim().toUpperCase()); };
 $("pNet").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "netCode") netJoin(e.target.value.trim().toUpperCase()); });
 const deckWire = d => ({ id: d.id, name: String(d.name).slice(0, 40), lands: d.lands, cards: d.cards });
 const okDeck = d => d && Array.isArray(d.cards) && d.cards.length >= 10 && d.cards.length <= 40 && d.cards.every(c => C[c]) && Array.isArray(d.lands) && d.lands.length === 4 && d.lands.every(l => REALM[l]);
 function netNew(code, role) { return { code, role, sid: Math.random().toString(36).slice(2, 10), peerSid: null, out: [], outN: 0, inN: 0, buf: {}, queue: [], picks: {}, myPicks: {}, lands: null, decks: { [role]: deckWire(MY_DECK) }, seed: 0, first: null, peer: false, wantAgain: false, gotAgain: false }; }
 async function netConnect() {
+  if (NET.via === "rtc") return rtcReconnect();
   if (!ROOM) throw new Error("no room");
-  const r = await ROOM.join("lr-" + NET.code.toLowerCase()); NET.room = r;
+  netAttach(await ROOM.join("lr-" + NET.code.toLowerCase()));
+}
+function netAttach(r) {
+  if (NET.room && NET.room !== r) NET.room.leave().catch(() => {}); NET.room = r;
   r.on("lr", msg => netRecv(msg.data, msg.sameTab));
   r.onPeers(ch => { if (!NET) return; NET.peer = ch.peers.some(p => !p.sameTab); if (ch.joined.some(p => !p.sameTab)) netFlush(true); netStatus(); });
   r.onConnection(() => netStatus());
   clearInterval(netConnect.t); netConnect.t = setInterval(() => netFlush(false), 1200);
   netStatus(); netFlush(true);
 }
-function netLeave() { clearInterval(netConnect.t); if (NET && NET.room) NET.room.leave().catch(() => {}); NET = null; $("netPill").hidden = true; $("lobby").hidden = true; }
+function netLeave() { clearInterval(netConnect.t); if (NET) NET.leaving = true; if (NET && NET.room) NET.room.leave().catch(() => {}); NET = null; $("netPill").hidden = true; $("lobby").hidden = true; $("lbBody").innerHTML = ""; }
 function netStatus() {
   const show = !!(NET && G && $("start").hidden && $("lobby").hidden); $("netPill").hidden = !show; if (!show) return;
   const on = NET.room && NET.room.connected(), here = NET.peer;
-  $("netPill").textContent = !on ? "⚠ Reconnecting…" : here ? `🌐 Online · room ${NET.code}` : `⏳ Waiting for ${OPP.name} · room ${NET.code}`; $("netPill").classList.toggle("off", !on || !here);
+  const where = NET.via === "rtc" ? "direct link" : "room " + NET.code;
+  $("netPill").textContent = !on ? "⚠ Reconnecting…" : here ? `🌐 Online · ${where}` : `⏳ Waiting for ${OPP.name} · ${where}`; $("netPill").classList.toggle("off", !on || !here);
 }
 function netEmit(data) { if (NET && NET.room) NET.room.emit("lr", { ...data, sid: NET.sid }).catch(() => {}); }
 function netSend(m) { NET.outN++; const msg = { n: NET.outN, ...m }; NET.out.push(msg); netEmit({ f: NET.role, m: msg }); }
@@ -1208,6 +1211,56 @@ async function netJoin(code) {
   catch (e) { $("lbP").textContent = "Couldn't join right now. Check the code and try again."; }
 }
 $("lbCancel").onclick = () => { netLeave(); openStart(); };
+// ---- direct link (WebRTC): works from any link, signed in or not. The invite and reply codes carry
+// each side's connection offer; after that the two browsers talk directly over a data channel.
+const ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }];
+const b64u = u8 => { let s = ""; u8.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const ub64u = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((t.length + 3) % 4)), c => c.charCodeAt(0));
+async function packSdp(d) { const raw = new TextEncoder().encode(JSON.stringify({ t: d.type, s: d.sdp })); try { const z = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer(); return "LR1z" + b64u(new Uint8Array(z)); } catch (e) { return "LR1p" + b64u(raw); } }
+async function unpackSdp(code) {
+  const m = String(code).replace(/\s+/g, "").match(/LR1([zp])([A-Za-z0-9_-]+)/); if (!m) throw new Error("That doesn't look like a Lane Rumble code.");
+  let bytes = ub64u(m[2]); if (m[1] === "z") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  const o = JSON.parse(new TextDecoder().decode(bytes)); if (!o || (o.t !== "offer" && o.t !== "answer") || typeof o.s !== "string") throw new Error("Broken code."); return { type: o.t, sdp: o.s };
+}
+function gatherDone(pc) { return new Promise(r => { if (pc.iceGatheringState === "complete") return r(); const t = setTimeout(r, 3500); pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(t); r(); } }); }); }
+function rtcAdapter(pc, dc) {
+  const hs = [], ps = [], cs = []; let wasOpen = false;
+  const fire = () => { const open = dc.readyState === "open"; if (open) wasOpen = true; ps.forEach(f => f({ peers: open ? [{ sameTab: true }, { sameTab: false }] : [{ sameTab: true }], joined: open ? [{ sameTab: false }] : [], left: [], updated: [] })); cs.forEach(f => f(open)); if (!open && wasOpen) rtcLost(pc); if (open && G && !G.over) $("lobby").hidden = true; netStatus(); };
+  dc.onmessage = e => { let d; try { d = JSON.parse(e.data); } catch (x) { return; } if (d && d.topic) hs.forEach(f => f({ topic: d.topic, data: d.data, sameTab: false })); };
+  dc.onopen = fire; dc.onclose = fire; pc.onconnectionstatechange = () => { if (pc.connectionState === "failed" && !wasOpen) $("lbP").textContent = "Couldn't link up. Some networks block direct connections: try again, or switch one of you to mobile data."; if (pc.connectionState === "failed" || pc.connectionState === "closed") fire(); };
+  return { emit: async (t, data) => { if (dc.readyState === "open") dc.send(JSON.stringify({ topic: t, data })); }, on: (t, f) => { hs.push(f); return () => {}; }, onPeers: f => { ps.push(f); return () => {}; }, onConnection: f => { cs.push(f); return () => {}; }, connected: () => dc.readyState === "open", leave: async () => { try { pc.close(); } catch (e) {} } };
+}
+function rtcLost(pc) { if (!NET || NET.leaving || !NET.room || NET.room.pc !== pc || !G || G.over) return; setTimeout(() => { if (NET && !NET.leaving && NET.room && NET.room.pc === pc && !NET.room.connected()) rtcReconnect(); }, 1500); }
+function lobby(t, p, body) { $("lbT").textContent = t; $("lbCode").textContent = ""; $("lbP").textContent = p; $("lbBody").innerHTML = body || ""; $("lobby").hidden = false; }
+function codeBox(code) { return `<textarea id="lbOut" readonly>${code}</textarea><div class="row"><button class="btn" id="lbCopy">Copy code</button>${navigator.share ? `<button class="btn" id="lbShare">Share…</button>` : ""}</div>`; }
+function wireCodeBox(code) {
+  $("lbCopy").onclick = async () => { try { await navigator.clipboard.writeText(code); } catch (e) { $("lbOut").select(); try { document.execCommand("copy"); } catch (x) {} } $("lbCopy").textContent = "Copied!"; };
+  if ($("lbShare")) $("lbShare").onclick = () => navigator.share({ text: code }).catch(() => {});
+}
+async function rtcHost(again) {
+  if (!again) { netLeave(); NET = netNew("", "host"); NET.via = "rtc"; }
+  lobby(again ? "Reconnect" : "Invite a friend", "Making your invite…");
+  const pc = new RTCPeerConnection({ iceServers: ICE }), dc = pc.createDataChannel("lr", { ordered: true }), r = rtcAdapter(pc, dc); r.pc = pc; netAttach(r);
+  await pc.setLocalDescription(await pc.createOffer()); await gatherDone(pc); const code = await packSdp(pc.localDescription);
+  if (!NET || NET.room !== r) return;
+  lobby(again ? "Connection lost: relink" : "Invite a friend", again ? "Send your friend this new invite. The duel carries on where it was." : "Your friend opens this game's link, taps Play Online → I have an invite, and pastes this:", `<div class="step">1. Send this invite to your friend</div>${codeBox(code)}<div class="step">2. Paste the reply code they send back</div><textarea id="lbIn" placeholder="Paste reply code here"></textarea><div class="row"><button class="go" id="lbGo" style="margin:0;font-size:22px;padding:6px 22px">Connect</button></div>`);
+  wireCodeBox(code);
+  $("lbGo").onclick = async () => { try { await pc.setRemoteDescription(await unpackSdp($("lbIn").value)); $("lbP").textContent = "Linking up…"; $("lbGo").disabled = true; } catch (e) { $("lbP").textContent = "That reply code didn't work: " + (e.message || "check you copied all of it"); } };
+}
+function rtcGuestUI(again) {
+  if (!again) { netLeave(); NET = netNew("", "guest"); NET.via = "rtc"; netSend({ k: "hello", deck: deckWire(MY_DECK) }); }
+  lobby(again ? "Connection lost: relink" : "Join a friend", again ? "Ask your friend for a new invite code and paste it here. The duel carries on where it was." : "Paste the invite code your friend sent you.", `<textarea id="lbIn" placeholder="Paste invite code here"></textarea><div class="row"><button class="go" id="lbGo" style="margin:0;font-size:22px;padding:6px 22px">Make my reply</button></div>`);
+  $("lbGo").onclick = () => rtcAnswer($("lbIn").value).catch(e => { $("lbP").textContent = "That invite didn't work: " + (e.message || "check you copied all of it"); });
+}
+async function rtcAnswer(text) {
+  const offer = await unpackSdp(text); if (offer.type !== "offer") throw new Error("that's a reply code, not an invite");
+  const pc = new RTCPeerConnection({ iceServers: ICE }); let r = null;
+  pc.ondatachannel = e => { r = rtcAdapter(pc, e.channel); r.pc = pc; netAttach(r); };
+  await pc.setRemoteDescription(offer); await pc.setLocalDescription(await pc.createAnswer()); $("lbP").textContent = "Making your reply…"; await gatherDone(pc);
+  const code = await packSdp(pc.localDescription);
+  lobby("Send your reply", "Send this reply code back to your friend. You'll link up as soon as they paste it.", codeBox(code)); wireCodeBox(code);
+}
+function rtcReconnect() { if (!NET) return; if (NET.role === "host") rtcHost(true); else rtcGuestUI(true); }
 function netNext() { return (async () => { while (!NET.queue.length) await netWait(); return NET.queue.shift(); })(); }
 // the friend's turn: replay their moves on the cpu seat, in order, until they press Battle
 async function netTurn() {
