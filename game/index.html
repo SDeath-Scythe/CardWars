@@ -991,7 +991,7 @@ let confirmT = 0;
 function canStillAct() { const P = G.me; return P.hand.some((id, hi) => C[id] && C[id].cost <= P.magic && (C[id].type === "spell" ? (C[id].target === "none" || C[id].target === "lane" || (C[id].target === "enemy" ? G.cpu : G.me).lanes.some(L => L.unit)) : [0, 1, 2, 3].some(l => canPlace("me", id, l)))) || P.lanes.some(L => L.unit && C[L.unit.id].floop && !L.unit.flooped && !L.unit.locked && C[L.unit.id].floop.cost <= P.magic); }
 $("btnBattle").onclick = () => {
   if (phase !== "play") return; const b = $("btnBattle");
-  if (!b.classList.contains("confirm") && G.me.magic > 0 && canStillAct()) { b.classList.add("confirm"); b.textContent = `${G.me.magic} magic left. Battle?`; clearTimeout(confirmT); confirmT = setTimeout(() => { b.classList.remove("confirm"); b.textContent = "BATTLE!"; }, 2600); return; }
+  if (!b.classList.contains("confirm") && G.me.magic > 0 && canStillAct()) { b.classList.add("confirm"); b.textContent = `${G.me.magic} magic left. Battle?`; clearTimeout(confirmT); confirmT = setTimeout(() => { b.classList.remove("confirm"); b.textContent = "BATTLE!"; }, 5000); return; }
   b.classList.remove("confirm"); b.textContent = "BATTLE!"; sel = null; battle("me"); };
 $("myFace").onclick = () => { if (phase === "play" && heroPower("me")) hud(); };
 $("btnHype").onclick = () => { if (phase !== "play" || G.me.momentum < 10) return; G.me.momentum -= 10; G.me.hype = true; G.me.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); heroAnim("me", "Attack"); banner("HYPE!", 800); hud(); };
