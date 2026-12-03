@@ -304,10 +304,10 @@ const OPPONENTS = [
     cards: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "tower", "pile", "lash", "nap"] },
   { id: "o2", name: "Cinder Tyrant", stars: 2, hp: 30, glow: 0xff7a1a, blurb: "Burns fast. Keep your lanes filled.", lands: ["cinder", "cinder", "cinder", "fizz"],
     cards: ["emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "pyre", "pyre", "rocket", "imp", "imp", "brute", "brute", "witch", "forge", "firestorm", "geyser", "rally", "nap"] },
-  { id: "o3", name: "Gloom Warden", stars: 2, hp: 34, glow: 0x8fd14f, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
-    cards: ["wisp", "wisp", "leech", "leech", "leech", "stag", "stag", "mourner", "mourner", "thornback", "golem", "drake", "shield", "titan", "shrine", "shrine", "gravecall", "nap", "nap", "volcano"] },
-  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 38, glow: 0xff3a1a, blurb: "The final duel. Every realm answers to it.", lands: ["cinder", "gloom", "snow", "fizz"],
-    cards: ["emberling", "ashhound", "magmaw", "pyre", "hag", "leech", "mourner", "thornback", "pup", "sentry", "yeti", "imp", "brute", "rocket", "bard", "bard", "mimic", "mimic", "muncher", "firestorm", "rally", "frostsnap", "lash", "volcano"] },
+  { id: "o3", name: "Gloom Warden", stars: 2, hp: 32, glow: 0x8fd14f, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
+    cards: ["wisp", "wisp", "leech", "leech", "leech", "stag", "stag", "mourner", "mourner", "thornback", "golem", "drake", "shield", "titan", "shrine", "drake", "gravecall", "nap", "lash", "volcano"] },
+  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 40, glow: 0xff3a1a, magicBonus: 1, momentum: 3, blurb: "The final duel. Cinder and gloom, and one extra magic every turn.", lands: ["cinder", "gloom", "cinder", "gloom"],
+    cards: ["emberling", "ashhound", "ashhound", "magmaw", "pyre", "pyre", "hag", "leech", "leech", "stag", "mourner", "thornback", "thornback", "bard", "mimic", "mimic", "muncher", "firestorm", "gravecall", "rally", "forge", "shrine", "lash", "volcano"] },
 ];
 let MY_DECK = PLAYER_DECKS[0], OPP = OPPONENTS[0];
 
@@ -786,7 +786,7 @@ async function laneFight(s, i) {
 // ===================================================================================== TURN FLOW
 async function newGame() {
   for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach(L => { if (L.fig) scene.remove(L.fig); if (L.bfig) scene.remove(L.bfig); });
-  G = { me: newSide("me"), cpu: newSide("cpu"), active: null, over: false, history: [] };
+  G = { me: newSide("me"), cpu: newSide("cpu"), active: null, over: false, history: [] }; G.cpu.momentum = OPP.momentum || 0;
   for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, null);
   for (const s in heroes) heroAnim(s, "Idle");
   $("over").hidden = true; $("clash").hidden = true; sel = null;
@@ -811,7 +811,7 @@ async function landsPlaced() {
 }
 async function startTurn(s) {
   if (G.over) return; G.active = s; const P = G[s]; P.turn++;
-  P.magic = (opts.classic ? 5 : Math.min(10, 2 + P.turn) + (s !== G.first && P.turn === 1 ? 1 : 0)) + P.stolen - P.stolenFrom; P.magic = Math.max(0, P.magic); P.stolen = 0; P.stolenFrom = 0;
+  P.magic = (opts.classic ? 5 : Math.min(10, 2 + P.turn) + (s !== G.first && P.turn === 1 ? 1 : 0)) + P.stolen - P.stolenFrom; P.magic = Math.max(0, P.magic) + (s === "cpu" ? OPP.magicBonus || 0 : 0); P.stolen = 0; P.stolenFrom = 0;
   P.hype = false; P.chestThisTurn = false;
   P.lanes.forEach(L => { if (L.unit) { L.unit.flooped = false; L.unit.tmpAtk = 0; if (L.bld && C[L.bld].healStart) heal(s, L.unit, C[L.bld].healStart); } });
   P.maxMagic = P.magic;
