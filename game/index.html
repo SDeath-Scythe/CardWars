@@ -1242,7 +1242,7 @@ function wireCodeBox(code) {
   if ($("lbShare")) $("lbShare").onclick = () => navigator.share({ text: code }).catch(() => {});
 }
 const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error("timed out")), ms))]);
-function rtcBlocked(e) { console.warn("rtc:", e); lobby("Direct link blocked", `This browser wouldn't open a direct connection here (${(e && (e.name !== "Error" ? e.name + ": " : "") + (e && e.message || e)) || "unknown error"}). claude.ai pages limit direct connections, so invite codes may not work on this link. Pass & Play works everywhere.`); }
+function rtcBlocked(e) { console.warn("rtc:", e); lobby("Direct link blocked", `This browser wouldn't open a direct connection here (${(e && (e.name !== "Error" ? e.name + ": " : "") + (e && e.message || e)) || "unknown error"}). claude.ai pages limit direct connections, so invite codes may not work on this link. Play online at <b>lane-rumble.netlify.app</b> instead: invite codes work there for anyone. Pass & Play works everywhere.`); $("lbP").innerHTML = $("lbP").textContent.replace("lane-rumble.netlify.app", '<a href="https://lane-rumble.netlify.app" target="_blank" rel="noopener" style="color:#ffd77a">lane-rumble.netlify.app</a>'); }
 async function rtcHost(again) { try { await withTimeout(rtcHostInner(again), 12000); } catch (e) { rtcBlocked(e); } }
 async function rtcHostInner(again) {
   if (!again) { netLeave(); NET = netNew("", "host"); NET.via = "rtc"; }
