@@ -86,6 +86,31 @@ The test bot picks stances at random. A person who reads the CPU's habits wins f
   - Coins are saved and buy locked cards (rare 120, epic 260).
   - Premade and opponent decks are unaffected.
 
+## Loop 4 findings (mobile pass)
+
+| Duel | Deck vs opponent | Result |
+|---|---|---|
+| 1 | Harvest & Frost vs Fizzwater Shade | Won turn 5, 25/35 left |
+| 2 | Ash & Fizz vs Cinder Tyrant | Lost turn 8, CPU on 4 |
+| 3 | Gloom & Stone vs Gloom Warden | Lost turn 8, CPU on 2 |
+| 4 | Harvest & Frost vs Tide Siren | Won turn 6, 10/35 left |
+| 5 | Ash & Fizz vs Fizzwater Shade | Lost turn 7, CPU on 8 |
+
+Duels now usually go 6–8 turns and end within a few health points. That is the tension we were aiming for.
+
+**Mobile:**
+- Checked at 390×844 (portrait phone) and 844×390 (landscape phone) with touch emulation.
+- Added a viewport meta tag. The page was laying out at desktop width and shrinking.
+- **Portrait:**
+  - compact hero panels (name, health bar, health, power countdown)
+  - one bottom row: counters, Momentum and magic orb, BATTLE
+  - the hand scrolls sideways
+  - the camera pulls back so all four lanes fit
+- **Landscape (short screens):**
+  - smaller cards and HUD
+  - the tip box moves to the top so it doesn't cover the lanes
+  - the end-of-duel box scrolls and lays its stats out in one row
+
 ## The original vs Lane Rumble
 
 | Area | Original app (2014) | Lane Rumble now | Verdict |
