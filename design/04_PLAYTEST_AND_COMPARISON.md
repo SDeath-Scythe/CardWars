@@ -227,3 +227,12 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
   - A refresh mid-duel resumes, rejoins the room and replays the message backlog.
   - Rematch starts when both players press it.
 - Original: the 2014 app had online play only through its own servers. Here it's peer-to-peer over the artifact room, so no server is needed.
+- **Online from any link (loop 9b).** The room capability only works for signed-in people the artifact is shared with, and not for public-link visitors. So the main online mode is now a direct browser-to-browser link (WebRTC data channel):
+  - The host taps "Invite a friend" and sends the invite code (about 600 characters) through any chat app.
+  - The friend pastes it into "I have an invite" and sends back a reply code.
+  - Once the host pastes the reply, the two browsers are linked. No sign-in or server is needed; public STUN servers handle NAT traversal.
+  - The same numbered-move protocol runs over the link.
+  - If either side refreshes, the host gets a fresh invite and the duel carries on after relinking.
+  - Received moves are saved before they're acknowledged, so a refresh can't lose one.
+  - Room codes stay available for signed-in teammates.
+  - Known limit: with no relay (TURN) server, a few strict networks can't link directly. Switching one player to mobile data usually fixes it.
