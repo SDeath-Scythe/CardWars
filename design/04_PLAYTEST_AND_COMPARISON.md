@@ -133,6 +133,15 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
   - The power's name and rules show on the opponent's panel.
 - **Bug fix:** input was not blocked while the next opponent's hero model loaded, so a quick tap could act on the previous duel. Input is now blocked during loading, with a "Summoning…" hint.
 
+## Loop 6 (daily play, touch clarity)
+- **Daily Duel:**
+  - The date picks one deck (from the premade and opponent decks) and a non-boss opponent with +4 health. Everyone gets the same duel that day.
+  - The first win each day adds a new card to your collection, or 150 coins if you own them all.
+  - It doesn't count towards the quest path.
+- **Touch clarity:** tap your portrait or the opponent's to read the hero power and how many turns until it's ready. Phones have no hover tooltips.
+- **Menus:** the game HUD is hidden behind the start screen and the deck builder, so menus no longer show ghosted health bars.
+- **Tested:** the daily flow end to end on a 390×844 touch phone: start tile, duel start, portrait tap, victory prize.
+
 ## The original vs Lane Rumble
 
 | Area | Original app (2014) | Lane Rumble now | Verdict |
@@ -162,6 +171,5 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
 - ✅ First-duel coaching tips.
 - ✅ Card rarity and chest unlocks; ✅ unique hero models per opponent; ✅ signature hero powers; ✅ mobile layouts.
 - New:
-  - daily challenge (seeded deck)
   - a "ghost" PvP mode against your saved decks
   - creature attack animations: hop, slash VFX
