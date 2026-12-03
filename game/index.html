@@ -1130,12 +1130,22 @@ async function resumeGame(sv) {
 // Both players run the same game. Each move travels as a small numbered message; the receiver
 // applies them in order and acks, and the sender re-sends anything un-acked (room messages can drop).
 // Decks are shuffled from a shared seed, so draws match; the remote player always sits at the "cpu" seat.
-(async () => { try { ROOM = window.claude && window.claude.use ? await window.claude.use("room") : null; } catch (e) { ROOM = null; } if (!$("start").hidden) renderNetTile(); })();
-function renderNetTile() {
-  $("pNet").innerHTML = ROOM ? `<div><div class="dt">🌐 Play Online</div><div class="db">Duel a friend on their own device. Create a room and send them the code; they open this same page and join. You play <b>${MY_DECK.name}</b>.</div></div><div class="netbtns"><button class="btn" id="netHost">Create room</button><input id="netCode" maxlength="4" placeholder="CODE" aria-label="Room code" autocomplete="off"><button class="btn" id="netJoin">Join</button></div>`
-    : `<div><div class="dt">🌐 Play Online</div><div class="db">Online duels work when this page is opened from its claude.ai link while signed in. Pass &amp; Play works everywhere.</div></div>`;
+// the claude.ai bridge can arrive after this script runs: wait for it, and let the player retry
+let roomTry = 0;
+async function getRoom() {
+  const my = ++roomTry; ROOM = null; if (!$("start").hidden) renderNetTile("checking");
+  for (let k = 0; k < 60 && !(window.claude && window.claude.use); k++) await sleep(250);
+  let r = null; try { r = window.claude && window.claude.use ? await window.claude.use("room") : null; } catch (e) { r = null; }
+  if (my !== roomTry) return; ROOM = r; if (!$("start").hidden) renderNetTile(r ? "" : "off");
 }
-$("pNet").onclick = e => { if (e.target.closest("#netHost")) netHost(); else if (e.target.closest("#netJoin")) netJoin(($("netCode").value || "").trim().toUpperCase()); };
+getRoom();
+function renderNetTile(state) {
+  if (state === undefined) state = ROOM ? "" : roomTry ? "off" : "checking";
+  $("pNet").innerHTML = ROOM ? `<div><div class="dt">🌐 Play Online</div><div class="db">Duel a friend on their own device. Create a room and send them the code; they open this same page and join. You play <b>${MY_DECK.name}</b>.</div></div><div class="netbtns"><button class="btn" id="netHost">Create room</button><input id="netCode" maxlength="4" placeholder="CODE" aria-label="Room code" autocomplete="off"><button class="btn" id="netJoin">Join</button></div>`
+    : state === "checking" ? `<div><div class="dt">🌐 Play Online</div><div class="db">Connecting to claude.ai…</div></div>`
+    : `<div><div class="dt">🌐 Play Online</div><div class="db">Can't reach online play from this view. To fix it: <b>1.</b> sign in to claude.ai; <b>2.</b> ask the owner to share the game with your account from its Share menu (Contributor access; a public "anyone with the link" view can't go online); <b>3.</b> open it from that invite and press Retry. Pass &amp; Play works everywhere.</div></div><div class="netbtns"><button class="btn" id="netRetry">Retry</button></div>`;
+}
+$("pNet").onclick = e => { if (e.target.closest("#netRetry")) return getRoom(); if (e.target.closest("#netHost")) netHost(); else if (e.target.closest("#netJoin")) netJoin(($("netCode").value || "").trim().toUpperCase()); };
 $("pNet").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "netCode") netJoin(e.target.value.trim().toUpperCase()); });
 const deckWire = d => ({ id: d.id, name: String(d.name).slice(0, 40), lands: d.lands, cards: d.cards });
 const okDeck = d => d && Array.isArray(d.cards) && d.cards.length >= 10 && d.cards.length <= 40 && d.cards.every(c => C[c]) && Array.isArray(d.lands) && d.lands.length === 4 && d.lands.every(l => REALM[l]);
