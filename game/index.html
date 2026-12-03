@@ -108,6 +108,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .chest.card-drop.rare{border-color:#4fa8ff;box-shadow:0 0 14px #4fa8ff}.chest.card-drop.epic{border-color:#c77dff;box-shadow:0 0 18px #c77dff}
 @keyframes pop{0%{transform:scale(.4) rotate(-8deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 .pick.ghost{border-style:dashed;border-color:#8f9cff}
+.threat{position:absolute;transform:translate(-50%,-50%);font:400 22px/1 "Pirata One",serif;color:#fff;background:rgba(150,20,12,.85);border:2px solid #ff8a6a;border-radius:10px;padding:3px 9px;pointer-events:none;animation:thr 1s ease-in-out infinite alternate;box-shadow:0 0 14px rgba(255,80,40,.6)}@keyframes thr{to{transform:translate(-50%,-58%);box-shadow:0 0 22px rgba(255,80,40,.9)}}.thr{font-weight:900;color:#ff9b80;font-size:11px}
+#vign{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(200,20,10,.55) 100%)}#vign.low{animation:lowhp 1.6s ease-in-out infinite}#vign.hit{animation:vhit .5s ease-out}@keyframes vhit{0%{opacity:1}100%{opacity:0}}@keyframes lowhp{0%,100%{opacity:.15}50%{opacity:.55}}
 .daily{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#3a2a0c,#16303a);border:2px solid #e7b866;border-radius:14px;padding:10px 14px;margin:6px 0 4px}.daily .dt{font:400 24px/1 "Pirata One",serif;color:#ffd77a}.daily .db{font-size:13px;color:#d9e6ea;margin-top:3px}.daily .btn{flex:0 0 auto;font-size:13px;padding:8px 12px;background:#e7b866;color:#2a1a05;border-color:#ffe2a3}
 body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibility:hidden}
 .chest.open{background:#1f3a44;border-color:#4a7d8c;cursor:default;font-size:12px}
@@ -159,7 +161,7 @@ body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibi
 @media (max-width:520px){
   .port{max-width:calc(50vw - 14px);min-width:0;gap:6px;padding:5px}.port.cpu{padding:5px}.pinfo{min-width:0}
   .pname{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hpbar{width:100%;height:9px}
-  .prow span:not(.shield):not(.turns){display:none}.face{width:36px;height:36px;font-size:20px}
+  .prow span:not(.shield):not(.turns):not(.thr){display:none}.face{width:36px;height:36px;font-size:20px}
   .gear,.logbtn{top:calc(78px + env(safe-area-inset-top,0px));padding:4px 8px;font-size:12px}.menu{top:calc(108px + env(safe-area-inset-top,0px))}
   .handWrap{left:0;right:0;transform:none;max-width:none;justify-content:flex-start;bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .counters{grid-template-columns:auto auto;gap:2px 8px;padding:5px 7px}.cnt{font-size:12px;gap:4px}.cnt svg{width:14px;height:14px}
@@ -185,7 +187,7 @@ body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibi
 <canvas id="c"></canvas>
 <div class="loading" id="loading">Setting the table… <span id="pct"></span></div>
 <div class="hud" id="hud">
-  <div class="port me"><div class="face" id="myFace" title="Hero power">GR</div><div class="pinfo"><div class="pname">Grave Reaper</div><div class="hpbar"><i id="myHpB" style="width:100%"></i></div><div class="prow"><span class="shield" id="myHp">30</span><span class="turns" id="myTurns">3 TURNS</span><span id="myPw">Soul Harvest</span></div></div></div>
+  <div class="port me"><div class="face" id="myFace" title="Hero power">GR</div><div class="pinfo"><div class="pname">Grave Reaper</div><div class="hpbar"><i id="myHpB" style="width:100%"></i></div><div class="prow"><span class="shield" id="myHp">30</span><span class="turns" id="myTurns">3 TURNS</span><span id="myPw">Soul Harvest</span><span class="thr" id="myThreat" hidden></span></div></div></div>
   <div class="port cpu"><div class="face">EW</div><div class="pinfo"><div class="pname">Ember Wraith</div><div class="hpbar"><i id="cpuHpB" style="width:100%"></i></div><div class="prow"><span id="cpuPw">Ember Surge</span><span class="turns" id="cpuTurns">3 TURNS</span><span class="shield" id="cpuHp">30</span></div></div></div>
   <button class="gear" id="gear">Settings</button>
   <div class="menu" id="menu" hidden>
@@ -221,6 +223,7 @@ body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibi
     <div class="mrow"><button id="kSwitch" hidden>Switch-up (4 Momentum)</button><button id="kOk" hidden>Continue</button></div>
   </div>
   <div id="labels"></div>
+  <div id="vign"></div>
   <div class="cpucard" id="cpuCard"></div>
   <button class="logbtn" id="logBtn">Log</button>
   <div class="log" id="log" hidden></div>
@@ -1013,7 +1016,8 @@ function logEv(t, cls = "") { if (!G) return; G.log = G.log || []; G.log.push({ 
 function renderLog() { $("log").innerHTML = (G && G.log || []).slice().reverse().map(e => `<div class="${e.cls}">${e.t}</div>`).join("") || "<div>Nothing yet.</div>"; }
 let cpuCardT = 0;
 function showCpuCard(id) { const c = C[id], el = $("cpuCard"); el.innerHTML = `<img src="${artURL(id)}" alt=""><div><div class="nm">${c.name}</div><div class="tx">${c.floop ? "FLOOP (" + c.floop.cost + "): " + c.floop.text : c.text || (c.type === "creature" ? `⚔ ${c.atk} ♥ ${c.hp}` : c.type)}</div></div>`; el.classList.add("on"); clearTimeout(cpuCardT); cpuCardT = setTimeout(() => el.classList.remove("on"), 1500 * Math.max(SPEED, .5)); }
-function shake() { const c = $("c"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
+function shake() { const c = $("c"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); const v = $("vign"); v.classList.remove("hit"); void v.offsetWidth; v.classList.add("hit"); }
+$("vign").addEventListener("animationend", e => { if (e.animationName === "vhit") $("vign").classList.remove("hit"); });
 function banner(t, ms = 900) { const b = $("banner"); b.textContent = t; b.classList.add("on"); return sleep(ms).then(() => b.classList.remove("on")); }
 function cardHTML(id, i, ok) {
   if (!C[id]) return `<div class="card land" data-i="${i}" style="border-color:${REALM[id].col}"><img src="${landImg[id] ? landImg[id].src : artURL(id)}" alt="" style="object-position:center 30%"><div class="nm">${REALM[id].name}</div><div class="tx">Landscape. ${REALM[id].name} creatures go here.</div></div>`;
@@ -1063,12 +1067,18 @@ function buildLabels() {
     h += `<div class="lbl" data-l="${s}${i}"><div class="a">${atkOf(s, u)}</div><div class="hb"><i style="width:${Math.max(0, u.hp / u.maxHp * 100)}%"></i></div><div class="hv">${Math.max(0, u.hp)}/${u.maxHp}</div>${tags ? `<div class="tg">${tags}</div>` : ""}</div>`;
     if (s === "me" && C[u.id].floop && phase !== "combat") h += `<button class="floop" data-f="${i}" ${phase !== "play" || u.flooped || u.locked || G.me.magic < C[u.id].floop.cost ? "disabled" : ""}>FLOOP</button>`;
   });
-  $("labels").innerHTML = h;
+  // threat warnings: an enemy creature facing one of your empty lanes will hit your hero next battle
+  let threat = 0;
+  if (phase === "play" || phase === "lands") for (let i = 0; i < 4; i++) { const e = unitAt("cpu", i); if (e && !unitAt("me", i) && !e.staggered) { const n = atkOf("cpu", e); threat += n; h += `<div class="threat" data-t="${i}">⚠ −${n}</div>`; } }
+  $("labels").innerHTML = h; $("vign").classList.toggle("low", G.me.hp > 0 && G.me.hp <= 10 && phase !== "over");
+  $("myThreat").textContent = threat ? `⚠ −${threat} open` : ""; $("myThreat").hidden = !threat;
+  if (threat >= 6) coach("threat", "Red ⚠ lanes are open: those enemy creatures will hit your hero next battle. Block them with a creature!");
 }
 const _p = new THREE.Vector3();
 function placeLabels() {
   if (!G) return;
   for (const el of $("labels").children) {
+    if (el.dataset.t != null) { _p.set(LANE_X[+el.dataset.t], .35, Z.me).project(cam); el.style.left = ((_p.x + 1) / 2 * innerWidth) + "px"; el.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; continue; }
     const key = el.dataset.l || ("me" + el.dataset.f), s = key.startsWith("me") ? "me" : "cpu", i = +key.slice(-1), L = G[s].lanes[i]; if (!L.fig) continue;
     _p.set(L.fig.position.x, el.dataset.l ? 1.38 : 0.0, L.fig.position.z + (el.dataset.l ? 0 : .5)).project(cam);
     el.style.left = ((_p.x + 1) / 2 * innerWidth) + "px"; el.style.top = ((1 - _p.y) / 2 * innerHeight) + "px";
