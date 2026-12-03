@@ -145,6 +145,30 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
 ## Loop 7 (mirror match)
 - **Ghost Reaper:** once you have saved a custom deck, a "Mirror match" opponent appears after the quest path. The CPU plays your own deck back at you (32 HP, Ember Surge), wearing a pale copy of your reaper. It doesn't unlock anything on the quest path.
 
+## Loop 8 (gamer-POV UX pass)
+**Method:** recorded a normal-speed session (a screenshot plus phase, banners and tips every 2 s) and reviewed it the way a player would.
+
+**Bug:**
+- The full-screen VS splash and the clash panel's matchup row shared the CSS class `.vs`.
+- The splash's semi-transparent blue/red full-cover style leaked onto the clash panel and sat over the stance buttons, making them hard to read.
+- The splash is now `.vsplash`. The stance buttons are fully readable again on desktop and phones.
+
+**What felt bad as a player, and the fix:**
+- **Big hero hits came out of nowhere.** An enemy creature facing an empty lane hits your hero, but nothing warned you.
+  - Each open lane now shows a pulsing red "⚠ −N" on your empty tile, your portrait shows the total, and a one-time tip explains it.
+- **Clashes were slow.** Every reveal needed a Continue tap, and clashes happen on every lane every turn.
+  - The reveal now auto-continues after a short beat. It still waits if you can afford a Switch-up.
+- **The mind game had no information.** The CPU learns your habits, but you got no read on it.
+  - The clash panel now shows a "tell": "👁 Last time they defended with 🪨 Brace".
+- **Winning clashes didn't feel rewarding.**
+  - 3 clashes won in a row gives "HOT STREAK! +2 Momentum"; 5 gives "UNSTOPPABLE!".
+- **Stance buttons were text-only.**
+  - Each now has an icon (⚔️ 🔨 🎭 / 🛡️ 💨 🪨).
+  - Desktop players get 1/2/3 hotkeys, Enter/Space to continue and B for BATTLE!. The hotkey hints are hidden on touch screens.
+- **Taking damage didn't sting.**
+  - A red edge flash plays on every hit to your hero.
+  - A slow red pulse runs while you're at 10 health or less.
+
 ## The original vs Lane Rumble
 
 | Area | Original app (2014) | Lane Rumble now | Verdict |
