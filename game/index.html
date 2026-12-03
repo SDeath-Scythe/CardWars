@@ -892,6 +892,7 @@ async function laneFight(s, i) {
 
 // ===================================================================================== TURN FLOW
 async function newGame() {
+  phase = "loading"; hint(`Summoning ${OPP.name}…`);
   for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach(L => { if (L.fig) scene.remove(L.fig); if (L.bfig) scene.remove(L.bfig); });
   G = { me: newSide("me"), cpu: newSide("cpu"), active: null, over: false, history: [], stats: { dealt: 0, taken: 0, kills: 0, lost: 0, won: 0, clashes: 0, crits: 0, big: 0 } }; G.cpu.momentum = OPP.momentum || 0;
   for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, null);
