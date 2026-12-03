@@ -124,6 +124,19 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .howto{font-size:12.5px;color:var(--sub);background:#0d1d23;border:1px solid #23414b;border-radius:12px;padding:10px 12px;line-height:1.5}
 .howto b{color:var(--ink)}
 .battle.confirm{background:linear-gradient(#e0a42a,#a8700f);border-color:#ffe08a;box-shadow:0 4px 0 #6a4300;font-size:22px}
+.vs{position:fixed;inset:0;z-index:11;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:16px;background:linear-gradient(100deg,rgba(14,40,90,.9) 0 49.6%,rgba(90,20,12,.9) 50.4% 100%);pointer-events:none;animation:vsin .35s ease-out}
+.vs .sd{text-align:center}.vs .nm{font:400 clamp(28px,5.5vw,56px)/1 "Pirata One",serif}.vs .dk{font-weight:800;color:var(--sub);margin-top:6px}
+.vs b{font:400 clamp(50px,10vw,110px)/1 "Pirata One",serif;color:var(--gold);text-shadow:0 4px 0 #4a3000}
+@keyframes vsin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.builder{position:fixed;inset:0;z-index:13;background:rgba(3,8,10,.97);overflow:auto;padding:max(14px,env(safe-area-inset-top,0px)) 16px 24px}
+.builder .in{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.builder h2{font:400 40px/1 "Pirata One",serif;color:var(--gold);margin:4px 0}
+.rtog{display:flex;gap:6px;flex-wrap:wrap}.rtog button{font:800 13px Nunito,sans-serif;border-radius:10px;padding:6px 10px;cursor:pointer;background:#10232a;color:var(--ink);border:2px solid #2f5462}
+.rtog button.on{border-color:var(--gold);background:#2a2410}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.bgrid .card{width:auto;cursor:pointer}.bgrid .card .n{position:absolute;right:4px;top:4px;background:var(--gold);color:#1d1400;border-radius:8px;padding:0 6px;font-weight:900;font-size:13px}
+.brow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;background:rgba(3,8,10,.97);padding:10px 0}
+.brow .cnt20{font:400 28px/1 "Pirata One",serif}
 .shake{animation:shk .35s}@keyframes shk{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
 @media (max-width:760px){.port{min-width:0;padding:6px}.hpbar{width:90px}.face{width:42px;height:42px;font-size:24px}.handWrap{max-width:100vw;bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow-x:auto;padding:0 10px}.card{width:80px;height:118px}.card img{height:50px}.hint{bottom:calc(220px + env(safe-area-inset-bottom,0px))}.counters{grid-template-columns:auto;padding:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.cnt{font-size:13px;min-width:0}.orb{width:44px;height:44px;font-size:26px}.battle{font-size:24px;padding:8px 18px}.preview{width:150px}}
 </style>
@@ -169,6 +182,13 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
   <button class="logbtn" id="logBtn">Log</button>
   <div class="log" id="log" hidden></div>
 </div>
+<div class="builder" id="builder" hidden><div class="in">
+  <h2>Build your deck</h2>
+  <div style="color:var(--sub);font-weight:700">Pick 2 realms (you'll get 2 lands of each), then click cards to add them: up to 2 copies each, exactly 20 cards. Click a counted card again with Shift (or long-press) to remove. Prism cards go with any realm.</div>
+  <div class="rtog" id="bRealms"></div>
+  <div class="bgrid" id="bGrid"></div>
+  <div class="brow"><span class="cnt20" id="bCount">0/20</span><button class="btn" id="bClear">Clear</button><button class="btn" id="bAuto">Auto-fill</button><button class="btn" id="bCancel">Cancel</button><button class="go" id="bSave" style="margin:0;font-size:24px;padding:8px 26px">Save deck</button></div>
+</div></div>
 <div class="start" id="start" hidden><div class="in">
   <h1>Lane Rumble</h1><div class="sub">Pick your deck, pick your rival, rumble.</div>
   <h3>Your deck</h3><div class="picks" id="pDecks"></div>
@@ -251,13 +271,13 @@ const PLAYER_DECKS = [
     cards: ["wisp", "wisp", "leech", "leech", "stag", "mourner", "thornback", "golem", "golem", "shield", "drake", "titan", "muncher", "bard", "shrine", "pile", "gravecall", "nap", "lash", "volcano"] },
 ];
 const OPPONENTS = [
-  { id: "o1", name: "Fizzwater Shade", stars: 1, hp: 28, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
+  { id: "o1", name: "Fizzwater Shade", stars: 1, hp: 28, glow: 0x2fd6c0, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
     cards: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "tower", "pile", "lash", "nap"] },
-  { id: "o2", name: "Cinder Tyrant", stars: 2, hp: 30, blurb: "Burns fast. Keep your lanes filled.", lands: ["cinder", "cinder", "cinder", "fizz"],
+  { id: "o2", name: "Cinder Tyrant", stars: 2, hp: 30, glow: 0xff7a1a, blurb: "Burns fast. Keep your lanes filled.", lands: ["cinder", "cinder", "cinder", "fizz"],
     cards: ["emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "pyre", "pyre", "rocket", "imp", "imp", "brute", "brute", "witch", "forge", "firestorm", "geyser", "rally", "nap"] },
-  { id: "o3", name: "Gloom Warden", stars: 2, hp: 34, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
+  { id: "o3", name: "Gloom Warden", stars: 2, hp: 34, glow: 0x8fd14f, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
     cards: ["wisp", "wisp", "leech", "leech", "leech", "stag", "stag", "mourner", "mourner", "thornback", "golem", "drake", "shield", "titan", "shrine", "shrine", "gravecall", "nap", "nap", "volcano"] },
-  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 38, blurb: "The final duel. Every realm answers to it.", lands: ["cinder", "gloom", "snow", "fizz"],
+  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 38, glow: 0xff3a1a, blurb: "The final duel. Every realm answers to it.", lands: ["cinder", "gloom", "snow", "fizz"],
     cards: ["emberling", "ashhound", "magmaw", "pyre", "hag", "leech", "mourner", "thornback", "pup", "sentry", "yeti", "imp", "brute", "rocket", "bard", "bard", "mimic", "mimic", "muncher", "firestorm", "rally", "frostsnap", "lash", "volcano"] },
 ];
 let MY_DECK = PLAYER_DECKS[0], OPP = OPPONENTS[0];
@@ -577,6 +597,13 @@ function setupHeroes(gltf, wraith) {
     heroes[side] = { root, mixer, actions, current: actions.Idle, head: root.getObjectByName("head"), auras: makeAura(side), scale: root.scale.x };
   }
 }
+// recolour the enemy hero's glow to match the opponent you picked
+function themeEnemy(hex) {
+  const H = heroes.cpu; if (!H) return; const target = new THREE.Color(hex);
+  H.root.traverse(o => { if (!o.isMesh) return; if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; o.userData.em0 = o.material.emissive ? o.material.emissive.clone() : null; }
+    const e0 = o.userData.em0; if (e0 && e0.getHSL({}).l > .05) { const hsl = {}; e0.getHSL(hsl); const t = {}; target.getHSL(t); o.material.emissive.setHSL(t.h, Math.max(hsl.s, t.s * .9), hsl.l); } });
+  H.auras.forEach(m => m.material.uniforms.glow.value.set(hex));
+}
 function heroAnim(side, name) { const h = heroes[side]; if (!h) return; const nx = h.actions[name]; nx.reset().setEffectiveWeight(1).fadeIn(.15).play(); if (h.current !== nx) h.current.fadeOut(.15); h.current = nx; }
 const _v = new THREE.Vector3(), _tc = new THREE.Vector3();
 function updateAuras(t) { for (const s in heroes) { const H = heroes[s]; if (!H.head) continue; H.head.localToWorld(_v.set(0, .1, 0)); _tc.copy(cam.position).sub(_v).normalize(); H.auras.forEach((m, i) => { m.scale.setScalar(H.scale); m.quaternion.copy(cam.quaternion); m.position.copy(_v).addScaledVector(_tc, i ? .07 * H.scale : -.06 * H.scale); m.position.y += (i ? .62 : .86) * .14 * H.scale; m.material.uniforms.t.value = t + i * .37; }); } }
@@ -728,7 +755,8 @@ async function newGame() {
   for (const s in heroes) heroAnim(s, "Idle");
   $("over").hidden = true; $("clash").hidden = true; sel = null;
   await tweenCam(OVERVIEW.pos, OVERVIEW.look, 300);
-  document.querySelector(".port.cpu .pname").textContent = OPP.name; $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
+  document.querySelector(".port.cpu .pname").textContent = OPP.name; document.querySelector(".port.cpu .face").textContent = OPP.name.replace(/^The /, "").split(" ").map(w => w[0]).join("").slice(0, 2); themeEnemy(OPP.glow); $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
+  if (SPEED > .2) { const v = document.createElement("div"); v.className = "vs"; v.innerHTML = `<div class="sd"><div class="nm" style="color:#9fd2ff">Grave Reaper</div><div class="dk">${MY_DECK.name}</div></div><b>VS</b><div class="sd"><div class="nm" style="color:#ffb09f">${OPP.name}</div><div class="dk">${"★".repeat(OPP.stars)} · ${OPP.hp} health</div></div>`; document.body.appendChild(v); await sleep(1700); v.remove(); }
   phase = "lands"; G.me.hand = [...MY_DECK.lands]; hud();
   hint("Place your landscapes: drag (or tap) each land card onto one of your four lanes.");
 }
@@ -944,12 +972,37 @@ function saveWin(id) { try { const w = loadWins(); w[id] = (w[id] || 0) + 1; loc
 const landSrc = (k) => landImg[k] ? landImg[k].src : artURL(k);
 function openStart() {
   const wins = loadWins();
-  $("pDecks").innerHTML = PLAYER_DECKS.map(d => `<button class="pick ${d === MY_DECK ? "on" : ""}" data-d="${d.id}"><div class="t">${d.name}</div><div class="lands">${d.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${d.blurb}</div></button>`).join("");
+  const cd = customDeck(); const decks = cd ? [...PLAYER_DECKS, cd] : PLAYER_DECKS; if (MY_DECK.id === "custom" && cd) MY_DECK = cd;
+  $("pDecks").innerHTML = decks.map(d => `<button class="pick ${d === MY_DECK ? "on" : ""}" data-d="${d.id}"><div class="t">${d.name}</div><div class="lands">${d.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${d.blurb}</div></button>`).join("") + `<button class="pick" id="openB"><div class="t">${cd ? "Edit My Deck" : "+ Build a deck"}</div><div class="b">Choose 2 realms and 20 cards from all ${Object.keys(C).length} cards.</div></button>`;
   $("pOpps").innerHTML = OPPONENTS.map((o, k) => `<button class="pick ${o === OPP ? "on" : ""}" data-o="${o.id}"><div class="t">${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="lands">${o.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${o.blurb} · ${o.hp} health</div>${wins[o.id] ? `<div class="won">Beaten ${wins[o.id]}×</div>` : ""}</button>`).join("");
   $("start").hidden = false;
 }
-$("pDecks").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; MY_DECK = PLAYER_DECKS.find(d => d.id === b.dataset.d); openStart(); };
+$("pDecks").onclick = e => { if (e.target.closest("#openB")) return openBuilder(); const b = e.target.closest("[data-d]"); if (!b) return; MY_DECK = b.dataset.d === "custom" ? customDeck() : PLAYER_DECKS.find(d => d.id === b.dataset.d); openStart(); };
 $("pOpps").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; OPP = OPPONENTS.find(o => o.id === b.dataset.o); openStart(); };
+// ---- deck builder (custom deck saved on this device)
+let B = { realms: [], cards: {} };
+function loadCustom() { try { const d = JSON.parse(localStorage.getItem("lr_deck") || "null"); if (d && d.cards && d.cards.length === 20 && d.cards.every(c => C[c])) return d; } catch (e) {} return null; }
+function customDeck() { const d = loadCustom(); return d && { id: "custom", name: "My Deck", blurb: "Your own build. Edit it any time.", lands: [d.realms[0], d.realms[0], d.realms[1], d.realms[1]], cards: d.cards }; }
+function bCount() { return Object.values(B.cards).reduce((a, b) => a + b, 0); }
+function renderBuilder() {
+  const realms = Object.keys(REALM).filter(k => k !== "prism");
+  $("bRealms").innerHTML = realms.map(k => `<button class="${B.realms.includes(k) ? "on" : ""}" data-r="${k}" style="border-left:6px solid ${REALM[k].col}">${REALM[k].name}</button>`).join("");
+  const pool = Object.keys(C).filter(id => C[id].realm === "prism" || B.realms.includes(C[id].realm)).sort((a, b) => C[a].cost - C[b].cost);
+  $("bGrid").innerHTML = B.realms.length < 2 ? `<div style="color:var(--sub)">Pick two realms first.</div>` : pool.map(id => { const c = C[id]; return `<div class="card" data-b="${id}" style="border-color:${REALM[c.realm].col}"><span class="cost">${c.cost}</span>${B.cards[id] ? `<span class="n">×${B.cards[id]}</span>` : ""}<img src="${artURL(id)}" alt=""><div class="nm">${c.name}</div><div class="tx">${c.floop ? "FLOOP (" + c.floop.cost + "): " + c.floop.text : c.text || c.type}</div>${c.type === "creature" ? `<div class="st"><span class="atk">${c.atk}</span><span class="def">${c.hp}</span></div>` : ""}</div>`; }).join("");
+  const n = bCount(); $("bCount").textContent = `${n}/20`; $("bSave").disabled = n !== 20; $("bSave").style.opacity = n === 20 ? 1 : .45;
+}
+function openBuilder() { const d = loadCustom(); B = d ? { realms: [...d.realms], cards: d.cards.reduce((m, c) => (m[c] = (m[c] || 0) + 1, m), {}) } : { realms: [], cards: {} }; renderBuilder(); $("builder").hidden = false; }
+$("bRealms").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; const k = b.dataset.r; if (B.realms.includes(k)) { B.realms = B.realms.filter(x => x !== k); for (const id in B.cards) if (C[id].realm === k) delete B.cards[id]; } else if (B.realms.length < 2) B.realms.push(k); renderBuilder(); };
+let bPress = 0;
+$("bGrid").addEventListener("pointerdown", () => { bPress = performance.now(); });
+$("bGrid").addEventListener("click", e => { const el = e.target.closest("[data-b]"); if (!el) return; const id = el.dataset.b, long = performance.now() - bPress > 450;
+  if ((e.shiftKey || long) && B.cards[id]) { if (--B.cards[id] <= 0) delete B.cards[id]; } else if ((B.cards[id] || 0) < 2 && bCount() < 20) B.cards[id] = (B.cards[id] || 0) + 1; else if (B.cards[id]) { if (--B.cards[id] <= 0) delete B.cards[id]; }
+  renderBuilder(); });
+$("bGrid").addEventListener("contextmenu", e => { const el = e.target.closest("[data-b]"); if (!el) return; e.preventDefault(); const id = el.dataset.b; if (B.cards[id] && --B.cards[id] <= 0) delete B.cards[id]; renderBuilder(); });
+$("bClear").onclick = () => { B.cards = {}; renderBuilder(); };
+$("bAuto").onclick = () => { if (B.realms.length < 2) return; const pool = shuffle(Object.keys(C).filter(id => C[id].realm === "prism" || B.realms.includes(C[id].realm))); let guard = 0; while (bCount() < 20 && guard++ < 400) { const id = pool[rnd(pool.length)]; const c = C[id]; if ((B.cards[id] || 0) >= 2) continue; if (c.type === "creature" ? false : Object.keys(B.cards).filter(k => C[k].type !== "creature").reduce((a, k) => a + B.cards[k], 0) >= 7) continue; B.cards[id] = (B.cards[id] || 0) + 1; } renderBuilder(); };
+$("bCancel").onclick = () => { $("builder").hidden = true; };
+$("bSave").onclick = () => { if (bCount() !== 20) return; const cards = Object.entries(B.cards).flatMap(([id, n]) => Array(n).fill(id)); try { localStorage.setItem("lr_deck", JSON.stringify({ realms: B.realms, cards })); } catch (e) {} MY_DECK = customDeck() || MY_DECK; $("builder").hidden = true; openStart(); };
 $("goBtn").onclick = () => { $("start").hidden = true; newGame(); };
 $("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const n = 20 + rnd(60); coins += n; ch.classList.add("open"); ch.textContent = "+" + n + " coins"; hud(); });
 
