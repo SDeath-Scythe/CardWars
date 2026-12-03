@@ -96,6 +96,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .modal .box{background:#0f2128;border:2px solid #3e6b79;border-radius:18px;padding:20px;width:min(420px,92vw);text-align:center}
 .modal h2{font:400 44px/1 "Pirata One",serif;margin:0 0 8px;color:var(--gold)}
 .loot{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}.stats div{background:#16303a;border:1px solid #2f5866;border-radius:10px;padding:6px 4px;font-size:11px;color:#a9c6cf}.stats b{display:block;font:400 22px/1.1 "Pirata One",serif;color:#fff}.unlock{margin:0 0 10px;color:#ffd77a;font-weight:800}
 .chest{width:70px;height:60px;border-radius:10px;background:linear-gradient(#a8742f,#6b4519);border:2px solid #e7b866;display:grid;place-items:center;font-weight:900;cursor:pointer}
 .chest.open{background:#1f3a44;border-color:#4a7d8c;cursor:default;font-size:12px}
 .loading{position:fixed;inset:0;display:grid;place-items:center;background:#071014;font:400 30px/1 "Pirata One",serif;z-index:11}
@@ -240,7 +241,7 @@ addEventListener("pointerdown", () => { if (SFX.music && !SFX.drone) setMusic(tr
 // ===================================================================================== CARD DATA
 const REALM = { gourd: { name: "Gourdlands", col: "#e08a2a", dark: "#3a2208" }, snow: { name: "Snowcone Steppes", col: "#7cc8f2", dark: "#0e2a3c" },
   fizz: { name: "Fizzmarsh", col: "#3fd0b8", dark: "#06302a" }, grumble: { name: "Grumblestone", col: "#d2b07a", dark: "#33240f" },
-  cinder: { name: "Cinder Wastes", col: "#ff5a2a", dark: "#3a0e06" }, gloom: { name: "Gloomwood", col: "#8fd14f", dark: "#14260c" }, prism: { name: "Prism", col: "#c79bff", dark: "#2a1640" } };
+  cinder: { name: "Cinder Wastes", col: "#ff5a2a", dark: "#3a0e06" }, gloom: { name: "Gloomwood", col: "#8fd14f", dark: "#14260c" }, coral: { name: "Coralreach", col: "#ff7fa0", dark: "#3a0f1e" }, prism: { name: "Prism", col: "#c79bff", dark: "#2a1640" } };
 const C = {
   goon:     { name: "Gourd Goon", realm: "gourd", type: "creature", cost: 1, atk: 2, hp: 4, trait: "Reckless", floop: { cost: 1, text: "This creature +2 attack this turn", fn: (u) => { u.tmpAtk += 2; } } },
   hay:      { name: "Hay Knight", realm: "gourd", type: "creature", cost: 3, atk: 3, hp: 5, text: "+1 health for each of your Gourdlands lanes", onPlay: (u, s) => { const n = G[s].lanes.filter(l => l.land === "gourd").length; u.hp += n; u.maxHp += n; } },
@@ -288,7 +289,18 @@ const C = {
   mimic:    { name: "Mimic Chest", realm: "prism", type: "creature", cost: 4, atk: 3, hp: 6, text: "When played, copies the attack of the creature opposite (if higher)", onPlay: (u, s) => { const t = unitAt(foe(s), u.lane); if (t && t.atk > u.atk) u.atk = t.atk; } },
   rally:    { name: "Rally Horn", realm: "prism", type: "spell", cost: 2, target: "none", text: "All your creatures +2 attack this turn", fn: (s) => G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk += 2; }) },
   frostsnap:{ name: "Frost Snap", realm: "snow", type: "spell", cost: 2, target: "enemy", text: "2 damage and freeze an enemy creature (it skips its next attack)", fn: (s, t) => { t.staggered = true; damage(foe(s), t.lane, 2, s); } },
+  // ---- Coralreach: tides, shells and washing foes away
+  jelly:    { name: "Drift Jelly", realm: "coral", type: "creature", cost: 1, atk: 1, hp: 3, trait: "Coward", text: "When it dies, freeze the creature opposite", onDeath: (u, s) => { const t = unitAt(foe(s), u.lane); if (t) { t.staggered = true; floatText(new THREE.Vector3(LANE_X[u.lane], 1.7, Z[foe(s)]), "Frozen", "#9fe6ff"); } } },
+  crab:     { name: "Shellback Crab", realm: "coral", type: "creature", cost: 2, atk: 2, hp: 6, trait: "Stubborn", floop: { cost: 1, text: "+3 health permanently", fn: (u, s) => { u.maxHp += 3; heal(s, u, 3); } } },
+  eel:      { name: "Volt Eel", realm: "coral", type: "creature", cost: 3, atk: 4, hp: 4, trait: "Sneaky", text: "When played, 2 damage to the creature opposite", onPlay: (u, s) => damage(foe(s), u.lane, 2, s) },
+  octo:     { name: "Ink Octopus", realm: "coral", type: "creature", cost: 4, atk: 3, hp: 7, floop: { cost: 2, text: "Creature opposite -3 attack this turn and can't Floop next turn", fn: (u, s) => { const t = unitAt(foe(s), u.lane); if (t) { t.tmpAtk -= 3; t.locked = true; } } } },
+  tortoise: { name: "Reef Tortoise", realm: "coral", type: "creature", cost: 5, atk: 3, hp: 12, trait: "Stubborn", text: "When played, adjacent allies +3 health", onPlay: (u, s) => adjUnits(s, u.lane).forEach(a => { a.maxHp += 3; a.hp += 3; }) },
+  kraken:   { name: "Abyss Kraken", realm: "coral", type: "creature", cost: 7, atk: 7, hp: 11, text: "When played, wash the creature opposite back to its owner's hand", onPlay: (u, s) => bounce(foe(s), u.lane) },
+  riptide:  { name: "Riptide", realm: "coral", type: "spell", cost: 3, target: "enemy", text: "Wash an enemy creature back to its owner's hand", fn: (s, t) => bounce(foe(s), t.lane) },
+  lighthouse:{ name: "Reef Lighthouse", realm: "coral", type: "building", cost: 2, text: "Creature in this lane +1 attack and +3 health", atkBonus: 1, hpBonus: 3 },
 };
+function oppShort() { return OPP.name.replace(/^The /, ""); }
+function bounce(s, i) { const L = G[s].lanes[i], u = L.unit; if (!u) return; L.unit = null; if (G[s].hand.length < 9) G[s].hand.push(u.id); else G[s].discard.push(u.id); removeFig(L); floatText(new THREE.Vector3(LANE_X[i], 1.6, Z[s]), "Washed away!", "#7fd8ff"); logEv(`${u.name} was washed back to ${s === "me" ? "your" : "their"} hand`, s === "me" ? "bad" : "good"); }
 function heal(s, u, n) { if (!u || n <= 0) return; const before = u.hp; snd.heal(); u.hp = Math.min(u.maxHp, u.hp + n); if (u.hp > before) floatText(new THREE.Vector3(LANE_X[u.lane], 1.5, Z[s]), "+" + (u.hp - before), "#7fe0a6"); }
 // decks you can bring, and opponents you can challenge (quest-style ladder)
 const PLAYER_DECKS = [
@@ -298,6 +310,8 @@ const PLAYER_DECKS = [
     cards: ["emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "pyre", "imp", "imp", "witch", "rocket", "brute", "mimic", "forge", "tower", "firestorm", "geyser", "lash", "rally"] },
   { id: "gloom", name: "Gloom & Stone", blurb: "Outlast them: drain, heal and grind.", lands: ["gloom", "gloom", "grumble", "grumble"],
     cards: ["wisp", "wisp", "leech", "leech", "stag", "mourner", "thornback", "golem", "golem", "shield", "drake", "titan", "muncher", "bard", "shrine", "pile", "gravecall", "nap", "lash", "volcano"] },
+  { id: "reef", name: "Reef & Stone", blurb: "Tough shells, then wash their best creature away.", lands: ["coral", "coral", "grumble", "grumble"],
+    cards: ["jelly", "jelly", "crab", "crab", "eel", "eel", "octo", "tortoise", "kraken", "golem", "golem", "shield", "drake", "titan", "lighthouse", "pile", "riptide", "riptide", "lash", "nap"] },
 ];
 const OPPONENTS = [
   { id: "o1", name: "Fizzwater Shade", stars: 1, hp: 28, glow: 0x2fd6c0, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
@@ -306,8 +320,10 @@ const OPPONENTS = [
     cards: ["emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "pyre", "pyre", "rocket", "imp", "imp", "brute", "brute", "witch", "forge", "firestorm", "geyser", "rally", "nap"] },
   { id: "o3", name: "Gloom Warden", stars: 2, hp: 32, glow: 0x8fd14f, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
     cards: ["wisp", "wisp", "leech", "leech", "leech", "stag", "stag", "mourner", "mourner", "thornback", "golem", "drake", "shield", "titan", "shrine", "drake", "gravecall", "nap", "lash", "volcano"] },
-  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 40, glow: 0xff3a1a, magicBonus: 1, momentum: 3, blurb: "The final duel. Cinder and gloom, and one extra magic every turn.", lands: ["cinder", "gloom", "cinder", "gloom"],
-    cards: ["emberling", "ashhound", "ashhound", "magmaw", "pyre", "pyre", "hag", "leech", "leech", "stag", "mourner", "thornback", "thornback", "bard", "mimic", "mimic", "muncher", "firestorm", "gravecall", "rally", "forge", "shrine", "lash", "volcano"] },
+  { id: "o5", name: "Tide Siren", stars: 2, hp: 32, glow: 0xff7fa0, blurb: "Washes your creatures away. Don't overcommit.", lands: ["coral", "coral", "snow", "coral"],
+    cards: ["jelly", "jelly", "crab", "crab", "eel", "eel", "octo", "octo", "tortoise", "kraken", "pup", "pup", "sentry", "yeti", "scholar", "lighthouse", "riptide", "riptide", "frostsnap", "nap"] },
+  { id: "o4", name: "The Ember Wraith", stars: 3, hp: 36, glow: 0xff3a1a, magicBonus: 1, momentum: 2, blurb: "The final duel. Cinder and gloom; from turn 3 it gains one extra magic every turn.", lands: ["cinder", "gloom", "cinder", "gloom"],
+    cards: ["emberling", "ashhound", "ashhound", "magmaw", "pyre", "wisp", "hag", "leech", "leech", "stag", "mourner", "thornback", "thornback", "bard", "mimic", "mimic", "muncher", "firestorm", "gravecall", "rally", "forge", "shrine", "lash", "volcano"] },
 ];
 let MY_DECK = PLAYER_DECKS[0], OPP = OPPONENTS[0];
 
@@ -360,7 +376,7 @@ function standeeTexture(id) {
 }
 // painted field textures from the environment artist replace the procedural ones when present
 const landImg = {};
-for (const k of ["gourd", "snow", "fizz", "grumble", "cinder", "gloom", "empty"]) { const im = new Image(); im.onload = () => { landImg[k] = im; refreshLands(); }; im.src = `assets/env/land_${k}.png`; }
+for (const k of ["gourd", "snow", "fizz", "grumble", "cinder", "gloom", "coral", "empty"]) { const im = new Image(); im.onload = () => { landImg[k] = im; refreshLands(); }; im.src = `assets/env/land_${k}.png`; }
 function refreshLands() { if (!G) return; for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, G[s].lanes[i].land); }
 function landTexture(realm) {
   const img = landImg[realm || "empty"];
@@ -589,6 +605,8 @@ function slashFx(pos, col, big) {
     const a = g.attributes.position.array; for (let i = 0; i < n; i++) { a[i * 3] += vv[i].x * .016; a[i * 3 + 1] += vv[i].y * .016 - k * .02; a[i * 3 + 2] += vv[i].z * .016; } g.attributes.position.needsUpdate = true;
     if (k < 1) requestAnimationFrame(step); else { scene.remove(m, pts); m.geometry.dispose(); g.dispose(); } }; step(); }
 function tweenScale(o, to, ms) { ms *= SPEED; const from = o.scale.x, t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = 1 - Math.pow(1 - k, 3); o.scale.setScalar(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; step(); }
+function hopTo(o, to, ms, h = .5) { ms *= SPEED; return new Promise(res => { const from = o.position.clone(), s0 = o.scale.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = 1 - Math.pow(1 - k, 2); o.position.lerpVectors(from, to, e); o.position.y += Math.sin(Math.PI * k) * h; const sq = 1 + Math.sin(Math.PI * k) * .18; o.scale.set(s0.x / Math.sqrt(sq), s0.y * sq, s0.z / Math.sqrt(sq)); if (k < 1) requestAnimationFrame(step); else { o.scale.copy(s0); res(); } }; step(); }); }
+function recoil(o, dz) { if (!o) return; const home = o.position.clone(), s0 = o.scale.clone(), t0 = performance.now(), ms = 380 * SPEED; const step = () => { const k = Math.min(1, (performance.now() - t0) / ms), w = Math.sin(Math.PI * k) * (1 - k); o.position.set(home.x + Math.sin(k * 40) * .05 * (1 - k), home.y, home.z + dz * w); o.scale.set(s0.x * (1 + w * .25), s0.y * (1 - w * .25), s0.z * (1 + w * .25)); if (k < 1) requestAnimationFrame(step); else { o.position.copy(home); o.scale.copy(s0); } }; step(); }
 function tweenPos(o, to, ms) { ms *= SPEED; return new Promise(res => { const from = o.position.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; o.position.lerpVectors(from, to, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
 function tweenCam(pos, look, ms = 600) { ms *= SPEED; return new Promise(res => { const p0 = camState.pos.clone(), l0 = camState.look.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; camState.pos.lerpVectors(p0, pos, e); camState.look.lerpVectors(l0, look, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
 
@@ -691,7 +709,7 @@ function floatText(world, txt, col) { const p = world.clone().project(cam); cons
 function damage(s, i, n, by, killer) { const u = unitAt(s, i); if (!u || n <= 0) return; u.hp -= n; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + n, "#ff8a6a"); if (u.hp <= 0) kill(s, i, by, killer); }
 function kill(s, i, by, killer) {
   const L = G[s].lanes[i], u = L.unit; if (!u) return;
-  L.unit = null; G[s].discard.push(u.id); removeFig(L);
+  L.unit = null; G[s].discard.push(u.id); removeFig(L); if (s === "me") G.stats.lost++; else G.stats.kills++;
   if (C[u.id].onDeath) C[u.id].onDeath(u, s, killer);
   G[s].lanes.forEach(A => { if (A.unit && C[A.unit.id].onAllyDeath) { C[A.unit.id].onAllyDeath(A.unit, s); floatText(new THREE.Vector3(LANE_X[A.unit.lane], 1.7, Z[s]), "+2 ⚔", "#ffb08f"); } });
   if (killer && killer.hp > 0 && C[killer.id].onKill) C[killer.id].onKill(killer, foe(s));
@@ -709,7 +727,8 @@ function dropChest(i) {
 }
 function hitHero(s, n) {
   if (n <= 0 || G.over) return;
-  G[s].hp -= n; heroAnim(s, "Hit"); snd.hero(); if (s === "me") shake(); logEv(`${s === "me" ? "You take" : "Wraith takes"} ${n} damage`, s === "me" ? "bad" : "good");
+  if (s === "me") G.stats.taken += n; else G.stats.dealt += n;
+  G[s].hp -= n; heroAnim(s, "Hit"); snd.hero(); if (s === "me") shake(); logEv(`${s === "me" ? "You take" : oppShort() + " takes"} ${n} damage`, s === "me" ? "bad" : "good");
   floatText(s === "cpu" ? new THREE.Vector3(0, 2.6, -3.6) : new THREE.Vector3(-4.6, 2.4, 1.2), "-" + n, s === "me" ? "#4ab8ff" : "#ff5a48");
   if (!G[s].comeback && G[s].hp <= 10 && G[s].hp > 0) { G[s].comeback = true; gainMom(s, 2); }
   if (G[s].hp <= 0) endGame(foe(s));
@@ -780,8 +799,9 @@ async function laneFight(s, i) {
     G.history.push({ role, st: mine });
     const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
     const r = resolveClash(as, ds, A, D, u, t);
-    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); if (r.a > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[foe(s)]), new THREE.Color(REALM[C[u.id].realm].col), r.a >= A * 2 && A > 0); if (r.d > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[s]), new THREE.Color(REALM[C[t.id].realm].col), false); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
-    logEv(`${s === "me" ? "You" : "Wraith"}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
+    if (fig) { const home = fig.position.clone(); await hopTo(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 260, .45); if (r.a > 0) recoil(G[foe(s)].lanes[i].fig, Math.sign(Z[foe(s)]) * .35); banner(r.txt, 700); if (r.a > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[foe(s)]), new THREE.Color(REALM[C[u.id].realm].col), r.a >= A * 2 && A > 0); if (r.d > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[s]), new THREE.Color(REALM[C[t.id].realm].col), false); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
+    logEv(`${s === "me" ? "You" : oppShort()}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
+    { G.stats.clashes++; if (r.win === (s === "me" ? "att" : "def")) G.stats.won++; const myHit = s === "me" ? r.a : r.d; if (myHit > G.stats.big) G.stats.big = myHit; if (s === "me" && r.a >= A * 2 && A > 0) G.stats.crits++; }
     if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
     if (r.stagger) u.staggered = true;
     if (r.steal) { G[s].stolen++; G[foe(s)].stolenFrom++; }
@@ -789,7 +809,7 @@ async function laneFight(s, i) {
   } else if (fig) {
     const home = fig.position.clone();
     await tweenCam(s === "me" ? new THREE.Vector3(LANE_X[i] * .6 + 1.8, 2.6, 3.0) : new THREE.Vector3(LANE_X[i] * .6 + 2.4, 2.6, -1.0), s === "me" ? new THREE.Vector3(0, 1.4, -3.2) : new THREE.Vector3(-4.0, 1.0, 1.4), 380);
-    await tweenPos(fig, new THREE.Vector3(home.x * .7, home.y + .3, s === "me" ? -2.6 : 2.6), 260);
+    await hopTo(fig, new THREE.Vector3(home.x * .7, home.y + .3, s === "me" ? -2.6 : 2.6), 300, .8);
     const n = atkOf(s, u); slashFx(s === "me" ? new THREE.Vector3(0, 2.4, -3.8) : new THREE.Vector3(-4.8, 2.0, 1.2), new THREE.Color(REALM[C[u.id].realm].col), n >= 6); if (C[u.id].drain) heal(s, u, n); hitHero(foe(s), n); banner(`${n} damage!`, 600);
     await tweenPos(fig, home, 320);
   }
@@ -799,7 +819,7 @@ async function laneFight(s, i) {
 // ===================================================================================== TURN FLOW
 async function newGame() {
   for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach(L => { if (L.fig) scene.remove(L.fig); if (L.bfig) scene.remove(L.bfig); });
-  G = { me: newSide("me"), cpu: newSide("cpu"), active: null, over: false, history: [] }; G.cpu.momentum = OPP.momentum || 0;
+  G = { me: newSide("me"), cpu: newSide("cpu"), active: null, over: false, history: [], stats: { dealt: 0, taken: 0, kills: 0, lost: 0, won: 0, clashes: 0, crits: 0, big: 0 } }; G.cpu.momentum = OPP.momentum || 0;
   for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, null);
   for (const s in heroes) heroAnim(s, "Idle");
   $("over").hidden = true; $("clash").hidden = true; sel = null;
@@ -817,14 +837,14 @@ async function landsPlaced() {
   const first = Math.random() < .5 ? "me" : "cpu";
   const t0 = performance.now(); spinner.userData.spin = 0; const r0 = spinner.rotation.y, target = r0 + 10 + (first === "me" ? Math.PI / 2 : -Math.PI / 2) - ((r0 + 10) % (Math.PI * 2)) + Math.PI * 2;
   await new Promise(res => { const step = () => { const k = Math.min(1, (performance.now() - t0) / 1400); spinner.rotation.y = r0 + (target - r0) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
-  await banner(first === "me" ? "You go first!" : "Wraith goes first!", 1100); spinner.visible = false;
+  await banner(first === "me" ? "You go first!" : oppShort() + " goes first!", 1100); spinner.visible = false;
   G.first = first;
   for (let k = 0; k < 5; k++) { draw("me"); draw("cpu"); }
   startTurn(first);
 }
 async function startTurn(s) {
   if (G.over) return; G.active = s; const P = G[s]; P.turn++;
-  P.magic = (opts.classic ? 5 : Math.min(10, 2 + P.turn) + (s !== G.first && P.turn === 1 ? 1 : 0)) + P.stolen - P.stolenFrom; P.magic = Math.max(0, P.magic) + (s === "cpu" ? OPP.magicBonus || 0 : 0); P.stolen = 0; P.stolenFrom = 0;
+  P.magic = (opts.classic ? 5 : Math.min(10, 2 + P.turn) + (s !== G.first && P.turn === 1 ? 1 : 0)) + P.stolen - P.stolenFrom; P.magic = Math.max(0, P.magic) + (s === "cpu" && P.turn >= 3 ? OPP.magicBonus || 0 : 0); P.stolen = 0; P.stolenFrom = 0;
   P.hype = false; P.chestThisTurn = false;
   P.lanes.forEach(L => { if (L.unit) { L.unit.flooped = false; L.unit.tmpAtk = 0; if (L.bld && C[L.bld].healStart) heal(s, L.unit, C[L.bld].healStart); } });
   P.maxMagic = P.magic;
@@ -852,11 +872,13 @@ async function battle(s) {
 }
 function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; startTurn(foe(s)); }
 function endGame(winner) {
-  if (G.over) return; G.over = true; phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
+  if (G.over) return; G.over = true; document.querySelectorAll("#ovStats,.unlock").forEach(e => e.remove()); phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
   setTimeout(async () => {
     await banner("K.O.!", 1200);
-    (winner === "me" ? snd.win : snd.lose)(); $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} crumbles to ash in ${G.me.turn} turns. Tap your chests to open them.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
+    (winner === "me" ? snd.win : snd.lose)(); $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} is beaten in ${G.me.turn} turns. Tap your chests to open them.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
     $("loot").innerHTML = winner === "me" ? Array.from({ length: G.me.chests + 1 }, (_, k) => `<div class="chest" data-k="${k}">${k === G.me.chests ? "Win" : "Chest"}</div>`).join("") : "";
+    const S = G.stats, nextO = OPPONENTS[OPPONENTS.indexOf(OPP) + 1], fresh = winner === "me" && nextO && loadWins()[OPP.id] === 1;
+    $("loot").insertAdjacentHTML("beforebegin", `<div class="stats" id="ovStats"><div><b>${S.dealt}</b>damage dealt</div><div><b>${S.taken}</b>damage taken</div><div><b>${S.kills}</b>creatures destroyed</div><div><b>${S.won}/${S.clashes}</b>clashes won</div><div><b>${S.big}</b>biggest hit</div><div><b>${S.crits}</b>criticals</div></div>${fresh ? `<div class="unlock">🔓 New duel unlocked: <b>${nextO.name}</b></div>` : ""}`);
     $("over").hidden = false;
   }, 1500);
 }
@@ -865,13 +887,13 @@ function endGame(winner) {
 function playCard(s, hi, lane, target) {
   const P = G[s], id = P.hand[hi], c = C[id]; if (c.cost > P.magic) return false;
   P.magic -= c.cost; P.hand.splice(hi, 1); if (c.type === "spell") snd.floop();
-  logEv(`${s === "me" ? "You" : "Wraith"} played ${c.name}`); if (s === "cpu") showCpuCard(id);
+  logEv(`${s === "me" ? "You" : oppShort()} played ${c.name}`); if (s === "cpu") showCpuCard(id);
   if (c.type === "creature") placeUnit(s, lane, id);
   else if (c.type === "building") { setBuilding(s, lane, id); const u = unitAt(s, lane); if (u && c.hpBonus) { u.hp += c.hpBonus; u.maxHp += c.hpBonus; } }
   else { P.discard.push(id); c.fn(s, target); floatText(new THREE.Vector3(target != null && typeof target === "object" ? LANE_X[target.lane] : LANE_X[target ?? 1], 1.8, 0), c.name, REALM[c.realm].col); }
   return true;
 }
-function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; snd.floop(); f.fn(u, s); logEv(`${s === "me" ? "You" : "Wraith"} flooped ${u.name}: ${f.text}`); if (s === "cpu") showCpuCard(u.id); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
+function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; snd.floop(); f.fn(u, s); logEv(`${s === "me" ? "You" : oppShort()} flooped ${u.name}: ${f.text}`); if (s === "cpu") showCpuCard(u.id); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
 function heroPower(s) {
   const P = G[s]; if (P.charge > 0) return false;
   if (s === "me") { const t = G.cpu.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a))[0]; if (!t) return false; heroAnim("me", "Attack"); const ln = t.lane; damage("cpu", ln, 4, "me"); if (!unitAt("cpu", ln)) { G.me.hp = Math.min(G.me.maxHp, G.me.hp + 4); floatText(new THREE.Vector3(-3.4, 2.4, 3.2), "+4", "#7fe0a6"); } banner("Soul Harvest!", 800); }
@@ -895,7 +917,7 @@ async function cpuTurn() {
   for (const [hi, id] of P.hand.entries()) if (id === "nap" && C[id].cost <= P.magic) { const t = P.lanes.map(L => L.unit).filter(u => u && u.hp <= u.maxHp - 5)[0]; if (t) { playCard("cpu", hi, null, t); hud(); await sleep(450); break; } }
   for (let l = 0; l < 4; l++) { const u = unitAt("cpu", l); if (u && C[u.id].floop && C[u.id].floop.cost <= P.magic && !u.locked) { floop("cpu", l); hud(); await sleep(450); } }
   { const hi = P.hand.findIndex(id => id === "rally" && C[id].cost <= P.magic); if (hi >= 0 && P.lanes.filter(L => L.unit).length >= 2) { playCard("cpu", hi, null, null); hud(); await sleep(500); } }
-  if (P.momentum >= 10) { P.momentum -= 10; P.hype = true; P.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); banner("Wraith: HYPE!", 700); }
+  if (P.momentum >= 10) { P.momentum -= 10; P.hype = true; P.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); banner(OPP.name.replace(/^The /, "") + ": HYPE!", 700); }
   await sleep(300); battle("cpu");
 }
 
