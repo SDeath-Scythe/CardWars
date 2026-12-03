@@ -712,13 +712,20 @@ function resolveClash(as, ds, A, D, att, def) {
   if (as === "Feint" && ds === "Guard" && def.trait === "Stubborn") { a = half(A); txt = "Stubborn guard holds"; }
   return { a, d, win, stagger, steal, txt };
 }
-function cpuPick(role) {
+function cpuPick(role, A, D, att, def) {
   const hist = G.history.filter(h => h.role !== role).slice(-6).map(h => h.st);
   if (hist.length >= 3 && Math.random() < .45) { const fav = [...hist].sort((x, y) => hist.filter(v => v === y).length - hist.filter(v => v === x).length)[0]; const ctr = { Strike: "Brace", Smash: "Guard", Feint: "Dodge", Guard: "Feint", Dodge: "Smash", Brace: "Feint" }[fav]; if ((role === "att" ? ATK : DEF)[ctr]) return ctr; }
-  const w = role === "att" ? [["Smash", .45], ["Strike", .35], ["Feint", .2]] : [["Brace", .4], ["Guard", .35], ["Dodge", .25]]; let r = Math.random(); for (const [k, p] of w) if ((r -= p) <= 0) return k; return w[0][0];
+  let w = role === "att" ? [["Smash", .45], ["Strike", .35], ["Feint", .2]] : [["Brace", .4], ["Guard", .35], ["Dodge", .25]];
+  if (A != null) {   // read the board: protect fragile creatures, go for kills
+    const m = Object.fromEntries(w);
+    if (role === "att") { if (att.hp <= D + 2) { m.Smash *= .5; m.Feint *= 1.8; } if (A * 2 >= def.hp && A < def.hp) m.Smash *= 1.6; if (A >= def.hp) m.Strike *= 1.6; }
+    else { if (def.hp <= A) { m.Dodge *= 2; m.Brace *= .6; } if (D + 2 >= att.hp) m.Brace *= 1.8; if (def.hp > A * 2) m.Guard *= .6; }
+    const tot = Object.values(m).reduce((a, b) => a + b, 0); w = Object.entries(m).map(([k, v]) => [k, v / tot]);
+  }
+  let r = Math.random(); for (const [k, p] of w) if ((r -= p) <= 0) return k; return w[0][0];
 }
 function askStance(attSide, att, def) {
-  const role = attSide === "me" ? "att" : "def", cpuSt = cpuPick(role === "att" ? "def" : "att");
+  const role = attSide === "me" ? "att" : "def", cpuSt = cpuPick(role === "att" ? "def" : "att", atkOf(attSide, att), atkOf(foe(attSide), def), att, def);
   if (opts.quick) return Promise.resolve({ mine: role === "att" ? "Strike" : "Guard", cpuSt, pump: 0 });
   return new Promise(res => {
     const A = atkOf(attSide, att), D = atkOf(foe(attSide), def);
@@ -740,7 +747,7 @@ function askStance(attSide, att, def) {
       $("kSwitch").onclick = () => { G.me.momentum -= 4; mine = null; [...$("kSt").children].forEach(x => { x.disabled = false; x.classList.remove("pick"); }); $("kRes").textContent = `Switch-up! They're locked on ${cpuSt}.`; $("kOk").hidden = true; $("kSwitch").hidden = true; hud(); };
       $("kOk").onclick = () => { $("clash").hidden = true; res({ mine, cpuSt, pump }); };
     };
-    $("clash").hidden = false;
+    $("clash").hidden = false; if (TUT && !TUT.clash) { TUT.clash = 1; $("kRes").innerHTML = `<span style="color:var(--sub);font-weight:700">Secret pick! Smash beats Dodge, Feint beats Guard, Strike is safe. Brace punishes Strike.</span>`; }
   });
 }
 
@@ -810,7 +817,8 @@ async function startTurn(s) {
   phase = s === "me" ? "play" : "cpu"; sel = null; hud();
   if (s === "me") snd.turn(); await banner(s === "me" ? "Your Turn" : "Opponent's Turn", 900);
   P.lanes.forEach(L => { if (L.unit) L.unit.locked = false; });
-  if (s === "me") hint("Drag cards onto your lanes. Tap FLOOP for abilities. Press BATTLE! when you're done."); else cpuTurn();
+  if (s === "me") { hint("Drag cards onto your lanes. Tap FLOOP for abilities. Press BATTLE! when you're done."); if (P.turn === 1) coach("t1", "The glowing lanes match your selected card's land. Bigger number in the blue orb = more magic to spend. It grows every turn."); else if (P.turn === 2) coach("t2", "Green FLOOP buttons fire a creature's ability once per turn. Tap your hero portrait when it says READY!"); else if (P.momentum >= 2) coach("mom", "You have Momentum! In a clash, Read (2) shows their stance before you pick."); }
+  else cpuTurn();
 }
 async function battle(s) {
   if (G.over) return; const P = G[s];
@@ -876,6 +884,8 @@ async function cpuTurn() {
 }
 
 // ===================================================================================== HUD
+const TUT = (() => { try { return localStorage.getItem("lr_tut") ? null : {}; } catch (e) { return null; } })();
+function coach(key, text) { if (!TUT || TUT[key]) return; TUT[key] = 1; hint("💡 " + text); if (Object.keys(TUT).length >= 4) try { localStorage.setItem("lr_tut", "1"); } catch (e) {} }
 function hint(t) { $("hint").textContent = t; $("hint").hidden = !t; }
 function logEv(t, cls = "") { if (!G) return; G.log = G.log || []; G.log.push({ t, cls }); if (G.log.length > 60) G.log.shift(); if (!$("log").hidden) renderLog(); }
 function renderLog() { $("log").innerHTML = (G && G.log || []).slice().reverse().map(e => `<div class="${e.cls}">${e.t}</div>`).join("") || "<div>Nothing yet.</div>"; }
