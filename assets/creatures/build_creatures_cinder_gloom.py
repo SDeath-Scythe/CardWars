@@ -855,13 +855,13 @@ def build_wisp():
 
 
 def build_leech():
-    mats({"slime": ("#46602f", 0.0, 0.25), "belly": ("#93a35e", 0.0, 0.35), "deep": ("#141a12", 0.0, 0.7),
+    mats({"slime": ("#33492a", 0.0, 0.4), "belly": ("#93a35e", 0.0, 0.35), "deep": ("#141a12", 0.0, 0.7),
           "glow": GLOOM["glow"], "bone": GLOOM["bone"], "violet": GLOOM["violet"]})
     N = 16
     L = 0.85
     def radius(t):  # 0 tail -> 1 head
         if t < 0.45:
-            r = 0.06 + 0.17 * math.sin(t / 0.45 * math.pi / 2) ** 0.7
+            r = 0.035 + 0.195 * math.sin(t / 0.45 * math.pi / 2) ** 1.1
         else:
             r = 0.23 - 0.1 * ((t - 0.45) / 0.55) ** 1.2
         return r * (1.0 + 0.08 * math.cos(t * 2 * math.pi * 6))
@@ -1134,7 +1134,7 @@ BUILDERS = {
 SCALE = {"magmaw": 1.23, "ashhound": 0.97, "pyre": 0.83, "hag": 0.98, "forge": 0.93, "wisp": 0.91, "leech": 1.55,
          "stag": 0.93, "thornback": 1.1}
 POST = {cid: (lambda k: (lambda co: co * k))(k) for cid, k in SCALE.items()}
-CAM = {"stag": {"az": 48}, "leech": {"az": 72}}
+CAM = {"stag": {"az": 48}, "leech": {"az": 52}}
 
 # ====================================================================== assemble / export / render
 def assemble(cid):
