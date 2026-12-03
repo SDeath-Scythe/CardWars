@@ -1045,8 +1045,10 @@ async function cpuTurn() {
 // ===================================================================================== SAVE / RESUME + PASS & PLAY
 function saveGame(resume) {
   if (!G || G.over) return; G.resume = resume;
-  try { localStorage.setItem("lr_save", JSON.stringify({ v: 1, deck: MY_DECK, opp: OPP, pvp: PVP, net: NET && { ...NET, room: undefined, wake: undefined, onPick: undefined, leaving: undefined }, G }, (k, v) => k === "fig" || k === "bfig" ? undefined : v)); } catch (e) {}
+  try { localStorage.setItem("lr_save", JSON.stringify({ v: 1, deck: MY_DECK, opp: OPP, pvp: PVP, net: netSnap(), G }, (k, v) => k === "fig" || k === "bfig" ? undefined : v)); } catch (e) {}
 }
+function netSnap() { return NET && { ...NET, room: undefined, wake: undefined, onPick: undefined, leaving: undefined }; }
+function saveNetOnly() { try { const raw = localStorage.getItem("lr_save"); if (!raw) return; const sv = JSON.parse(raw); if (!sv.net) return; sv.net = netSnap(); localStorage.setItem("lr_save", JSON.stringify(sv)); } catch (e) {} }
 function clearSave() { try { localStorage.removeItem("lr_save"); } catch (e) {} }
 function loadSave() { try { const sv = JSON.parse(localStorage.getItem("lr_save") || "null"); if (sv && sv.v === 1 && sv.G && sv.G.me && sv.G.cpu && sv.G.resume && !sv.G.over && [sv.G.me, sv.G.cpu].every(P => P.lanes.every(L => !L.unit || C[L.unit.id]))) return sv; } catch (e) {} return null; }
 function setPortraits() {
@@ -1177,7 +1179,9 @@ function netRecv(d, sameTab) {
   if (typeof d.ack === "number") { NET.out = NET.out.filter(m => m.n > d.ack); return; }
   const m = d.m; if (!m || typeof m.n !== "number" || m.n > NET.inN + 200) return;
   if (m.n > NET.inN) NET.buf[m.n] = m;
+  const had = NET.inN;
   while (NET.buf[NET.inN + 1]) { const x = NET.buf[++NET.inN]; delete NET.buf[NET.inN]; try { netHandle(x); } catch (e) { console.warn("net:", e); } }
+  if (NET.inN !== had) saveNetOnly();   // persist what we're about to ack, so a refresh can't lose it
   netEmit({ f: NET.role, ack: NET.inN });
 }
 function netWake() { const w = NET && NET.wake; if (NET) NET.wake = null; if (w) w(); if (NET && NET.onPick) NET.onPick(); }
