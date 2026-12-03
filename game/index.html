@@ -152,6 +152,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
     <label><input type="checkbox" id="optQuick"> Quick fights (auto stances)</label>
     <label><input type="checkbox" id="optLite"> Low effects (faster on weak devices)</label>
     <label><input type="checkbox" id="optFast"> Fast animations</label>
+    <label><input type="checkbox" id="optSfx" checked> Sound effects</label>
+    <label><input type="checkbox" id="optMusic" checked> Ambient music</label>
     <button class="btn" id="optMenu">Change deck / opponent</button>
     <button class="btn" id="optRestart">Restart duel</button>
   </div>
@@ -207,6 +209,30 @@ const $ = (id) => document.getElementById(id);
 let SPEED = /[?&]fast/.test(location.search) ? .08 : 1;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms * SPEED));
 const rnd = (n) => Math.floor(Math.random() * n);
+// ---- tiny synthesized sound kit (WebAudio, no files)
+const SFX = { on: true, music: true, ctx: null, bus: null, drone: null };
+function actx() { if (!SFX.ctx) { try { SFX.ctx = new (window.AudioContext || window.webkitAudioContext)(); SFX.bus = SFX.ctx.createGain(); SFX.bus.gain.value = .5; SFX.bus.connect(SFX.ctx.destination); } catch (e) { SFX.on = false; } } if (SFX.ctx && SFX.ctx.state === "suspended") SFX.ctx.resume(); return SFX.ctx; }
+function tone(f, d, type = "sine", vol = .25, slide = 0, delay = 0) { const a = actx(); if (!a || !SFX.on) return; const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(SFX.bus); o.start(t); o.stop(t + d + .02); }
+function noise(d, vol = .3, hp = 800, delay = 0) { const a = actx(); if (!a || !SFX.on) return; const t = a.currentTime + delay, b = a.createBuffer(1, a.sampleRate * d, a.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length); const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = "highpass"; f.frequency.value = hp; g.gain.value = vol; src.buffer = b; src.connect(f); f.connect(g); g.connect(SFX.bus); src.start(t); }
+const snd = {
+  place: () => { tone(180, .12, "triangle", .3, -60); noise(.08, .15, 2000); },
+  card: () => tone(660, .06, "triangle", .12),
+  hit: () => { noise(.18, .35, 400); tone(120, .2, "square", .12, -70); },
+  crit: () => { noise(.25, .4, 300); tone(90, .35, "sawtooth", .18, -50); tone(880, .15, "triangle", .12, 400, .02); },
+  block: () => { tone(1200, .12, "square", .1, -600); noise(.06, .2, 3000); },
+  floop: () => { tone(400, .12, "sine", .2, 500); tone(800, .1, "sine", .12, 400, .08); },
+  heal: () => { tone(520, .2, "sine", .14, 260); tone(780, .25, "sine", .1, 200, .1); },
+  hero: () => { noise(.3, .4, 200); tone(70, .4, "sawtooth", .2, -30); },
+  turn: () => { tone(392, .14, "triangle", .14); tone(523, .2, "triangle", .14, 0, .12); },
+  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .35, "triangle", .18, 0, i * .14)),
+  lose: () => [392, 330, 262, 196].forEach((f, i) => tone(f, .4, "sawtooth", .1, 0, i * .18)),
+  clash: () => { tone(300, .08, "square", .1); tone(450, .1, "square", .1, 0, .07); },
+};
+function setMusic(on) { SFX.music = on; const a = actx(); if (!a) return; if (on && !SFX.drone) { const g = a.createGain(); g.gain.value = .0; g.connect(SFX.bus); const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520; lp.connect(g);
+    [55, 82.4, 110, 164.8].forEach((f, i) => { const o = a.createOscillator(); o.type = i % 2 ? "triangle" : "sine"; o.frequency.value = f; const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = .05 + i * .03; lg.gain.value = f * .006; lfo.connect(lg); lg.connect(o.frequency); o.connect(lp); o.start(); lfo.start(); });
+    g.gain.linearRampToValueAtTime(.12, a.currentTime + 3); SFX.drone = g; }
+  else if (SFX.drone) SFX.drone.gain.linearRampToValueAtTime(on ? .12 : 0, a.currentTime + 1); }
+addEventListener("pointerdown", () => { if (SFX.music && !SFX.drone) setMusic(true); }, { once: true });
 
 // ===================================================================================== CARD DATA
 const REALM = { gourd: { name: "Gourdlands", col: "#e08a2a", dark: "#3a2208" }, snow: { name: "Snowcone Steppes", col: "#7cc8f2", dark: "#0e2a3c" },
@@ -260,7 +286,7 @@ const C = {
   rally:    { name: "Rally Horn", realm: "prism", type: "spell", cost: 2, target: "none", text: "All your creatures +2 attack this turn", fn: (s) => G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk += 2; }) },
   frostsnap:{ name: "Frost Snap", realm: "snow", type: "spell", cost: 2, target: "enemy", text: "2 damage and freeze an enemy creature (it skips its next attack)", fn: (s, t) => { t.staggered = true; damage(foe(s), t.lane, 2, s); } },
 };
-function heal(s, u, n) { if (!u || n <= 0) return; const before = u.hp; u.hp = Math.min(u.maxHp, u.hp + n); if (u.hp > before) floatText(new THREE.Vector3(LANE_X[u.lane], 1.5, Z[s]), "+" + (u.hp - before), "#7fe0a6"); }
+function heal(s, u, n) { if (!u || n <= 0) return; const before = u.hp; snd.heal(); u.hp = Math.min(u.maxHp, u.hp + n); if (u.hp > before) floatText(new THREE.Vector3(LANE_X[u.lane], 1.5, Z[s]), "+" + (u.hp - before), "#7fe0a6"); }
 // decks you can bring, and opponents you can challenge (quest-style ladder)
 const PLAYER_DECKS = [
   { id: "harvest", name: "Harvest & Frost", blurb: "Big gourd hitters behind sturdy ice walls.", lands: ["gourd", "gourd", "snow", "snow"],
@@ -642,7 +668,7 @@ function placeUnit(s, i, id) {
   const L = G[s].lanes[i];
   if (L.unit) { G[s].discard.push(L.unit.id); removeFig(L); }   // replacing a creature sends the old one to the discard pile
   const u = mkUnit(id, i); L.unit = u; if (L.bld && C[L.bld].hpBonus) { u.hp += C[L.bld].hpBonus; u.maxHp += C[L.bld].hpBonus; }
-  if (C[id].onPlay) C[id].onPlay(u, s); L.fig = makeStandee(s, i, id);
+  if (C[id].onPlay) C[id].onPlay(u, s); L.fig = makeStandee(s, i, id); snd.place();
 }
 function removeFig(L) { const f = L.fig; L.fig = null; if (!f) return; const t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / 450); f.position.y = .08 - k * .9; f.rotation.z = k * .6; if (f.userData.card) f.userData.card.material.opacity = 1 - k; if (k < 1) requestAnimationFrame(step); else scene.remove(f); }; step(); }
 function floatText(world, txt, col) { const p = world.clone().project(cam); const d = document.createElement("div"); d.className = "dmg"; d.textContent = txt; d.style.color = col; d.style.left = ((p.x + 1) / 2 * innerWidth) + "px"; d.style.top = ((1 - p.y) / 2 * innerHeight) + "px"; $("hud").appendChild(d); setTimeout(() => d.remove(), 1100); }
@@ -667,7 +693,7 @@ function dropChest(i) {
 }
 function hitHero(s, n) {
   if (n <= 0 || G.over) return;
-  G[s].hp -= n; heroAnim(s, "Hit"); if (s === "me") shake(); logEv(`${s === "me" ? "You take" : "Wraith takes"} ${n} damage`, s === "me" ? "bad" : "good");
+  G[s].hp -= n; heroAnim(s, "Hit"); snd.hero(); if (s === "me") shake(); logEv(`${s === "me" ? "You take" : "Wraith takes"} ${n} damage`, s === "me" ? "bad" : "good");
   floatText(s === "cpu" ? new THREE.Vector3(0, 2.6, -3.6) : new THREE.Vector3(-4.6, 2.4, 1.2), "-" + n, s === "me" ? "#4ab8ff" : "#ff5a48");
   if (!G[s].comeback && G[s].hp <= 10 && G[s].hp > 0) { G[s].comeback = true; gainMom(s, 2); }
   if (G[s].hp <= 0) endGame(foe(s));
@@ -705,7 +731,7 @@ function askStance(attSide, att, def) {
     mom();
     $("kSt").innerHTML = Object.entries(role === "att" ? ATK : DEF).map(([k, v]) => `<button data-s="${k}">${k}<small>${v}</small></button>`).join("");
     $("kSt").onclick = (e) => {
-      const b = e.target.closest("[data-s]"); if (!b || mine) return; mine = b.dataset.s;
+      const b = e.target.closest("[data-s]"); if (!b || mine) return; mine = b.dataset.s; snd.clash();
       [...$("kSt").children].forEach(x => { x.disabled = x !== b; x.classList.toggle("pick", x === b); });
       const as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
       const rr = resolveClash(as, ds, A + (role === "att" ? pump : 0), D + (role === "def" ? pump : 0), att, def), meWin = rr.win === role, col = meWin ? "#7fe0a6" : rr.win === "draw" ? "#ffd166" : "#ff8a6a";
@@ -731,7 +757,7 @@ async function laneFight(s, i) {
     G.history.push({ role, st: mine });
     const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
     const r = resolveClash(as, ds, A, D, u, t);
-    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
+    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
     logEv(`${s === "me" ? "You" : "Wraith"}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
     if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
     if (r.stagger) u.staggered = true;
@@ -782,7 +808,7 @@ async function startTurn(s) {
   if (!(s === G.first && P.turn === 1)) draw(s);
   if (P.charge > 0) P.charge--;
   phase = s === "me" ? "play" : "cpu"; sel = null; hud();
-  await banner(s === "me" ? "Your Turn" : "Opponent's Turn", 900);
+  if (s === "me") snd.turn(); await banner(s === "me" ? "Your Turn" : "Opponent's Turn", 900);
   P.lanes.forEach(L => { if (L.unit) L.unit.locked = false; });
   if (s === "me") hint("Drag cards onto your lanes. Tap FLOOP for abilities. Press BATTLE! when you're done."); else cpuTurn();
 }
@@ -805,7 +831,7 @@ function endGame(winner) {
   if (G.over) return; G.over = true; phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
   setTimeout(async () => {
     await banner("K.O.!", 1200);
-    $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} crumbles to ash in ${G.me.turn} turns. Tap your chests to open them.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
+    (winner === "me" ? snd.win : snd.lose)(); $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} crumbles to ash in ${G.me.turn} turns. Tap your chests to open them.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
     $("loot").innerHTML = winner === "me" ? Array.from({ length: G.me.chests + 1 }, (_, k) => `<div class="chest" data-k="${k}">${k === G.me.chests ? "Win" : "Chest"}</div>`).join("") : "";
     $("over").hidden = false;
   }, 1500);
@@ -814,14 +840,14 @@ function endGame(winner) {
 // ---- actions
 function playCard(s, hi, lane, target) {
   const P = G[s], id = P.hand[hi], c = C[id]; if (c.cost > P.magic) return false;
-  P.magic -= c.cost; P.hand.splice(hi, 1);
+  P.magic -= c.cost; P.hand.splice(hi, 1); if (c.type === "spell") snd.floop();
   logEv(`${s === "me" ? "You" : "Wraith"} played ${c.name}`); if (s === "cpu") showCpuCard(id);
   if (c.type === "creature") placeUnit(s, lane, id);
   else if (c.type === "building") { setBuilding(s, lane, id); const u = unitAt(s, lane); if (u && c.hpBonus) { u.hp += c.hpBonus; u.maxHp += c.hpBonus; } }
   else { P.discard.push(id); c.fn(s, target); floatText(new THREE.Vector3(target != null && typeof target === "object" ? LANE_X[target.lane] : LANE_X[target ?? 1], 1.8, 0), c.name, REALM[c.realm].col); }
   return true;
 }
-function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; f.fn(u, s); logEv(`${s === "me" ? "You" : "Wraith"} flooped ${u.name}: ${f.text}`); if (s === "cpu") showCpuCard(u.id); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
+function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; snd.floop(); f.fn(u, s); logEv(`${s === "me" ? "You" : "Wraith"} flooped ${u.name}: ${f.text}`); if (s === "cpu") showCpuCard(u.id); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
 function heroPower(s) {
   const P = G[s]; if (P.charge > 0) return false;
   if (s === "me") { const t = G.cpu.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a))[0]; if (!t) return false; heroAnim("me", "Attack"); const ln = t.lane; damage("cpu", ln, 4, "me"); if (!unitAt("cpu", ln)) { G.me.hp = Math.min(G.me.maxHp, G.me.hp + 4); floatText(new THREE.Vector3(-3.4, 2.4, 3.2), "+4", "#7fe0a6"); } banner("Soul Harvest!", 800); }
@@ -962,6 +988,8 @@ $("optQuick").onchange = e => { opts.quick = e.target.checked; };
 $("optLite").checked = LITE; $("optLite").onchange = e => setLite(e.target.checked);
 $("optRestart").onclick = () => { $("menu").hidden = true; newGame(); };
 $("optFast").onchange = e => { SPEED = e.target.checked ? .5 : 1; };
+$("optSfx").onchange = e => { SFX.on = e.target.checked; };
+$("optMusic").onchange = e => setMusic(e.target.checked);
 $("optMenu").onclick = () => { $("menu").hidden = true; openStart(); };
 $("logBtn").onclick = () => { $("log").hidden = !$("log").hidden; if (!$("log").hidden) renderLog(); };
 $("again").onclick = () => newGame();
