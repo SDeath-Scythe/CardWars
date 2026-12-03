@@ -105,6 +105,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .chest.card-drop{width:92px;height:auto;padding:4px;display:flex;flex-direction:column;gap:3px;font-size:10px;line-height:1.2;animation:pop .45s ease-out}.chest.card-drop img{width:100%;height:58px;object-fit:cover;border-radius:6px}
 .chest.card-drop.rare{border-color:#4fa8ff;box-shadow:0 0 14px #4fa8ff}.chest.card-drop.epic{border-color:#c77dff;box-shadow:0 0 18px #c77dff}
 @keyframes pop{0%{transform:scale(.4) rotate(-8deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pick.ghost{border-style:dashed;border-color:#8f9cff}
 .daily{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#3a2a0c,#16303a);border:2px solid #e7b866;border-radius:14px;padding:10px 14px;margin:6px 0 4px}.daily .dt{font:400 24px/1 "Pirata One",serif;color:#ffd77a}.daily .db{font-size:13px;color:#d9e6ea;margin-top:3px}.daily .btn{flex:0 0 auto;font-size:13px;padding:8px 12px;background:#e7b866;color:#2a1a05;border-color:#ffe2a3}
 body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibility:hidden}
 .chest.open{background:#1f3a44;border-color:#4a7d8c;cursor:default;font-size:12px}
@@ -955,7 +956,7 @@ function endGame(winner) {
     await banner("K.O.!", 1200);
     (winner === "me" ? snd.win : snd.lose)(); $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} is beaten in ${G.me.turn} turns. Tap your chests: they can hold new cards for the deck builder.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
     $("loot").innerHTML = winner === "me" ? Array.from({ length: G.me.chests + 1 }, (_, k) => `<div class="chest" data-k="${k}">${k === G.me.chests ? "Win" : "Chest"}</div>`).join("") : "";
-    const S = G.stats, nextO = OPPONENTS[OPPONENTS.indexOf(OPP) + 1], fresh = winner === "me" && OPP.id !== "daily" && nextO && loadWins()[OPP.id] === 1;
+    const S = G.stats, nextO = OPPONENTS[OPPONENTS.indexOf(OPP) + 1], fresh = winner === "me" && OPPONENTS.includes(OPP) && nextO && loadWins()[OPP.id] === 1;
     $("loot").insertAdjacentHTML("beforebegin", `<div class="stats" id="ovStats"><div><b>${S.dealt}</b>damage dealt</div><div><b>${S.taken}</b>damage taken</div><div><b>${S.kills}</b>creatures destroyed</div><div><b>${S.won}/${S.clashes}</b>clashes won</div><div><b>${S.big}</b>biggest hit</div><div><b>${S.crits}</b>criticals</div></div>${fresh ? `<div class="unlock">🔓 New duel unlocked: <b>${nextO.name}</b></div>` : ""}${G.dailyPrize ? `<div class="unlock">☀ ${G.dailyPrize}</div>` : ""}`);
     $("over").hidden = false;
   }, 1500);
@@ -1148,18 +1149,20 @@ function dailySetup() {
 }
 const dailyDone = () => store("lr_daily", 0) === dayKey();
 function openStart() {
-  if (OPP.id === "daily") OPP = OPPONENTS[0]; if (MY_DECK.id === "daily") MY_DECK = PLAYER_DECKS[0];
+  if (OPP.id === "daily" || (OPP.id === "ghost" && !ghostOpp())) OPP = OPPONENTS[0]; if (OPP.id === "ghost") OPP = ghostOpp(); if (MY_DECK.id === "daily") MY_DECK = PLAYER_DECKS[0];
   { const D = dailySetup(); $("pDaily").innerHTML = `<div><div class="dt">☀ Daily Duel</div><div class="db">Play <b>${D.deck.name}</b> against <b>${D.opp.name}</b> (+4 health). ${dailyDone() ? "✓ Beaten today. New duel tomorrow." : "First win today: a new card or 150 coins."}</div></div><button class="btn" id="dailyGo">${dailyDone() ? "Play again" : "Play today's duel"}</button>`; }
   const wins = loadWins();
   const cd = customDeck(); const decks = cd ? [...PLAYER_DECKS, cd] : PLAYER_DECKS; if (MY_DECK.id === "custom" && cd) MY_DECK = cd;
   $("pDecks").innerHTML = decks.map(d => `<button class="pick ${d === MY_DECK ? "on" : ""}" data-d="${d.id}"><div class="t">${d.name}</div><div class="lands">${d.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${d.blurb}</div></button>`).join("") + `<button class="pick" id="openB"><div class="t">${cd ? "Edit My Deck" : "+ Build a deck"}</div><div class="b">Choose 2 realms and 20 cards from all ${Object.keys(C).length} cards.</div></button>`;
   const locked = (k) => k > 0 && !wins[OPPONENTS[k - 1].id] && !/[?&]unlock/.test(location.search);
   if (locked(OPPONENTS.indexOf(OPP))) OPP = OPPONENTS[0];
-  $("pOpps").innerHTML = OPPONENTS.map((o, k) => locked(k) ? `<button class="pick lockd" disabled><div class="t">🔒 ${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="b">Beat ${OPPONENTS[k - 1].name} to unlock.</div></button>` : `<button class="pick ${o === OPP ? "on" : ""}" data-o="${o.id}"><div class="step">Duel ${k + 1}</div><div class="t">${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="lands">${o.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${o.blurb} · ${o.hp} health</div>${wins[o.id] ? `<div class="won">Beaten ${wins[o.id]}×</div>` : ""}</button>`).join("");
+  $("pOpps").innerHTML = OPPONENTS.map((o, k) => locked(k) ? `<button class="pick lockd" disabled><div class="t">🔒 ${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="b">Beat ${OPPONENTS[k - 1].name} to unlock.</div></button>` : `<button class="pick ${o === OPP ? "on" : ""}" data-o="${o.id}"><div class="step">Duel ${k + 1}</div><div class="t">${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="lands">${o.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${o.blurb} · ${o.hp} health</div>${wins[o.id] ? `<div class="won">Beaten ${wins[o.id]}×</div>` : ""}</button>`).join("") + (ghostOpp() ? `<button class="pick ghost ${OPP.id === "ghost" ? "on" : ""}" data-o="ghost"><div class="step">Mirror match</div><div class="t">Ghost Reaper</div><div class="stars">★★<span class="off">★</span></div><div class="lands">${ghostOpp().lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">Your own saved deck, played back at you. · 32 health</div>${wins.ghost ? `<div class="won">Beaten ${wins.ghost}×</div>` : ""}</button>` : "");
   $("start").hidden = false;
 }
 $("pDecks").onclick = e => { if (e.target.closest("#openB")) return openBuilder(); const b = e.target.closest("[data-d]"); if (!b) return; MY_DECK = b.dataset.d === "custom" ? customDeck() : PLAYER_DECKS.find(d => d.id === b.dataset.d); openStart(); };
-$("pOpps").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; OPP = OPPONENTS.find(o => o.id === b.dataset.o); openStart(); };
+$("pOpps").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; OPP = b.dataset.o === "ghost" ? ghostOpp() : OPPONENTS.find(o => o.id === b.dataset.o); openStart(); };
+// ---- mirror match: your saved custom deck, piloted by the CPU and wearing your own reaper
+function ghostOpp() { const d = customDeck(); return d && { id: "ghost", name: "Ghost Reaper", model: "reaper", power: "surge", stars: 2, hp: 32, glow: 0x8f9cff, blurb: "Your own deck, played back at you.", lands: d.lands, cards: d.cards }; }
 // ---- deck builder (custom deck saved on this device)
 let B = { realms: [], cards: {} };
 function loadCustom() { try { const d = JSON.parse(localStorage.getItem("lr_deck") || "null"); if (d && d.cards && d.cards.length === 20 && d.cards.every(c => C[c])) return d; } catch (e) {} return null; }

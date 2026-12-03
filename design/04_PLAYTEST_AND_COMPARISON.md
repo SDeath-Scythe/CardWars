@@ -142,6 +142,9 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
 - **Menus:** the game HUD is hidden behind the start screen and the deck builder, so menus no longer show ghosted health bars.
 - **Tested:** the daily flow end to end on a 390×844 touch phone: start tile, duel start, portrait tap, victory prize.
 
+## Loop 7 (mirror match)
+- **Ghost Reaper:** once you have saved a custom deck, a "Mirror match" opponent appears after the quest path. The CPU plays your own deck back at you (32 HP, Ember Surge), wearing a pale copy of your reaper. It doesn't unlock anything on the quest path.
+
 ## The original vs Lane Rumble
 
 | Area | Original app (2014) | Lane Rumble now | Verdict |
@@ -171,5 +174,4 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
 - ✅ First-duel coaching tips.
 - ✅ Card rarity and chest unlocks; ✅ unique hero models per opponent; ✅ signature hero powers; ✅ mobile layouts.
 - New:
-  - a "ghost" PvP mode against your saved decks
   - creature attack animations: hop, slash VFX
