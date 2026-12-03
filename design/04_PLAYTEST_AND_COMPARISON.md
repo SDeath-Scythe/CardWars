@@ -42,6 +42,38 @@ These notes are kept up to date with each improvement loop. The loop is: play se
   - a smarter, board-aware CPU stance choice
   - first-duel coaching tips
 
+## Loop 3 findings (boss retune, a 7th realm)
+
+| Duel | Deck vs opponent | Result | Notes |
+|---|---|---|---|
+| 1 | Gloom & Stone vs Ember Wraith (40 HP, +1 magic every turn) | Lost, CPU 37/40 | Board wiped every turn: far too strong |
+| 2 | Harvest & Frost vs Ember Wraith (36 HP, +1 magic from turn 3) | Lost turn 5, CPU 17 | Better, still a 16-damage turn |
+| 3 | Ash & Fizz vs Tide Siren (new) | **Won turn 8, 15/35 left** | Long back-and-forth duel |
+| 4 | Gloom & Stone vs Tide Siren | Lost turn 5, CPU 21 | Gloom deck lacked attack |
+| 5 | Gloom & Stone (buffed) vs Ember Wraith (+1 magic from turn 5) | Lost, CPU **2**/36 | Very close: the tense finish we want |
+| 6 | Ash & Fizz vs Ember Wraith | Lost turn 5, CPU 13 | — |
+
+The test bot picks stances at random. A person who reads the CPU's habits wins far more clashes, so a boss that narrowly beats the bot is the right difficulty for a final duel.
+
+**Changes made:**
+- **Ember Wraith:**
+  - 36 HP (was 40) and 2 starting Momentum (was 3).
+  - Its +1 magic now starts on turn 5.
+  - One Pyre Giant was swapped for a Grave Wisp.
+- **Gloom & Stone:** a second Hollow Stag and Moss Mourner replace the Sand Shield and one Grave Wisp.
+- **New realm, Coralreach (tides and washing foes away):**
+  - Original art: 6 creature models, Riptide and Reef Lighthouse cards, and a land tile.
+  - 8 cards: Drift Jelly, Shellback Crab, Volt Eel, Ink Octopus, Reef Tortoise, Abyss Kraken, Riptide, Reef Lighthouse.
+  - New mechanic, **bounce**: Riptide and the Kraken send an enemy creature back to its owner's hand.
+- **New player deck:** Reef & Stone.
+- **New duel:** Tide Siren (2★, coral and frost), now Duel 4. The Ember Wraith is the final Duel 5.
+- **UX:**
+  - Creatures hop to attack, with squash and stretch; defenders recoil when hit.
+  - End-of-duel stats: damage dealt and taken, creatures destroyed, clashes won, biggest hit, criticals.
+  - A "New duel unlocked" notice after a first win.
+  - The battle log and banners use the current opponent's name, not always "Wraith".
+- **CPU:** skips floops that would do nothing (no target opposite, already at full health, no adjacent allies).
+
 ## The original vs Lane Rumble
 
 | Area | Original app (2014) | Lane Rumble now | Verdict |
@@ -59,8 +91,8 @@ These notes are kept up to date with each improvement loop. The loop is: play se
 | Showing CPU actions | Banner with the card text | Card pop-up with art and text, plus the battle log | ✅ better |
 | Unspent magic | "You have not spent all of your Magic Points, Battle anyway?" | Same idea (BATTLE button asks again) | ✅ same |
 | Quest map / opponents | Map of levels, stars, hearts | Opponent ladder with star difficulty and remembered wins | Simplified for now |
-| Deck building | Saved deck slots | 3 premade decks to choose from | To do: deck builder |
-| Landscapes | 6 (Corn, Blue Plains, Sandy, Swamp, Nice, Rainbow) | 7 original realms (Gourdlands, Snowcone, Fizzmarsh, Grumblestone, Cinder Wastes, Gloomwood, Prism) | ✅ more |
+| Deck building | Saved deck slots | 4 premade decks plus a deck builder (2 realms, 20 cards) | ✅ same |
+| Landscapes | 6 (Corn, Blue Plains, Sandy, Swamp, Nice, Rainbow) | 8 original realms (Gourdlands, Snowcone, Fizzmarsh, Grumblestone, Cinder Wastes, Gloomwood, Coralreach, Prism) | ✅ more |
 
 ## Next-loop backlog
 - ✅ Deck builder. Next step: chests unlock new cards (a collection).
