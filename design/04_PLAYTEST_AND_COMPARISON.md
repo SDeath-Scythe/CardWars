@@ -236,3 +236,30 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
   - Received moves are saved before they're acknowledged, so a refresh can't lose one.
   - Room codes stay available for signed-in teammates.
   - Known limit: with no relay (TURN) server, a few strict networks can't link directly. Switching one player to mobile data usually fixes it.
+
+## Loop 10: simple rooms, host hand-off, audio and VFX
+
+**Rooms.** The invite-code exchange is gone. Online play now works like most party games:
+- One player taps **Create room** and gets a 4-digit number. The other types it and taps **Join**.
+- Moves travel through a small Netlify Function (`/api/room`, backed by Netlify Blobs mailboxes).
+- In the background the two browsers try a direct WebRTC link (signalled through the same mailbox). While it's open, moves skip the server.
+- **Disconnects:** if one player leaves, the other is told they're now the host of the room and that their friend can rejoin with the same code.
+  - Rejoining on the same device resumes from the local save.
+  - Rejoining on a new device gets a mirrored snapshot of the duel from whoever stayed.
+- Tested:
+  - Two browsers against the real function code: 12 turns and 22 clashes after a mid-duel rejoin from a fresh browser, with no desyncs.
+  - The live site: a room linked, then upgraded to direct.
+
+**Audio.** A new synth engine:
+- Mix bus with a compressor and a generated hall reverb.
+- Layered one-shots: body, transient and tail for hits, crits, blocks, deaths, spells, heals, hype, chests and land drops.
+- Stereo position follows the lane.
+- A procedural minor-key soundtrack (pad, arpeggio, bass) adds drums during battles and when a hero is low.
+
+**VFX.** A render-loop effects kit:
+- Impact flashes, shockwave rings, sparks with gravity, and camera kicks.
+- Light pillars when a card lands.
+- Rising soul wisps and debris on deaths.
+- Spiral motes for spells, heals, floops and hype.
+- Screen flashes for crits, hero hits and hype.
+- Punchier pop-up damage numbers, bigger for heavy hits.
