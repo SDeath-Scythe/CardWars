@@ -155,7 +155,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
   .port{max-width:calc(50vw - 14px);min-width:0;gap:6px;padding:5px}.port.cpu{padding:5px}.pinfo{min-width:0}
   .pname{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hpbar{width:100%;height:9px}
   .prow span:not(.shield):not(.turns){display:none}.face{width:36px;height:36px;font-size:20px}
-  .gear,.logbtn{top:calc(66px + env(safe-area-inset-top,0px));padding:4px 8px;font-size:12px}.menu{top:calc(98px + env(safe-area-inset-top,0px))}
+  .gear,.logbtn{top:calc(78px + env(safe-area-inset-top,0px));padding:4px 8px;font-size:12px}.menu{top:calc(108px + env(safe-area-inset-top,0px))}
   .handWrap{left:0;right:0;transform:none;max-width:none;justify-content:flex-start;bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .counters{grid-template-columns:auto auto;gap:2px 8px;padding:5px 7px}.cnt{font-size:12px;gap:4px}.cnt svg{width:14px;height:14px}
   .right{flex-direction:row;align-items:center;gap:6px}.magic{padding:4px 6px;gap:6px}.mom{font-size:0;gap:2px}.mom .btn{font-size:10px;padding:3px 6px}.orb{width:40px;height:40px;font-size:22px}.turnno{font-size:9px}
@@ -166,7 +166,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 /* ---- phones, landscape (short screens): shrink everything so the board stays visible */
 @media (max-height:500px){
   .port{padding:4px 8px 4px 4px;min-width:0;gap:6px}.port.cpu{padding:4px 4px 4px 8px}.face{width:34px;height:34px;font-size:19px}.hpbar{width:110px;height:8px}.pname{font-size:12px}.prow{font-size:11px}
-  .gear,.logbtn{top:calc(56px + env(safe-area-inset-top,0px));padding:3px 8px;font-size:12px}.menu{top:calc(86px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 96px);overflow:auto}
+  .gear,.logbtn{top:calc(66px + env(safe-area-inset-top,0px));padding:3px 8px;font-size:12px}.menu{top:calc(96px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 96px);overflow:auto}
   .card{width:68px;height:98px}.card img{height:38px}.card .nm{font-size:9.5px}.card .tx{font-size:8px}.card .cost{width:19px;height:19px;font-size:11px}
   .handWrap{bottom:calc(6px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 330px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .hint{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));font-size:12px;max-width:44vw;padding:4px 10px}
@@ -732,7 +732,7 @@ const _v = new THREE.Vector3(), _tc = new THREE.Vector3();
 function updateAuras(t) { for (const s in heroes) { const H = heroes[s]; if (!H.head) continue; H.head.localToWorld(_v.set(0, .1, 0)); _tc.copy(cam.position).sub(_v).normalize(); H.auras.forEach((m, i) => { m.scale.setScalar(H.scale); m.quaternion.copy(cam.quaternion); m.position.copy(_v).addScaledVector(_tc, i ? .07 * H.scale : -.06 * H.scale); m.position.y += (i ? .62 : .86) * .14 * H.scale; m.material.uniforms.t.value = t + i * .37; }); } }
 
 let camPull = 1; const _cd = new THREE.Vector3();
-function resize() { const w = innerWidth, h = innerHeight, a = w / h; renderer.setSize(w, h, false); cam.aspect = a; cam.fov = a < .8 ? 62 : 42; cam.updateProjectionMatrix(); camPull = a < 1.2 ? Math.min(2.1, Math.max(1, .62 / (Math.tan(cam.fov * Math.PI / 360) * a))) : 1; }
+function resize() { const w = innerWidth, h = innerHeight, a = w / h; renderer.setSize(w, h, false); cam.aspect = a; cam.fov = a < .8 ? 62 : 42; cam.updateProjectionMatrix(); camPull = a < 1.2 ? Math.min(1.75, Math.max(1, .62 / (Math.tan(cam.fov * Math.PI / 360) * a))) : 1; }
 addEventListener("resize", resize); resize();
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
