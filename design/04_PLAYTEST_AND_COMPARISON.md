@@ -165,6 +165,18 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
 - **Stance buttons were text-only.**
   - Each now has an icon (⚔️ 🔨 🎭 / 🛡️ 💨 🪨).
   - Desktop players get 1/2/3 hotkeys, Enter/Space to continue and B for BATTLE!. The hotkey hints are hidden on touch screens.
+- **Balance check after the UX changes** (5 duels):
+
+  | Deck | Opponent | Result |
+  |---|---|---|
+  | Harvest & Frost | Cinder Tyrant | Lost, CPU on 12 |
+  | Ash & Fizz | Gloom Warden | Won, 16 left |
+  | Gloom & Stone | Tide Siren | Won, 25 left |
+  | Reef & Stone | Ember Wraith | **Won**, 23 left (first boss win) |
+  | Harvest & Frost | Fizzwater Shade | Lost, CPU on 6 after 9 turns |
+
+  - The warm-up lost twice in two loops now that it has Soda Spray, so the Fizzwater Shade drops to 25 HP.
+  - The boss win is a single result, so the boss stays as it is for now.
 - **Taking damage didn't sting.**
   - A red edge flash plays on every hit to your hero.
   - A slow red pulse runs while you're at 10 health or less.
