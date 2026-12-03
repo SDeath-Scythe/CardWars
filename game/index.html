@@ -111,6 +111,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .pick.ghost{border-style:dashed;border-color:#8f9cff}
 .threat{position:absolute;transform:translate(-50%,-50%);font:400 22px/1 "Pirata One",serif;color:#fff;background:rgba(150,20,12,.85);border:2px solid #ff8a6a;border-radius:10px;padding:3px 9px;pointer-events:none;animation:thr 1s ease-in-out infinite alternate;box-shadow:0 0 14px rgba(255,80,40,.6)}@keyframes thr{to{transform:translate(-50%,-58%);box-shadow:0 0 22px rgba(255,80,40,.9)}}.thr{font-weight:900;color:#ff9b80;font-size:11px}
 #vign{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(200,20,10,.55) 100%)}#vign.low{animation:lowhp 1.6s ease-in-out infinite}#vign.hit{animation:vhit .5s ease-out}@keyframes vhit{0%{opacity:1}100%{opacity:0}}@keyframes lowhp{0%,100%{opacity:.15}50%{opacity:.55}}
+.daily.pvp{background:linear-gradient(90deg,#16303a,#2a1640);border-color:#8fc7ff}.daily.pvp .dt{color:#bfe0ff}.daily select{background:#10202a;color:#fff;border:1px solid #8fc7ff;border-radius:8px;padding:4px 6px;font-weight:700;max-width:100%}
+.daily.net{background:linear-gradient(90deg,#0e2a24,#152a44);border-color:#7fe0c0}.daily.net .dt{color:#a8f5dc}.daily input{background:#10202a;color:#fff;border:1px solid #7fe0c0;border-radius:8px;padding:6px 8px;font:800 16px/1 monospace;width:92px;text-transform:uppercase;letter-spacing:2px}.netbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.modal.lobby{z-index:14}.lobby .code{font:800 46px/1 monospace;letter-spacing:8px;color:#ffd77a;margin:10px 0}.netpill{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:6;font:800 12px/1 system-ui;padding:5px 10px;border-radius:99px;background:rgba(10,30,24,.85);border:1px solid #7fe0c0;color:#a8f5dc;pointer-events:none}.netpill.off{border-color:#ff8a6a;color:#ffb09f;background:rgba(40,12,8,.85)}.netpill[hidden]{display:none}
+.handoff{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#1c2b3a,#05080b);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}.handoff[hidden]{display:none}.handoff h2{font:400 44px/1.05 "Pirata One",serif;color:#ffd77a;margin:10px 0}.handoff p{color:#b9c6d3;font-weight:700;max-width:340px;margin:0 auto 20px}.handoff .hi{font-size:56px}.kmm{color:#ffd77a;font-weight:800;margin-right:6px}
 .daily{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#3a2a0c,#16303a);border:2px solid #e7b866;border-radius:14px;padding:10px 14px;margin:6px 0 4px}.daily .dt{font:400 24px/1 "Pirata One",serif;color:#ffd77a}.daily .db{font-size:13px;color:#d9e6ea;margin-top:3px}.daily .btn{flex:0 0 auto;font-size:13px;padding:8px 12px;background:#e7b866;color:#2a1a05;border-color:#ffe2a3}
 body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibility:hidden}
 .chest.open{background:#1f3a44;border-color:#4a7d8c;cursor:default;font-size:12px}
@@ -160,6 +164,7 @@ body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibi
 @media (max-width:760px){.port{min-width:0;padding:6px}.hpbar{width:90px}.face{width:42px;height:42px;font-size:24px}.handWrap{max-width:100vw;bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow-x:auto;padding:0 10px}.card{width:80px;height:118px}.card img{height:50px}.hint{bottom:calc(220px + env(safe-area-inset-bottom,0px))}.counters{grid-template-columns:auto;padding:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.cnt{font-size:13px;min-width:0}.orb{width:44px;height:44px;font-size:26px}.battle{font-size:24px;padding:8px 18px}.preview{width:150px}}
 /* ---- phones, portrait: compact heroes, one bottom row of controls, hand scrolls sideways */
 @media (max-width:520px){
+  .daily{flex-wrap:wrap}.daily>div:first-child{flex:1 1 100%}.netbtns{justify-content:flex-start}
   .port{max-width:calc(50vw - 14px);min-width:0;gap:6px;padding:5px}.port.cpu{padding:5px}.pinfo{min-width:0}
   .pname{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hpbar{width:100%;height:9px}
   .prow span:not(.shield):not(.turns):not(.thr){display:none}.face{width:36px;height:36px;font-size:20px}
@@ -239,11 +244,16 @@ body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibi
 <div class="start" id="start" hidden><div class="in">
   <h1>Lane Rumble</h1><div class="sub">Pick your deck, pick your rival, rumble.</div>
   <div class="daily" id="pDaily"></div>
+  <div class="daily pvp" id="pPvp"></div>
+  <div class="daily net" id="pNet"></div>
   <h3>Your deck</h3><div class="picks" id="pDecks"></div>
   <h3>Opponent</h3><div class="picks" id="pOpps"></div>
   <div class="howto"><b>How to play:</b> place your 4 lands, then each turn drag creatures onto lanes that match their land (Prism goes anywhere). Magic grows every turn. Press <b>BATTLE!</b> and each creature attacks the lane opposite, or the enemy hero if it's empty. In every clash you both secretly pick a stance (<b>Strike / Smash / Feint</b> vs <b>Guard / Dodge / Brace</b>). Winning clashes and kills builds <b>Momentum</b>: spend it to read their stance, pump damage, switch your pick, or HYPE your whole board. Bring the enemy hero to 0.</div>
   <button class="go" id="goBtn">RUMBLE!</button>
 </div></div>
+<div class="handoff" id="handoff" hidden><div><div class="hi">🔄</div><h2 id="hoT"></h2><p id="hoP"></p><button class="go" id="hoGo">I'm ready</button></div></div>
+<div class="modal lobby" id="lobby" hidden><div class="box"><h2 id="lbT">Online duel</h2><div class="code" id="lbCode"></div><p id="lbP"></p><button class="btn" id="lbCancel">Cancel</button></div></div>
+<div class="netpill" id="netPill" hidden></div>
 <div class="modal" id="over" hidden><div class="box"><h2 id="overT"></h2><p id="overP"></p><div class="loot" id="loot"></div><div style="display:flex;gap:8px;justify-content:center"><button class="btn" id="again">Rematch</button><button class="btn" id="toMenu">Choose next duel</button></div></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -254,7 +264,8 @@ import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 const $ = (id) => document.getElementById(id);
 let SPEED = /[?&]fast/.test(location.search) ? .08 : 1;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms * SPEED));
-const rnd = (n) => Math.floor(Math.random() * n);
+let RNG = null;   // seeded during online deck shuffles so both players deal the same game
+const rnd = (n) => Math.floor((RNG ? RNG() : Math.random()) * n);
 // ---- tiny synthesized sound kit (WebAudio, no files)
 const SFX = { on: true, music: true, ctx: null, bus: null, drone: null };
 function actx() { if (!SFX.ctx) { try { SFX.ctx = new (window.AudioContext || window.webkitAudioContext)(); SFX.bus = SFX.ctx.createGain(); SFX.bus.gain.value = .5; SFX.bus.connect(SFX.ctx.destination); } catch (e) { SFX.on = false; } } if (SFX.ctx && SFX.ctx.state === "suspended") SFX.ctx.resume(); return SFX.ctx; }
@@ -355,6 +366,7 @@ function floopUseful(s, u) {   // skip floops that would do nothing right now
 // each opponent's signature hero power (CPU side)
 const myUnits = () => G.me.lanes.map(L => L.unit).filter(Boolean), cpuUnits = () => G.cpu.lanes.map(L => L.unit).filter(Boolean);
 const POWERS = {
+  harvest: { name: "Soul Harvest", text: "4 damage to the strongest enemy creature; heal 4 if it dies", ready: () => myUnits().length > 0, fn: () => { const t = myUnits().sort((a, b) => atkOf("me", b) - atkOf("me", a))[0], ln = t.lane; damage("me", ln, 4, "cpu"); if (!unitAt("me", ln)) { G.cpu.hp = Math.min(G.cpu.maxHp, G.cpu.hp + 4); floatText(new THREE.Vector3(0, 2.6, -3.6), "+4", "#7fe0a6"); } } },
   surge: { name: "Ember Surge", text: "Its creatures +2 attack this turn", ready: () => cpuUnits().length >= 2, fn: () => cpuUnits().forEach(u => u.tmpAtk += 2) },
   spray: { name: "Soda Spray", text: "Heals all its creatures 3", ready: () => cpuUnits().some(u => u.hp <= u.maxHp - 3), fn: () => cpuUnits().forEach(u => heal("cpu", u, 3)) },
   slam:  { name: "Magma Slam", text: "3 damage to your strongest creature", ready: () => myUnits().length > 0, fn: () => { const t = myUnits().sort((a, b) => atkOf("me", b) - atkOf("me", a))[0]; damage("me", t.lane, 3, "cpu"); } },
@@ -770,6 +782,7 @@ renderer.setAnimationLoop(() => {
 });
 
 // ===================================================================================== GAME STATE + RULES
+let PVP = null, NET = null, ROOM = null;   // NET: online duel state (room code, role, reliable message log)   // pass & play: { names, cur (who sits at the "me" seat), decks }
 let G = null, phase = "loading", sel = null, opts = { classic: false, quick: false };
 const foe = (s) => s === "me" ? "cpu" : "me";
 const unitAt = (s, i) => G[s].lanes[i].unit;
@@ -845,6 +858,8 @@ function cpuPick(role, A, D, att, def) {
   let r = Math.random(); for (const [k, p] of w) if ((r -= p) <= 0) return k; return w[0][0];
 }
 function askStance(attSide, att, def) {
+  if (PVP) return pvpStance(attSide, att, def);
+  if (NET) return netStance(attSide, att, def);
   const role = attSide === "me" ? "att" : "def", cpuSt = cpuPick(role === "att" ? "def" : "att", atkOf(attSide, att), atkOf(foe(attSide), def), att, def);
   if (opts.quick) return Promise.resolve({ mine: role === "att" ? "Strike" : "Guard", cpuSt, pump: 0 });
   return new Promise(res => {
@@ -881,14 +896,14 @@ async function laneFight(s, i) {
   fightLane = i; hud();
   await tweenCam(new THREE.Vector3(LANE_X[i] + 3.6, 2.7, 2.4 * camSide), new THREE.Vector3(LANE_X[i], .55, 0), 500);
   if (t) {
-    const { mine, cpuSt, pump } = await askStance(s, u, t);
+    const { mine, cpuSt, pump, cpump = 0 } = await askStance(s, u, t);
     const role = s === "me" ? "att" : "def", as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
     G.history.push({ role, st: mine, cpu: cpuSt, cpuRole: role === "att" ? "def" : "att" });
-    const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
+    const A = atkOf(s, u) + (role === "att" ? pump : cpump), D = atkOf(foe(s), t) + (role === "def" ? pump : cpump);
     const r = resolveClash(as, ds, A, D, u, t);
     logEv(`${s === "me" ? "You" : oppShort()}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
     if (fig) { const home = fig.position.clone(); await hopTo(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 260, .45); if (r.a > 0) recoil(G[foe(s)].lanes[i].fig, Math.sign(Z[foe(s)]) * .35); banner(r.txt, 700); if (r.a > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[foe(s)]), new THREE.Color(REALM[C[u.id].realm].col), r.a >= A * 2 && A > 0); if (r.d > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[s]), new THREE.Color(REALM[C[t.id].realm].col), false); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
-    { G.stats.clashes++; const iWon = r.win === (s === "me" ? "att" : "def"); if (iWon) G.stats.won++; G.streak = iWon ? (G.streak || 0) + 1 : 0; if (G.streak === 3 || G.streak === 5) { G.me.momentum = Math.min(10, G.me.momentum + 2); setTimeout(() => banner(G.streak >= 5 ? "UNSTOPPABLE! +2 Momentum" : "HOT STREAK! +2 Momentum", 900), 750 * SPEED); snd.crit(); hud(); } const myHit = s === "me" ? r.a : r.d; if (myHit > G.stats.big) G.stats.big = myHit; if (s === "me" && r.a >= A * 2 && A > 0) G.stats.crits++; }
+    { G.stats.clashes++; const iWon = r.win === (s === "me" ? "att" : "def"); if (iWon) G.stats.won++; G.streak = iWon ? (G.streak || 0) + 1 : 0; if (NET) { G.cstreak = iWon ? 0 : (G.cstreak || 0) + 1; if (G.cstreak === 3 || G.cstreak === 5) G.cpu.momentum = Math.min(10, G.cpu.momentum + 2); } if (G.streak === 3 || G.streak === 5) { G.me.momentum = Math.min(10, G.me.momentum + 2); setTimeout(() => banner(G.streak >= 5 ? "UNSTOPPABLE! +2 Momentum" : "HOT STREAK! +2 Momentum", 900), 750 * SPEED); snd.crit(); hud(); } const myHit = s === "me" ? r.a : r.d; if (myHit > G.stats.big) G.stats.big = myHit; if (s === "me" && r.a >= A * 2 && A > 0) G.stats.crits++; }
     if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
     if (r.stagger) u.staggered = true;
     if (r.steal) { G[s].stolen++; G[foe(s)].stolenFrom++; }
@@ -905,29 +920,42 @@ async function laneFight(s, i) {
 
 // ===================================================================================== TURN FLOW
 async function newGame() {
+  clearSave(); if (PVP) { PVP.cur = 0; OPP.name = PVP.names[1]; }
   phase = "loading"; hint(`Summoning ${OPP.name}…`);
   for (const s of ["me", "cpu"]) if (G) G[s].lanes.forEach(L => { if (L.fig) scene.remove(L.fig); if (L.bfig) scene.remove(L.bfig); });
   G = { me: newSide("me"), cpu: newSide("cpu"), active: null, over: false, history: [], stats: { dealt: 0, taken: 0, kills: 0, lost: 0, won: 0, clashes: 0, crits: 0, big: 0 } }; G.cpu.momentum = OPP.momentum || 0;
+  if (NET) { RNG = seeded(NET.seed); const hd = shuffle([...NET.decks.host.cards]), gd = shuffle([...NET.decks.guest.cards]); RNG = null; G.me.deck = NET.role === "host" ? hd : gd; G.cpu.deck = NET.role === "host" ? gd : hd; NET.lands = null; NET.picks = {}; NET.myPicks = {}; NET.queue = []; }
   for (const s of ["me", "cpu"]) for (let i = 0; i < 4; i++) setLandTile(s, i, null);
   for (const s in heroes) heroAnim(s, "Idle");
   $("over").hidden = true; $("clash").hidden = true; sel = null;
   await tweenCam(OVERVIEW.pos, OVERVIEW.look, 300);
-  document.querySelector(".port.cpu .pname").textContent = OPP.name; document.querySelector(".port.cpu .face").textContent = OPP.name.replace(/^The /, "").split(" ").map(w => w[0]).join("").slice(0, 2); await loadEnemyFor(OPP); themeEnemy(OPP.glow); $("cpuPw").textContent = oppPower().name; $("cpuPw").parentElement.title = oppPower().name + ": " + oppPower().text; $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
-  if (SPEED > .2) { const v = document.createElement("div"); v.className = "vsplash"; v.innerHTML = `<div class="sd"><div class="nm" style="color:#9fd2ff">Grave Reaper</div><div class="dk">${MY_DECK.name}</div></div><b>VS</b><div class="sd"><div class="nm" style="color:#ffb09f">${OPP.name}</div><div class="dk">${"★".repeat(OPP.stars)} · ${OPP.hp} health</div></div>`; document.body.appendChild(v); await sleep(1700); v.remove(); }
+  setPortraits(); await loadEnemyFor(OPP); themeEnemy(OPP.glow); $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
+  if (SPEED > .2) { const v = document.createElement("div"); v.className = "vsplash"; v.innerHTML = `<div class="sd"><div class="nm" style="color:#9fd2ff">${PVP ? PVP.names[0] : "Grave Reaper"}</div><div class="dk">${MY_DECK.name}</div></div><b>VS</b><div class="sd"><div class="nm" style="color:#ffb09f">${OPP.name}</div><div class="dk">${PVP ? PVP.decks[1].name : "★".repeat(OPP.stars) + " · " + OPP.hp + " health"}</div></div>`; document.body.appendChild(v); await sleep(1700); v.remove(); }
   phase = "lands"; G.me.hand = [...MY_DECK.lands]; hud();
   hint("Place your landscapes: drag (or tap) each land card onto one of your four lanes.");
 }
 async function landsPlaced() {
+  if (PVP && !G.pvpLands) {   // player 2 places their own lands
+    G.pvpLands = 1; phase = "loading"; G.me.hand = []; hud(); await sleep(350); swapSeats();
+    await handoff(`${PVP.names[PVP.cur]}: place your lands`, `${PVP.names[PVP.cur ^ 1]}, pass the device over.`, "🗺️");
+    phase = "lands"; G.me.hand = [...PVP.decks[PVP.cur].lands]; hud(); hint("Place your landscapes: drag (or tap) each land card onto one of your four lanes."); return;
+  }
+  if (NET) {   // trade landscapes with the friend, then the shared seed decides who starts
+    phase = "spin"; G.me.hand = []; hud(); netSend({ k: "lands", lands: G.me.lanes.map(L => L.land) });
+    if (!NET.lands) hint(`Waiting for ${OPP.name} to place their lands…`); while (!NET.lands) await netWait(); hint("");
+    for (let i = 0; i < 4; i++) { const r = NET.lands[i]; G.cpu.lanes[i].land = REALM[r] ? r : "prism"; setLandTile("cpu", i, G.cpu.lanes[i].land); await sleep(120); }
+  }
   phase = "spin"; G.me.hand = []; hud();
-  for (let i = 0; i < 4; i++) { G.cpu.lanes[i].land = OPP.lands[i]; setLandTile("cpu", i, OPP.lands[i]); await sleep(120); }
+  if (!PVP && !NET) for (let i = 0; i < 4; i++) { G.cpu.lanes[i].land = OPP.lands[i]; setLandTile("cpu", i, OPP.lands[i]); await sleep(120); }
   hint("Spinning to see who goes first…");
   spinner.visible = true; spinner.userData.spin = 22; await sleep(1100);
-  const first = Math.random() < .5 ? "me" : "cpu";
+  const first = NET ? (NET.first === NET.role ? "me" : "cpu") : Math.random() < .5 ? "me" : "cpu";
   const t0 = performance.now(); spinner.userData.spin = 0; const r0 = spinner.rotation.y, target = r0 + 10 + (first === "me" ? Math.PI / 2 : -Math.PI / 2) - ((r0 + 10) % (Math.PI * 2)) + Math.PI * 2;
   await new Promise(res => { const step = () => { const k = Math.min(1, (performance.now() - t0) / 1400); spinner.rotation.y = r0 + (target - r0) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
-  await banner(first === "me" ? "You go first!" : oppShort() + " goes first!", 1100); spinner.visible = false;
+  await banner(first === "me" ? (PVP ? PVP.names[PVP.cur] + " goes first!" : "You go first!") : oppShort() + " goes first!", 1100); spinner.visible = false;
   G.first = first;
   for (let k = 0; k < 5; k++) { draw("me"); draw("cpu"); }
+  if (PVP) { if (first === "cpu") { swapSeats(); await handoff(`${PVP.names[PVP.cur]} goes first`, `${PVP.names[PVP.cur ^ 1]}, pass the device over.`); } return startTurn("me"); }
   startTurn(first);
 }
 async function startTurn(s) {
@@ -939,28 +967,31 @@ async function startTurn(s) {
   if (!(s === G.first && P.turn === 1)) draw(s);
   if (P.charge > 0) P.charge--;
   phase = s === "me" ? "play" : "cpu"; sel = null; hud();
-  if (s === "me") snd.turn(); await banner(s === "me" ? "Your Turn" : "Opponent's Turn", 900);
-  P.lanes.forEach(L => { if (L.unit) L.unit.locked = false; });
+  if (s === "me") snd.turn(); await banner(s === "me" ? (PVP ? PVP.names[PVP.cur] + "'s Turn" : "Your Turn") : "Opponent's Turn", 900);
+  P.lanes.forEach(L => { if (L.unit) L.unit.locked = false; }); if (s === "me") saveGame({ at: "play" });
   if (s === "me") { hint("Drag cards onto your lanes. Tap FLOOP for abilities. Press BATTLE! when you're done."); if (P.turn === 1) coach("t1", "The glowing lanes match your selected card's land. Bigger number in the blue orb = more magic to spend. It grows every turn."); else if (P.turn === 2) coach("t2", "Green FLOOP buttons fire a creature's ability once per turn. Tap your hero portrait when it says READY!"); else if (P.momentum >= 2) coach("mom", "You have Momentum! In a clash, Read (2) shows their stance before you pick."); }
-  else cpuTurn();
+  else { saveGame({ at: "cpu" }); NET ? netTurn() : cpuTurn(); }
 }
-async function battle(s) {
-  if (G.over) return; const P = G[s];
-  if (s === G.first && P.turn === 1) { hint("No battle on the first turn."); await sleep(700); return endTurn(s); }
+async function battle(s, from = 0) {
+  if (G.over) return; const P = G[s]; if (NET && s === "me" && !from) netSend({ k: "battle" });
+  if (!from && s === G.first && P.turn === 1) { hint("No battle on the first turn."); await sleep(700); return endTurn(s); }
   phase = "combat"; hud(); hint("");
-  await banner("Battle!", 600);
-  if (P.lanes.some(L => L.unit)) heroAnim(s, "Attack");
-  for (let i = 0; i < 4 && !G.over; i++) {
+  if (!from) { await banner("Battle!", 600); if (P.lanes.some(L => L.unit)) heroAnim(s, "Attack"); }
+  for (let i = from; i < 4 && !G.over; i++) {
+    saveGame({ at: "battle", s, i });
     const u = unitAt(s, i); if (!u) continue;
     if (u.staggered) { u.staggered = false; floatText(new THREE.Vector3(LANE_X[i], 1.6, Z[s]), "Staggered", "#ffd166"); continue; }
     await laneFight(s, i);
   }
+  saveGame({ at: "battle", s, i: 4 });
   await tweenCam(OVERVIEW.pos, OVERVIEW.look, 500);
   endTurn(s);
 }
-function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; startTurn(foe(s)); }
+function endTurn(s) { if (G.over) return; G[s].lanes.forEach(L => { if (L.unit) L.unit.tmpAtk = 0; }); G[s].hype = false; if (PVP) return pvpNext(); startTurn(foe(s)); }
 function endGame(winner) {
-  if (G.over) return; G.over = true; G.dailyPrize = null; if (winner === "me" && OPP.id === "daily" && !dailyDone()) { keep("lr_daily", dayKey()); const locked = Object.keys(C).filter(id => !isOwned(id)); if (locked.length) { const id = locked[rnd(locked.length)]; unlockCard(id); G.dailyPrize = `Daily prize: ${C[id].name} (${rarityOf(id)}) added to your collection!`; } else { addCoins(150); G.dailyPrize = "Daily prize: 150 coins!"; } } document.querySelectorAll("#ovStats,.unlock").forEach(e => e.remove()); phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
+  if (PVP) return pvpEnd(winner);
+  if (NET) return netEnd(winner);
+  if (G.over) return; G.over = true; clearSave(); G.dailyPrize = null; if (winner === "me" && OPP.id === "daily" && !dailyDone()) { keep("lr_daily", dayKey()); const locked = Object.keys(C).filter(id => !isOwned(id)); if (locked.length) { const id = locked[rnd(locked.length)]; unlockCard(id); G.dailyPrize = `Daily prize: ${C[id].name} (${rarityOf(id)}) added to your collection!`; } else { addCoins(150); G.dailyPrize = "Daily prize: 150 coins!"; } } document.querySelectorAll("#ovStats,.unlock").forEach(e => e.remove()); phase = "over"; heroAnim(foe(winner), "Death"); hud(); if (winner === "me") saveWin(OPP.id);
   setTimeout(async () => {
     await banner("K.O.!", 1200);
     (winner === "me" ? snd.win : snd.lose)(); $("overT").textContent = winner === "me" ? "Victory!" : "Defeat"; $("overP").textContent = winner === "me" ? `${OPP.name} is beaten in ${G.me.turn} turns. Tap your chests: they can hold new cards for the deck builder.` : `${OPP.name} wins this one. Your chests are lost. Try a different deck or a rematch.`;
@@ -973,7 +1004,8 @@ function endGame(winner) {
 
 // ---- actions
 function playCard(s, hi, lane, target) {
-  const P = G[s], id = P.hand[hi], c = C[id]; if (c.cost > P.magic) return false;
+  const P = G[s], id = P.hand[hi], c = C[id]; if (!c || c.cost > P.magic) return false;
+  if (NET && s === "me") netSend({ k: "play", hi, id, lane, t: target != null && typeof target === "object" ? { s: G.me.lanes[target.lane].unit === target ? "me" : "cpu", l: target.lane } : target });
   P.magic -= c.cost; P.hand.splice(hi, 1); if (c.type === "spell") snd.floop();
   logEv(`${s === "me" ? "You" : oppShort()} played ${c.name}`); if (s === "cpu") showCpuCard(id);
   if (c.type === "creature") placeUnit(s, lane, id);
@@ -981,13 +1013,14 @@ function playCard(s, hi, lane, target) {
   else { P.discard.push(id); c.fn(s, target); floatText(new THREE.Vector3(target != null && typeof target === "object" ? LANE_X[target.lane] : LANE_X[target ?? 1], 1.8, 0), c.name, REALM[c.realm].col); }
   return true;
 }
-function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; snd.floop(); f.fn(u, s); logEv(`${s === "me" ? "You" : oppShort()} flooped ${u.name}: ${f.text}`); if (s === "cpu") showCpuCard(u.id); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
+function floop(s, i) { const u = unitAt(s, i), f = C[u.id].floop; if (!f || u.flooped || u.locked || G[s].magic < f.cost) return; G[s].magic -= f.cost; u.flooped = true; snd.floop(); if (NET && s === "me") netSend({ k: "floop", i }); f.fn(u, s); logEv(`${s === "me" ? "You" : oppShort()} flooped ${u.name}: ${f.text}`); if (s === "cpu") showCpuCard(u.id); floatText(new THREE.Vector3(LANE_X[i], 1.9, Z[s]), "Floop!", "#7cf0a0"); const F = G[s].lanes[i].fig; if (F) { F.position.y = .4; setTimeout(() => F.position.y = .08, 180); } }
 function heroPower(s) {
   const P = G[s]; if (P.charge > 0) return false;
   if (s === "me") { const t = G.cpu.lanes.map(L => L.unit).filter(Boolean).sort((a, b) => atkOf("cpu", b) - atkOf("cpu", a))[0]; if (!t) return false; heroAnim("me", "Attack"); const ln = t.lane; damage("cpu", ln, 4, "me"); if (!unitAt("cpu", ln)) { G.me.hp = Math.min(G.me.maxHp, G.me.hp + 4); floatText(new THREE.Vector3(-3.4, 2.4, 3.2), "+4", "#7fe0a6"); } banner("Soul Harvest!", 800); }
   else { const pw = oppPower(); if (!pw.ready()) return false; heroAnim("cpu", "Attack"); pw.fn(); banner(pw.name + "!", 800); logEv(`${oppShort()} used ${pw.name}`, "bad"); }
-  P.charge = 4; return true;
+  P.charge = 4; if (NET && s === "me") netSend({ k: "power" }); return true;
 }
+function hype(s) { const P = G[s]; if (P.momentum < 10) return false; P.momentum -= 10; P.hype = true; P.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); heroAnim(s, "Attack"); banner(s === "me" ? "HYPE!" : oppShort() + ": HYPE!", 800); if (NET && s === "me") netSend({ k: "hype" }); return true; }
 
 // ---- CPU
 async function cpuTurn() {
@@ -1009,6 +1042,211 @@ async function cpuTurn() {
   await sleep(300); battle("cpu");
 }
 
+// ===================================================================================== SAVE / RESUME + PASS & PLAY
+function saveGame(resume) {
+  if (!G || G.over) return; G.resume = resume;
+  try { localStorage.setItem("lr_save", JSON.stringify({ v: 1, deck: MY_DECK, opp: OPP, pvp: PVP, net: NET && { ...NET, room: undefined, wake: undefined, onPick: undefined }, G }, (k, v) => k === "fig" || k === "bfig" ? undefined : v)); } catch (e) {}
+}
+function clearSave() { try { localStorage.removeItem("lr_save"); } catch (e) {} }
+function loadSave() { try { const sv = JSON.parse(localStorage.getItem("lr_save") || "null"); if (sv && sv.v === 1 && sv.G && sv.G.me && sv.G.cpu && sv.G.resume && !sv.G.over && [sv.G.me, sv.G.cpu].every(P => P.lanes.every(L => !L.unit || C[L.unit.id]))) return sv; } catch (e) {} return null; }
+function setPortraits() {
+  document.querySelector(".port.me .pname").textContent = PVP ? PVP.names[PVP.cur] : "Grave Reaper"; $("myFace").textContent = PVP ? "P" + (PVP.cur + 1) : "GR";
+  document.querySelector(".port.cpu .pname").textContent = OPP.name; document.querySelector(".port.cpu .face").textContent = PVP ? "P" + (2 - PVP.cur) : OPP.name.replace(/^The /, "").split(" ").map(w => w[0]).join("").slice(0, 2);
+  $("cpuPw").textContent = oppPower().name; $("cpuPw").parentElement.title = oppPower().name + ": " + oppPower().text;
+}
+function rebuildBoard() {
+  for (const s of ["me", "cpu"]) G[s].lanes.forEach((L, i) => {
+    if (L.fig) scene.remove(L.fig); if (L.bfig) scene.remove(L.bfig); L.fig = L.bfig = null;
+    setLandTile(s, i, L.land); if (L.unit) L.fig = makeStandee(s, i, L.unit.id); if (L.bld) L.bfig = makeBuilding(s, i, L.bld);
+  });
+}
+function handoff(t, p, icon = "🔄") { return new Promise(res => { $("hoT").textContent = t; $("hoP").textContent = p; $("handoff").querySelector(".hi").textContent = icon; $("handoff").hidden = false; $("hoGo").onclick = () => { $("handoff").hidden = true; snd.place(); res(); }; }); }
+// the active player always sits at the "me" seat: swapping seats flips every side-relative piece of state
+function swapSeats() {
+  for (const s of ["me", "cpu"]) G[s].lanes.forEach(L => { if (L.fig) scene.remove(L.fig); if (L.bfig) scene.remove(L.bfig); L.fig = L.bfig = null; });
+  [G.me, G.cpu] = [G.cpu, G.me]; if (G.first) G.first = foe(G.first); if (G.active) G.active = foe(G.active);
+  G.history = G.history.map(h => ({ role: h.cpuRole, st: h.cpu, cpu: h.st, cpuRole: h.role }));
+  const S = G.stats; [S.dealt, S.taken] = [S.taken, S.dealt]; [S.kills, S.lost] = [S.lost, S.kills]; G.streak = 0;
+  PVP.cur ^= 1; OPP.name = PVP.names[PVP.cur ^ 1]; sel = null;
+  setPortraits(); rebuildBoard(); hud();
+}
+async function pvpNext() {
+  phase = "loading"; swapSeats(); saveGame({ at: "handoff" });
+  await handoff(`${PVP.names[PVP.cur]}'s turn`, `${PVP.names[PVP.cur ^ 1]}, pass the device. No peeking at their hand!`);
+  startTurn("me");
+}
+function pvpEnd(winner) {
+  if (G.over) return; G.over = true; clearSave(); document.querySelectorAll("#ovStats,.unlock").forEach(e => e.remove()); phase = "over"; heroAnim(foe(winner), "Death"); hud();
+  const name = PVP.names[winner === "me" ? PVP.cur : PVP.cur ^ 1], turns = G.me.turn + G.cpu.turn;
+  setTimeout(async () => { await banner("K.O.!", 1200); snd.win(); $("overT").textContent = `${name} wins!`; $("overP").textContent = `Pass & Play · ${turns} turns. Rematch, or pick new decks from the menu.`; $("loot").innerHTML = ""; $("over").hidden = false; }, 1500);
+}
+function clashHead(att, def, A, D) {
+  $("kA").textContent = att.name; $("kAs").innerHTML = `<span class="atk">⚔ ${A}</span> · <span class="def">♥ ${att.hp}</span> ${att.trait ? "· " + att.trait : ""}`;
+  $("kD").textContent = def.name; $("kDs").innerHTML = `<span class="atk">⚔ ${D}</span> · <span class="def">♥ ${def.hp}</span> ${def.trait ? "· " + def.trait : ""}`;
+}
+// one secret pick on a shared screen: p is the seat picking ("me" attacks, "cpu" defends)
+function pvpPick(p, role, att, def, A, D, readSt) {
+  return new Promise(res => {
+    const nm = PVP.names[p === "me" ? PVP.cur : PVP.cur ^ 1]; clashHead(att, def, A, D);
+    $("kRole").textContent = `${nm}: ${role === "att" ? "Attack" : "Defend"}! Pick your stance`; $("kRes").innerHTML = ""; $("kOk").hidden = true; $("kSwitch").hidden = true;
+    let pump = 0, read = false;
+    const mom = () => { const m = G[p].momentum; $("kMom").innerHTML = `<span class="kmm">⚡ ${m}</span>` + (readSt ? `<button id="mR" ${m < 2 || read ? "disabled" : ""}>Read (2)</button>` : "") + `<button id="mP" ${m < 3 || pump ? "disabled" : ""}>Pump +3 (3)</button>`;
+      if ($("mR")) $("mR").onclick = () => { G[p].momentum -= 2; read = true; $("kRes").innerHTML = `<span class="tell">👁 They picked <b>${ICON[readSt]} ${readSt}</b></span>`; mom(); hud(); };
+      $("mP").onclick = () => { G[p].momentum -= 3; pump = 3; mom(); hud(); }; };
+    mom();
+    $("kSt").innerHTML = Object.entries(role === "att" ? ATK : DEF).map(([k, v], n) => `<button data-s="${k}"><span class="ico">${ICON[k]}</span>${k}<small>${v}</small><kbd>${n + 1}</kbd></button>`).join("");
+    $("kSt").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; $("kSt").onclick = null; snd.clash(); $("clash").hidden = true; res({ st: b.dataset.s, pump }); };
+    $("clash").hidden = false;
+  });
+}
+async function pvpStance(attSide, att, def) {
+  const A = atkOf(attSide, att), D = atkOf(foe(attSide), def), an = PVP.names[PVP.cur], dn = PVP.names[PVP.cur ^ 1];
+  if (opts.quick) return { mine: "Strike", cpuSt: "Guard", pump: 0, cpump: 0 };
+  await handoff(`${an} attacks`, `${att.name} → ${def.name}. ${dn}, look away while ${an} picks.`, "⚔️");
+  const a = await pvpPick("me", "att", att, def, A, D, null);
+  await handoff(`${dn} defends`, `${an}, look away while ${dn} picks.`, "🛡️");
+  const d = await pvpPick("cpu", "def", att, def, A, D, a.st);
+  const rr = resolveClash(a.st, d.st, A + a.pump, D + d.pump, att, def), col = rr.win === "att" ? "#7fe0a6" : rr.win === "draw" ? "#ffd166" : "#ff8a6a";
+  clashHead(att, def, A, D); $("kRole").textContent = "Reveal!"; $("kSt").innerHTML = ""; $("kMom").innerHTML = ""; $("kSwitch").hidden = true;
+  $("kRes").innerHTML = `<div class="reveal"><span class="chip me">${an}: ${ICON[a.st]} ${a.st}${a.pump ? " +3" : ""}</span><span class="chip them">${dn}: ${ICON[d.st]} ${d.st}${d.pump ? " +3" : ""}</span></div><div style="color:${col};font-size:16px;margin-top:6px">${rr.txt}</div><div style="font-size:12px;color:var(--sub);font-weight:700">${att.name} deals ${rr.a}, takes ${rr.d}</div>`;
+  $("kOk").hidden = false; $("clash").hidden = false;
+  await new Promise(r => { $("kOk").onclick = () => { $("clash").hidden = true; r(); }; });
+  return { mine: a.st, cpuSt: d.st, pump: a.pump, cpump: d.pump };
+}
+async function resumeGame(sv) {
+  PVP = sv.pvp || null; if (sv.net) { NET = sv.net; netConnect().catch(() => netStatus()); } MY_DECK = PLAYER_DECKS.find(d => d.id === sv.deck.id) || sv.deck; OPP = OPPONENTS.find(o => o.id === sv.opp.id) || sv.opp;
+  phase = "loading"; G = sv.G; const r = G.resume; sel = null;
+  for (const s in heroes) heroAnim(s, "Idle");
+  setPortraits(); await loadEnemyFor(OPP); themeEnemy(OPP.glow); rebuildBoard(); hud();
+  await tweenCam(OVERVIEW.pos, OVERVIEW.look, 300); banner("Duel restored", 900);
+  if (r.at === "battle") return battle(r.s, r.i);
+  if (r.at === "cpu") { phase = "cpu"; hud(); return NET ? netTurn() : cpuTurn(); }
+  if (r.at === "handoff") { await handoff(`${PVP.names[PVP.cur]}'s turn`, "Welcome back! Hand the device to the right player."); return startTurn("me"); }
+  if (PVP) await handoff(`${PVP.names[PVP.cur]}'s turn`, "Welcome back! Hand the device to the right player.");
+  phase = "play"; hud(); hint("Welcome back! Your duel picks up right where you left it.");
+}
+
+// ===================================================================================== ONLINE DUELS (room capability)
+// Both players run the same game. Each move travels as a small numbered message; the receiver
+// applies them in order and acks, and the sender re-sends anything un-acked (room messages can drop).
+// Decks are shuffled from a shared seed, so draws match; the remote player always sits at the "cpu" seat.
+(async () => { try { ROOM = window.claude && window.claude.use ? await window.claude.use("room") : null; } catch (e) { ROOM = null; } if (!$("start").hidden) renderNetTile(); })();
+function renderNetTile() {
+  $("pNet").innerHTML = ROOM ? `<div><div class="dt">🌐 Play Online</div><div class="db">Duel a friend on their own device. Create a room and send them the code; they open this same page and join. You play <b>${MY_DECK.name}</b>.</div></div><div class="netbtns"><button class="btn" id="netHost">Create room</button><input id="netCode" maxlength="4" placeholder="CODE" aria-label="Room code" autocomplete="off"><button class="btn" id="netJoin">Join</button></div>`
+    : `<div><div class="dt">🌐 Play Online</div><div class="db">Online duels work when this page is opened from its claude.ai link while signed in. Pass &amp; Play works everywhere.</div></div>`;
+}
+$("pNet").onclick = e => { if (e.target.closest("#netHost")) netHost(); else if (e.target.closest("#netJoin")) netJoin(($("netCode").value || "").trim().toUpperCase()); };
+$("pNet").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "netCode") netJoin(e.target.value.trim().toUpperCase()); });
+const deckWire = d => ({ id: d.id, name: String(d.name).slice(0, 40), lands: d.lands, cards: d.cards });
+const okDeck = d => d && Array.isArray(d.cards) && d.cards.length >= 10 && d.cards.length <= 40 && d.cards.every(c => C[c]) && Array.isArray(d.lands) && d.lands.length === 4 && d.lands.every(l => REALM[l]);
+function netNew(code, role) { return { code, role, sid: Math.random().toString(36).slice(2, 10), peerSid: null, out: [], outN: 0, inN: 0, buf: {}, queue: [], picks: {}, myPicks: {}, lands: null, decks: { [role]: deckWire(MY_DECK) }, seed: 0, first: null, peer: false, wantAgain: false, gotAgain: false }; }
+async function netConnect() {
+  if (!ROOM) throw new Error("no room");
+  const r = await ROOM.join("lr-" + NET.code.toLowerCase()); NET.room = r;
+  r.on("lr", msg => netRecv(msg.data, msg.sameTab));
+  r.onPeers(ch => { if (!NET) return; NET.peer = ch.peers.some(p => !p.sameTab); if (ch.joined.some(p => !p.sameTab)) netFlush(true); netStatus(); });
+  r.onConnection(() => netStatus());
+  clearInterval(netConnect.t); netConnect.t = setInterval(() => netFlush(false), 1200);
+  netStatus(); netFlush(true);
+}
+function netLeave() { clearInterval(netConnect.t); if (NET && NET.room) NET.room.leave().catch(() => {}); NET = null; $("netPill").hidden = true; $("lobby").hidden = true; }
+function netStatus() {
+  const show = !!(NET && G && $("start").hidden && $("lobby").hidden); $("netPill").hidden = !show; if (!show) return;
+  const on = NET.room && NET.room.connected(), here = NET.peer;
+  $("netPill").textContent = !on ? "⚠ Reconnecting…" : here ? `🌐 Online · room ${NET.code}` : `⏳ Waiting for ${OPP.name} · room ${NET.code}`; $("netPill").classList.toggle("off", !on || !here);
+}
+function netEmit(data) { if (NET && NET.room) NET.room.emit("lr", { ...data, sid: NET.sid }).catch(() => {}); }
+function netSend(m) { NET.outN++; const msg = { n: NET.outN, ...m }; NET.out.push(msg); netEmit({ f: NET.role, m: msg }); }
+function netFlush(all) { if (!NET) return; NET.out.slice(0, all ? 12 : 4).forEach(m => netEmit({ f: NET.role, m })); if (NET.inN) netEmit({ f: NET.role, ack: NET.inN }); }
+function netRecv(d, sameTab) {
+  if (!NET || sameTab || !d || typeof d !== "object" || d.f === NET.role || (d.f !== "host" && d.f !== "guest")) return;
+  if (typeof d.sid === "string" && d.sid !== NET.peerSid) { NET.peerSid = d.sid; NET.inN = 0; NET.buf = {}; }   // the friend reopened the page fresh: their numbering restarts
+  if (typeof d.ack === "number") { NET.out = NET.out.filter(m => m.n > d.ack); return; }
+  const m = d.m; if (!m || typeof m.n !== "number" || m.n > NET.inN + 200) return;
+  if (m.n > NET.inN) NET.buf[m.n] = m;
+  while (NET.buf[NET.inN + 1]) { const x = NET.buf[++NET.inN]; delete NET.buf[NET.inN]; try { netHandle(x); } catch (e) { console.warn("net:", e); } }
+  netEmit({ f: NET.role, ack: NET.inN });
+}
+function netWake() { const w = NET && NET.wake; if (NET) NET.wake = null; if (w) w(); if (NET && NET.onPick) NET.onPick(); }
+function netWait() { return new Promise(r => { const prev = NET.wake; NET.wake = () => { if (prev) prev(); r(); }; }); }
+function netHandle(m) {
+  NET.peer = true; netStatus();
+  if (m.k === "hello" && NET.role === "host") { if (!okDeck(m.deck)) return; NET.decks.guest = deckWire(m.deck); if (NET.seed) return netSend({ k: "start", seed: NET.seed, first: NET.first, decks: NET.decks }); netStartAsHost(); }
+  else if (m.k === "start" && NET.role === "guest") { if (!okDeck(m.decks && m.decks.host) || !okDeck(m.decks.guest) || (G && !G.over && NET.seed === m.seed)) return; NET.seed = m.seed >>> 0; NET.first = m.first === "host" ? "host" : "guest"; NET.decks = { host: m.decks.host, guest: NET.decks.guest }; netBegin(); }
+  else if (m.k === "lands") { if (Array.isArray(m.lands) && m.lands.length === 4) NET.lands = m.lands.map(String); netWake(); }
+  else if (m.k === "pick") { NET.picks[m.c] = m; netWake(); }
+  else if (m.k === "again") { NET.gotAgain = true; netMaybeRestart(); }
+  else if (["play", "floop", "power", "hype", "battle"].includes(m.k)) { NET.queue.push(m); netWake(); }
+}
+function netStartAsHost() { NET.seed = (Math.random() * 4294967296) >>> 0; NET.first = Math.random() < .5 ? "host" : "guest"; NET.out = NET.out.filter(m => m.k !== "start"); netSend({ k: "start", seed: NET.seed, first: NET.first, decks: NET.decks }); netBegin(); }
+function netMaybeRestart() { if (NET && NET.role === "host" && NET.wantAgain && NET.gotAgain && G && G.over) { NET.wantAgain = NET.gotAgain = false; MY_DECK = NET.decks.host; netStartAsHost(); } else if (NET && NET.role === "guest" && NET.wantAgain && NET.gotAgain) $("overP").textContent = "Starting the rematch…"; }
+function netBegin() {
+  const rd = NET.decks[NET.role === "host" ? "guest" : "host"]; MY_DECK = NET.decks[NET.role]; NET.wantAgain = NET.gotAgain = false;
+  OPP = { id: "net", name: "Friend", model: "reaper", power: "harvest", stars: 0, hp: 35, glow: 0x7fe0c0, blurb: "", lands: rd.lands, cards: rd.cards };
+  $("lobby").hidden = true; $("start").hidden = true; $("over").hidden = true; newGame().then(netStatus);
+}
+async function netHost() {
+  const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = Array.from({ length: 4 }, () => A[Math.floor(Math.random() * A.length)]).join("");
+  netLeave(); NET = netNew(code, "host"); $("lbT").textContent = "Your room"; $("lbCode").textContent = code; $("lbP").textContent = "Connecting…"; $("lobby").hidden = false;
+  try { await netConnect(); $("lbP").textContent = "Send this code to your friend. They open this same page, pick a deck, type the code under Play Online and press Join. The duel starts as soon as they arrive."; }
+  catch (e) { $("lbP").textContent = "Couldn't open a room right now. Try again in a moment."; }
+}
+async function netJoin(code) {
+  if (!/^[A-Z0-9]{4}$/.test(code)) { $("netCode").focus(); return; }
+  netLeave(); NET = netNew(code, "guest"); $("lbT").textContent = "Joining room"; $("lbCode").textContent = code; $("lbP").textContent = "Looking for your friend…"; $("lobby").hidden = false;
+  try { await netConnect(); netSend({ k: "hello", deck: deckWire(MY_DECK) }); $("lbP").textContent = "Connected. Waiting for the host to start the duel… (they need this page open on the room screen)"; }
+  catch (e) { $("lbP").textContent = "Couldn't join right now. Check the code and try again."; }
+}
+$("lbCancel").onclick = () => { netLeave(); openStart(); };
+function netNext() { return (async () => { while (!NET.queue.length) await netWait(); return NET.queue.shift(); })(); }
+// the friend's turn: replay their moves on the cpu seat, in order, until they press Battle
+async function netTurn() {
+  phase = "cpu"; hud(); hint(`${OPP.name} is taking their turn…`);
+  for (;;) {
+    const a = await netNext(); if (!G || G.over) return;
+    if (a.k === "battle") { hint(""); return battle("cpu"); }
+    try { netApply(a); } catch (e) { console.warn("net apply:", e); }
+    hud(); saveGame({ at: "cpu" }); await sleep(450 * Math.max(SPEED, .4));
+  }
+}
+function netApply(a) {
+  const P = G.cpu;
+  if (a.k === "play") { let hi = a.hi; if (P.hand[hi] !== a.id) hi = P.hand.indexOf(a.id); if (hi < 0) return; const t = a.t && typeof a.t === "object" ? unitAt(a.t.s === "me" ? "cpu" : "me", a.t.l) : a.t; playCard("cpu", hi, a.lane, t); }
+  else if (a.k === "floop" && unitAt("cpu", a.i)) floop("cpu", a.i);
+  else if (a.k === "power") heroPower("cpu");
+  else if (a.k === "hype") hype("cpu");
+}
+function netStance(attSide, att, def) {
+  const role = attSide === "me" ? "att" : "def", key = G.clashNo = (G.clashNo || 0) + 1, A = atkOf(attSide, att), D = atkOf(foe(attSide), def);
+  return new Promise(res => {
+    clashHead(att, def, A, D); $("kRole").textContent = role === "att" ? "Attack! Pick your stance" : "Defend! Pick your stance"; $("kRes").innerHTML = ""; $("kOk").hidden = true; $("kSwitch").hidden = true;
+    let mine = null, pump = 0, read = false, done = false;
+    const theirs = () => NET.picks[key], valid = (st, r) => (r === "att" ? ATK : DEF)[st] ? st : (r === "att" ? "Strike" : "Guard");
+    const showRead = () => { const t = theirs(); $("kRes").innerHTML = t ? `<span class="tell">👁 They chose <b>${ICON[valid(t.st, role === "att" ? "def" : "att")]} ${valid(t.st, role === "att" ? "def" : "att")}</b></span>` : `<span class="tell">👁 Watching for their pick…</span>`; };
+    const mom = () => { const m = G.me.momentum; $("kMom").innerHTML = `<button id="mR" ${m < 2 || read ? "disabled" : ""}>Read (2)</button><button id="mP" ${m < 3 || pump ? "disabled" : ""}>Pump +3 (3)</button>`; $("mR").onclick = () => { G.me.momentum -= 2; read = true; showRead(); mom(); hud(); }; $("mP").onclick = () => { G.me.momentum -= 3; pump = 3; mom(); hud(); }; };
+    const submit = () => { NET.myPicks[key] = { st: mine, pump, read }; netSend({ k: "pick", c: key, st: mine, pump, read }); $("kMom").innerHTML = ""; [...$("kSt").children].forEach(x => { x.disabled = x.dataset.s !== mine; x.classList.toggle("pick", x.dataset.s === mine); }); if (!theirs()) $("kRes").innerHTML = `<span class="tell">⏳ Locked in. Waiting for ${OPP.name}…</span>`; tryReveal(); };
+    const tryReveal = () => {
+      const t = theirs(); if (!mine || !t || done) return; done = true; NET.onPick = null;
+      const cpuSt = valid(t.st, role === "att" ? "def" : "att"), cpump = t.pump ? 3 : 0; G.cpu.momentum = Math.max(0, G.cpu.momentum - (t.read ? 2 : 0) - cpump); snd.clash();
+      const as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine, rr = resolveClash(as, ds, A + (role === "att" ? pump : cpump), D + (role === "def" ? pump : cpump), att, def), meWin = rr.win === role, col = meWin ? "#7fe0a6" : rr.win === "draw" ? "#ffd166" : "#ff8a6a";
+      $("kRes").innerHTML = `<div class="reveal"><span class="chip me">You: ${mine}${pump ? " +3" : ""}</span><span class="chip them">${OPP.name}: ${cpuSt}${cpump ? " +3" : ""}</span></div><div style="color:${col};font-size:16px;margin-top:6px">${rr.txt}</div><div style="font-size:12px;color:var(--sub);font-weight:700">${role === "att" ? `You deal ${rr.a}, take ${rr.d}` : `You take ${rr.a}, deal ${rr.d}`}</div>`;
+      $("kOk").hidden = false; hud();
+      let fin = false; const finish = () => { if (fin) return; fin = true; clearTimeout(autoT); $("clash").hidden = true; res({ mine, cpuSt, pump, cpump }); };
+      $("kOk").onclick = finish; const autoT = setTimeout(finish, 2200 * Math.max(SPEED, .5));
+    };
+    NET.onPick = () => { if (read && !mine) showRead(); tryReveal(); };
+    $("kSt").innerHTML = Object.entries(role === "att" ? ATK : DEF).map(([k, v], n) => `<button data-s="${k}"><span class="ico">${ICON[k]}</span>${k}<small>${v}</small><kbd>${n + 1}</kbd></button>`).join("");
+    $("kSt").onclick = e => { const b = e.target.closest("[data-s]"); if (!b || mine) return; mine = b.dataset.s; submit(); };
+    const prev = NET.myPicks[key];   // resumed after a refresh: re-use the pick already sent
+    if (prev) { mine = prev.st; pump = prev.pump || 0; read = !!prev.read; G.me.momentum = Math.max(0, G.me.momentum - pump - (read ? 2 : 0)); submit(); } else mom();
+    $("clash").hidden = false;
+  });
+}
+function netEnd(winner) {
+  if (G.over) return; G.over = true; clearSave(); document.querySelectorAll("#ovStats,.unlock").forEach(e => e.remove()); phase = "over"; heroAnim(foe(winner), "Death"); hud();
+  setTimeout(async () => { await banner("K.O.!", 1200); (winner === "me" ? snd.win : snd.lose)(); $("overT").textContent = winner === "me" ? "You win!" : `${OPP.name} wins`; $("overP").textContent = `Online duel · room ${NET ? NET.code : ""}. Press Rematch: it starts when you both have.`; $("loot").innerHTML = ""; $("over").hidden = false; netMaybeRestart(); }, 1500);
+}
+
 // ===================================================================================== HUD
 const TUT = (() => { try { return localStorage.getItem("lr_tut") ? null : {}; } catch (e) { return null; } })();
 function coach(key, text) { if (!TUT || TUT[key]) return; TUT[key] = 1; hint("💡 " + text); if (Object.keys(TUT).length >= 4) try { localStorage.setItem("lr_tut", "1"); } catch (e) {} }
@@ -1027,6 +1265,7 @@ function cardHTML(id, i, ok) {
 function hud() {
   if (!drag) document.querySelectorAll("body > .card.ghost").forEach(g => g.remove());
   if (!G) return;
+  if (phase === "play" && !G.over) saveGame({ at: "play" });
   const myTurn = phase === "play";
   $("myHp").textContent = Math.max(0, G.me.hp); $("cpuHp").textContent = Math.max(0, G.cpu.hp);
   $("myHpB").style.width = Math.max(0, G.me.hp / G.me.maxHp * 100) + "%"; $("cpuHpB").style.width = Math.max(0, G.cpu.hp / G.cpu.maxHp * 100) + "%";
@@ -1150,7 +1389,7 @@ $("btnBattle").onclick = () => {
   b.classList.remove("confirm"); b.textContent = "BATTLE!"; sel = null; battle("me"); };
 $("myFace").onclick = () => { if (phase === "play" && G.me.charge === 0) { if (heroPower("me")) hud(); else hint("Soul Harvest needs an enemy creature to hit."); } else if (G) hint(`Soul Harvest: 4 damage to the strongest enemy creature; if it dies, heal 4. ${G.me.charge > 0 ? `Ready in ${G.me.charge} turn${G.me.charge > 1 ? "s" : ""}.` : ""}`); };
 document.querySelector(".port.cpu .face").onclick = () => { if (!G) return; const pw = oppPower(); hint(`${OPP.name}: ${pw.name}. ${pw.text}. ${G.cpu.charge > 0 ? `Ready in ${G.cpu.charge} turn${G.cpu.charge > 1 ? "s" : ""}.` : "Ready now!"}`); };
-$("btnHype").onclick = () => { if (phase !== "play" || G.me.momentum < 10) return; G.me.momentum -= 10; G.me.hype = true; G.me.lanes.forEach(L => { if (L.unit) L.unit.hp += 2; }); heroAnim("me", "Attack"); banner("HYPE!", 800); hud(); };
+$("btnHype").onclick = () => { if (phase !== "play" || G.me.momentum < 10) return; hype("me"); hud(); };
 $("gear").onclick = () => { $("menu").hidden = !$("menu").hidden; };
 $("optClassic").onchange = e => { opts.classic = e.target.checked; };
 $("optQuick").onchange = e => { opts.quick = e.target.checked; };
@@ -1161,7 +1400,7 @@ $("optSfx").onchange = e => { SFX.on = e.target.checked; };
 $("optMusic").onchange = e => setMusic(e.target.checked);
 $("optMenu").onclick = () => { $("menu").hidden = true; openStart(); };
 $("logBtn").onclick = () => { $("log").hidden = !$("log").hidden; if (!$("log").hidden) renderLog(); };
-$("again").onclick = () => newGame();
+$("again").onclick = () => { if (!NET) return newGame(); NET.wantAgain = true; netSend({ k: "again" }); $("overP").textContent = `Rematch asked. Waiting for ${OPP.name}…`; netMaybeRestart(); };
 $("toMenu").onclick = () => { $("over").hidden = true; openStart(); };
 // ---- deck + opponent select (wins are remembered on this device)
 function loadWins() { try { return JSON.parse(localStorage.getItem("lr_wins") || "{}"); } catch (e) { return {}; } }
@@ -1176,12 +1415,16 @@ function dailySetup() {
   return { deck: { ...deck, id: "daily", blurb: "Today's deck." }, opp: { ...o, id: "daily", hp: o.hp + 4, blurb: o.blurb } };
 }
 const dailyDone = () => store("lr_daily", 0) === dayKey();
+let p2Pick = "ash";
 function openStart() {
+  PVP = null; netLeave(); if (OPP.id === "pvp" || OPP.id === "net") OPP = OPPONENTS[0];
+  renderNetTile();
   if (OPP.id === "daily" || (OPP.id === "ghost" && !ghostOpp())) OPP = OPPONENTS[0]; if (OPP.id === "ghost") OPP = ghostOpp(); if (MY_DECK.id === "daily") MY_DECK = PLAYER_DECKS[0];
   { const D = dailySetup(); $("pDaily").innerHTML = `<div><div class="dt">☀ Daily Duel</div><div class="db">Play <b>${D.deck.name}</b> against <b>${D.opp.name}</b> (+4 health). ${dailyDone() ? "✓ Beaten today. New duel tomorrow." : "First win today: a new card or 150 coins."}</div></div><button class="btn" id="dailyGo">${dailyDone() ? "Play again" : "Play today's duel"}</button>`; }
   const wins = loadWins();
   const cd = customDeck(); const decks = cd ? [...PLAYER_DECKS, cd] : PLAYER_DECKS; if (MY_DECK.id === "custom" && cd) MY_DECK = cd;
   $("pDecks").innerHTML = decks.map(d => `<button class="pick ${d === MY_DECK ? "on" : ""}" data-d="${d.id}"><div class="t">${d.name}</div><div class="lands">${d.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${d.blurb}</div></button>`).join("") + `<button class="pick" id="openB"><div class="t">${cd ? "Edit My Deck" : "+ Build a deck"}</div><div class="b">Choose 2 realms and 20 cards from all ${Object.keys(C).length} cards.</div></button>`;
+  $("pPvp").innerHTML = `<div><div class="dt">👥 Pass &amp; Play</div><div class="db">Two players, one device. Player 1 plays <b>${MY_DECK.name}</b> (pick it below). Player 2: <select id="p2Deck" aria-label="Player 2 deck">${decks.map(d => `<option value="${d.id}" ${d.id === p2Pick ? "selected" : ""}>${d.name}</option>`).join("")}</select></div></div><button class="btn" id="pvpGo">Play a friend</button>`;
   const locked = (k) => k > 0 && !wins[OPPONENTS[k - 1].id] && !/[?&]unlock/.test(location.search);
   if (locked(OPPONENTS.indexOf(OPP))) OPP = OPPONENTS[0];
   $("pOpps").innerHTML = OPPONENTS.map((o, k) => locked(k) ? `<button class="pick lockd" disabled><div class="t">🔒 ${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="b">Beat ${OPPONENTS[k - 1].name} to unlock.</div></button>` : `<button class="pick ${o === OPP ? "on" : ""}" data-o="${o.id}"><div class="step">Duel ${k + 1}</div><div class="t">${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="lands">${o.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${o.blurb} · ${o.hp} health</div>${wins[o.id] ? `<div class="won">Beaten ${wins[o.id]}×</div>` : ""}</button>`).join("") + (ghostOpp() ? `<button class="pick ghost ${OPP.id === "ghost" ? "on" : ""}" data-o="ghost"><div class="step">Mirror match</div><div class="t">Ghost Reaper</div><div class="stars">★★<span class="off">★</span></div><div class="lands">${ghostOpp().lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">Your own saved deck, played back at you. · 32 health</div>${wins.ghost ? `<div class="won">Beaten ${wins.ghost}×</div>` : ""}</button>` : "");
@@ -1220,10 +1463,14 @@ $("bCancel").onclick = () => { $("builder").hidden = true; };
 $("bSave").onclick = () => { if (bCount() !== 20) return; const cards = Object.entries(B.cards).flatMap(([id, n]) => Array(n).fill(id)); try { localStorage.setItem("lr_deck", JSON.stringify({ realms: B.realms, cards })); } catch (e) {} MY_DECK = customDeck() || MY_DECK; $("builder").hidden = true; openStart(); };
 addEventListener("keydown", e => {
   if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (!$("handoff").hidden) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("hoGo").click(); } return; }
   if (!$("clash").hidden) { const n = +e.key; if (n >= 1 && n <= 3) { const b = $("kSt").children[n - 1]; if (b && !b.disabled) b.click(); } else if ((e.key === "Enter" || e.key === " ") && !$("kOk").hidden) { e.preventDefault(); $("kOk").click(); } return; }
   if ((e.key === "b" || e.key === "B") && phase === "play" && $("start").hidden && $("builder").hidden) $("btnBattle").click();
 });
 $("goBtn").onclick = () => { $("start").hidden = true; newGame(); };
+$("pPvp").addEventListener("change", e => { if (e.target.id === "p2Deck") p2Pick = e.target.value; });
+$("pPvp").onclick = e => { if (!e.target.closest("#pvpGo")) return; const cd = customDeck(), decks = cd ? [...PLAYER_DECKS, cd] : PLAYER_DECKS; startPvp(MY_DECK, decks.find(d => d.id === $("p2Deck").value) || PLAYER_DECKS[1]); };
+function startPvp(d1, d2) { PVP = { names: ["Player 1", "Player 2"], cur: 0, decks: [d1, d2] }; OPP = { id: "pvp", name: "Player 2", model: "reaper", power: "harvest", stars: 0, hp: 35, glow: 0xff7a5a, blurb: "", lands: d2.lands, cards: d2.cards }; $("start").hidden = true; newGame(); }
 $("pDaily").onclick = e => { if (!e.target.closest("#dailyGo")) return; const D = dailySetup(); MY_DECK = D.deck; OPP = D.opp; $("start").hidden = true; newGame(); };
 $("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const r = rollChest(); ch.classList.add("open"); snd.heal();
   if (r.id) { ch.classList.add("card-drop", rarityOf(r.id)); ch.innerHTML = `<img src="${artURL(r.id)}" alt=""><span>${rarityOf(r.id).toUpperCase()}<br>${C[r.id].name}</span>`; } else ch.textContent = "+" + r.n + " coins"; hud(); });
@@ -1233,6 +1480,6 @@ placeholderProps.push(...tombstones); loadGraveyard(); if (LITE) setLite(true);
 Promise.all([fetchModel().then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej))), loadGLB("ember_wraith.glb").catch(() => null)])
   .then(([gltf, wraith]) => { setupHeroes(gltf, wraith); })
   .catch(err => console.warn("model:", err.message))
-  .finally(() => { $("loading").remove(); if (/[?&]fast/.test(location.search) || /[?&]skip/.test(location.search)) newGame(); else openStart(); });
-window.__lr = { endGame: w => endGame(w), pick(d, o) { MY_DECK = PLAYER_DECKS[d]; OPP = OPPONENTS[o]; }, newGame: () => newGame(), get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle, C, canPlace, floop, heroPower, unitAt };
+  .finally(() => { $("loading").remove(); const sv = loadSave(); if (/[?&]fast/.test(location.search) || /[?&]skip/.test(location.search)) newGame(); else if (sv) resumeGame(sv).catch(e => { console.warn("resume:", e); clearSave(); openStart(); }); else openStart(); });
+window.__lr = { get NET() { return NET; }, saveGame, loadSave, swapSeats, startPvp, get PVP() { return PVP; }, endGame: w => endGame(w), pick(d, o) { MY_DECK = PLAYER_DECKS[d]; OPP = OPPONENTS[o]; }, newGame: () => newGame(), get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle, C, canPlace, floop, heroPower, unitAt };
 </script>

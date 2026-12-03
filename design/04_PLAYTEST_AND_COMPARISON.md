@@ -211,3 +211,19 @@ Reef & Stone is about as strong as the other decks. It wins 3 of 5 against rando
 - ✅ Card rarity and chest unlocks; ✅ unique hero models per opponent; ✅ signature hero powers; ✅ mobile layouts.
 - New:
   - creature attack animations: hop, slash VFX
+
+## Loop 9: playing with friends, and duels that survive a refresh
+- **Save and resume.** The duel is saved to the device after every move, before each lane fight and before the CPU's turn. Reloading the page drops you back into the same duel: board, hands, decks, momentum and log. The board is rebuilt from the saved data.
+- **Pass & Play (one device).**
+  - Player 1 uses the selected deck; Player 2 picks theirs from a dropdown.
+  - Each player places their own lands.
+  - The active player always sits at the near seat, so the board flips between turns behind a full-screen "pass the device" cover that hides the hand.
+  - In each clash the attacker picks a stance while the defender looks away, then the defender picks. The defender's Read shows the attacker's pick; Pump works for both; there is no Switch-up.
+- **Online duels (room capability).**
+  - Create a room to get a 4-letter code; the friend opens the same page and joins with it.
+  - Both pages run the same game: decks are shuffled from a shared seed, and every move (play card, floop, hero power, hype, battle, stance pick) travels as a small numbered message.
+  - The receiver applies moves in order and acks them; anything not acked is re-sent every 1.2 s, because room messages can drop.
+  - Stance picks are secret until both sides have locked in. Read waits for the friend's pick.
+  - A refresh mid-duel resumes, rejoins the room and replays the message backlog.
+  - Rematch starts when both players press it.
+- Original: the 2014 app had online play only through its own servers. Here it's peer-to-peer over the artifact room, so no server is needed.
