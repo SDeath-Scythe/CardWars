@@ -777,10 +777,10 @@ def build_forge():
     # stone plinth
     box((0, 0, 0.03), (0.66, 0.6, 0.06), "ash", bevel=0.015)
     # beehive kiln
-    lathe([(0.27, 0.05), (0.28, 0.08), (0.27, 0.25), (0.22, 0.38), (0.13, 0.46), (0, 0.48)], "basalt", segs=14,
+    lathe([(0.27, 0.05), (0.28, 0.08), (0.27, 0.25), (0.22, 0.38), (0.13, 0.46), (0, 0.48)], "basalt", segs=24,
           loc=(0, 0.05, 0), shade="smooth")
     for z, r in ((0.15, 0.285), (0.3, 0.255)):
-        torus((0, 0.05, z), r, 0.018, "ash", seg=16, rseg=4)
+        torus((0, 0.05, z), r, 0.018, "ash", seg=24, rseg=6)
     # arched furnace mouth (frame + glowing inside)
     arch = [(-0.11, 0.0)] + [(0.11 * math.cos(math.radians(a)), 0.12 + 0.11 * math.sin(math.radians(a))) for a in range(0, 181, 20)] + [(-0.11, 0.0)]
     arch = arch[:-1]
@@ -789,7 +789,7 @@ def build_forge():
     for x in (-0.06, 0.0, 0.06):
         box((x, -0.255, 0.13), (0.018, 0.02, 0.16), "iron")
     # chimney + smoke
-    cyl((0.14, 0.2, 0.3), (0.16, 0.22, 0.66), 0.07, "ash", r2=0.06, verts=8, shade="flat")
+    cyl((0.14, 0.2, 0.3), (0.16, 0.22, 0.66), 0.07, "ash", r2=0.06, verts=10, shade="flat")
     cyl((0.16, 0.22, 0.64), (0.16, 0.22, 0.69), 0.075, "basalt", verts=8, shade="flat")
     ell((0.16, 0.22, 0.69), (0.05, 0.05, 0.015), "glow", segs=8, rings=4)
     smoke((0.16, 0.22, 0.7), "ash", n=2, r=0.035, seed=2, drift=(0.02, 0.01))
@@ -831,20 +831,20 @@ def build_wisp():
           "violet": GLOOM["violet"], "iron": ("#3a3f3a", 0.6, 0.4)})
     bc = V((0, 0, 0.5))
     # teardrop ghost body
-    lathe([(0, -0.22), (0.07, -0.19), (0.15, -0.1), (0.19, 0.02), (0.18, 0.12), (0.13, 0.2), (0, 0.24)], "ghost", segs=16,
+    lathe([(0, -0.22), (0.07, -0.19), (0.15, -0.1), (0.19, 0.02), (0.18, 0.12), (0.13, 0.2), (0, 0.24)], "ghost", segs=24,
           loc=bc, shade="smooth")
-    ell(bc + V((0, 0, 0.0)), (0.09, 0.09, 0.1), "glow", segs=12, rings=8)  # glowing core
+    ell(bc + V((0, 0, 0.0)), (0.09, 0.09, 0.1), "glow", segs=16, rings=10)  # glowing core
     R = (0.185, 0.185, 0.2)
     mirror(lambda s: decal(circle2d(0.032, 10, sx=0.8, sz=1.2), "deep", bc + V((0, 0, 0.04)), R, az=22 * s, el=8, out=0.006, inn=0.04))
     decal(circle2d(0.018, 8, sx=1.0, sz=1.3), "deep", bc + V((0, 0, 0.04)), R, az=0, el=-14, out=0.006, inn=0.04, cuts=0)
     # wispy tail curling to the ground
     tube([bc + V((0, 0.02, -0.16)), bc + V((0.04, 0.06, -0.3)), bc + V((0.12, 0.08, -0.4)), bc + V((0.18, 0.04, -0.46)),
-          bc + V((0.2, -0.04, -0.49))], 0.1, "ghost", sides=8, taper=lambda t: max(0.08, 1.0 - t * 0.95))
+          bc + V((0.2, -0.04, -0.49))], 0.1, "ghost", sides=12, taper=lambda t: max(0.08, 1.0 - t * 0.95))
     # little wispy arms
     mirror(lambda s: tube([bc + V((0.16 * s, -0.02, 0.0)), bc + V((0.23 * s, -0.05, -0.04)), bc + V((0.27 * s, -0.06, 0.02))],
-                          0.035, "ghost", sides=6, taper=lambda t: 1 - 0.8 * t))
+                          0.035, "ghost", sides=8, taper=lambda t: 1 - 0.8 * t))
     # lantern cap with ring
-    lathe([(0.14, 0), (0.13, 0.02), (0.06, 0.07), (0.035, 0.1), (0, 0.11)], "iron", segs=8, loc=bc + V((0, 0, 0.2)),
+    lathe([(0.14, 0), (0.13, 0.02), (0.06, 0.07), (0.035, 0.1), (0, 0.11)], "iron", segs=12, loc=bc + V((0, 0, 0.2)),
           shade="flat", rot=(0, 0, 22.5))
     torus(bc + V((0, 0, 0.2)), 0.135, 0.012, "violet", seg=12, rseg=4)
     torus(bc + V((0, 0, 0.34)), 0.035, 0.009, "iron", rot=(90, 0, 0), seg=10, rseg=4)
@@ -857,33 +857,33 @@ def build_wisp():
 def build_leech():
     mats({"slime": ("#33492a", 0.0, 0.4), "belly": ("#93a35e", 0.0, 0.35), "deep": ("#141a12", 0.0, 0.7),
           "glow": GLOOM["glow"], "bone": GLOOM["bone"], "violet": GLOOM["violet"]})
-    N = 16
-    L = 0.85
+    N = 18
+    L = 1.05
     def radius(t):  # 0 tail -> 1 head
         if t < 0.45:
-            r = 0.035 + 0.195 * math.sin(t / 0.45 * math.pi / 2) ** 1.1
+            r = 0.035 + 0.165 * math.sin(t / 0.45 * math.pi / 2) ** 1.1
         else:
-            r = 0.23 - 0.1 * ((t - 0.45) / 0.55) ** 1.2
+            r = 0.2 - 0.08 * ((t - 0.45) / 0.55) ** 1.2
         return r * (1.0 + 0.08 * math.cos(t * 2 * math.pi * 6))
     pts, rad = [], []
-    p = V((0, 0.5, 0)); pitch = 0.0
-    for k in range(N):
+    p = V((0.205, 0.41, 0))
+    step = L / (N - 1)
+    for k in range(N):  # C-curl: tail lies along +x, body swings round, head rears up facing -y
         t = k / (N - 1)
         r = radius(t)
         if k == 0:
-            p = V((0, 0.5, r))
+            p = V((0.205, 0.41, r))
         else:
-            pitch = math.radians(42) * max(0.0, (t - 0.45) / 0.55) ** 1.0
-            yaw = 0.25 * math.sin(t * 3.5)
-            step = L / (N - 1)
-            p = p + V((math.sin(yaw) * step * 0.3, -math.cos(pitch) * step, math.sin(pitch) * step))
-            if t < 0.45:
+            h = math.radians(180 + 95 * min(1.0, t / 0.75))
+            pitch = math.radians(45) * max(0.0, (t - 0.55) / 0.45) ** 1.0
+            p = p + V((math.cos(h) * math.cos(pitch) * step, math.sin(h) * math.cos(pitch) * step, math.sin(pitch) * step))
+            if t < 0.55:
                 p.z = r  # belly rests on the ground
         pts.append(p.copy()); rad.append(r)
     tube(pts, 1.0, "slime", sides=14, taper=lambda t: rad[min(N - 1, round(t * (N - 1)))])
     # pale belly sole under the resting part
-    for k in range(1, 9):
-        ell(pts[k] - V((0, 0, rad[k] * 0.8)), (rad[k] * 0.85, 0.08, 0.03), "belly", segs=10, rings=5)
+    for k in range(1, 10):
+        ell(pts[k] - V((0, 0, rad[k] * 0.8)), (rad[k] * 0.85, rad[k] * 0.85, 0.03), "belly", segs=10, rings=5)
     # ring mouth at the head end
     head, prev = pts[-1], pts[-2]
     d = (head - prev).normalized()
@@ -913,7 +913,7 @@ def build_leech():
         else:
             ell(p + upv * r * 0.97, (r * 0.13, r * 0.13, r * 0.1), "violet", segs=8, rings=5)
     # slime puddle trail
-    ell((0.0, 0.48, 0.004), (0.1, 0.12, 0.006), "belly", segs=12, rings=4)
+    ell((0.3, 0.41, 0.004), (0.12, 0.1, 0.006), "belly", segs=12, rings=4)
 
 
 def build_stag():
@@ -1090,11 +1090,11 @@ def build_shrine():
     mats({"stone": ("#6d7266", 0.0, 0.85), "moss": GLOOM["moss"], "bark": GLOOM["bark"], "glow": GLOOM["glow"],
           "deep": GLOOM["deep"], "violet": GLOOM["violet"]})
     # stepped plinth
-    box((0, 0.02, 0.035), (0.6, 0.5, 0.07), "stone", bevel=0.015, rot=(0, 0, 3))
-    box((0, 0.05, 0.1), (0.42, 0.34, 0.07), "stone", bevel=0.015, rot=(0, 0, -4))
+    box((0, 0.02, 0.035), (0.6, 0.5, 0.07), "stone", bevel=0.015, segs=2, rot=(0, 0, 3))
+    box((0, 0.05, 0.1), (0.42, 0.34, 0.07), "stone", bevel=0.015, segs=2, rot=(0, 0, -4))
     # standing stone with glowing spiral rune
     sc = V((-0.07, 0.1, 0.33))
-    rock(sc, (0.13, 0.08, 0.22), "stone", seed=5, sub=2, jitter=0.06, rot=(0, 4, 0))
+    rock(sc, (0.13, 0.08, 0.22), "stone", seed=5, sub=3, jitter=0.04, rot=(0, 4, 0))
     spiral = []
     for k in range(14):
         a = k * 0.62; r = 0.012 + 0.0055 * k
@@ -1134,7 +1134,7 @@ BUILDERS = {
 SCALE = {"magmaw": 1.23, "ashhound": 0.97, "pyre": 0.83, "hag": 0.98, "forge": 0.93, "wisp": 0.91, "leech": 1.55,
          "stag": 0.93, "thornback": 1.1}
 POST = {cid: (lambda k: (lambda co: co * k))(k) for cid, k in SCALE.items()}
-CAM = {"stag": {"az": 48}, "leech": {"az": 52}}
+CAM = {"stag": {"az": 48}, "leech": {"az": 30}}
 
 # ====================================================================== assemble / export / render
 def assemble(cid):

@@ -61,14 +61,19 @@ def build_cinder():
     mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MINIMUM'
     nt.links.new(v1.outputs['Distance'], mn.inputs[0]); nt.links.new(m2.outputs[0], mn.inputs[1])
     crack = nt.nodes.new('ShaderNodeMapRange')  # 1 in the crack, 0 on the plate
-    crack.inputs['From Min'].default_value = 0.0; crack.inputs['From Max'].default_value = 0.03
+    crack.inputs['From Min'].default_value = 0.0; crack.inputs['From Max'].default_value = 0.018
     crack.inputs['To Min'].default_value = 1.0; crack.inputs['To Max'].default_value = 0.0
     crack.interpolation_type = 'SMOOTHSTEP'
     nt.links.new(mn.outputs[0], crack.inputs['Value'])
+    big = nt.nodes.new('ShaderNodeMapRange')  # only the large plate seams glow
+    big.inputs['From Min'].default_value = 0.0; big.inputs['From Max'].default_value = 0.022
+    big.inputs['To Min'].default_value = 1.0; big.inputs['To Max'].default_value = 0.0
+    big.interpolation_type = 'SMOOTHSTEP'
+    nt.links.new(v1.outputs['Distance'], big.inputs['Value'])
     # base colour: dark plates, deep red in the cracks; AO darkening
     mixc = nt.nodes.new('ShaderNodeMix'); mixc.data_type = 'RGBA'
     nt.links.new(crack.outputs['Result'], mixc.inputs['Factor'])
-    nt.links.new(vc.outputs['Color'], mixc.inputs[6]); mixc.inputs[7].default_value = (*hexlin('#ff5010'), 1)
+    nt.links.new(vc.outputs['Color'], mixc.inputs[6]); mixc.inputs[7].default_value = (*hexlin('#3a0c06'), 1)
     ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.08
     mixa = nt.nodes.new('ShaderNodeMix'); mixa.data_type = 'RGBA'; mixa.blend_type = 'MULTIPLY'; mixa.inputs['Factor'].default_value = 0.6
     nt.links.new(mixc.outputs[2], mixa.inputs[6]); nt.links.new(ao.outputs['AO'], mixa.inputs[7])
@@ -77,15 +82,15 @@ def build_cinder():
     ramp = nt.nodes.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].color = (*hexlin('#c02008'), 1)
     ramp.color_ramp.elements[1].color = (*hexlin('#ffb040'), 1)
-    nt.links.new(crack.outputs['Result'], ramp.inputs['Fac'])
+    nt.links.new(big.outputs['Result'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], b.inputs['Emission Color'])
     cm = nt.nodes.new('ShaderNodeMapRange')
-    cm.inputs['To Min'].default_value = 0.6; cm.inputs['To Max'].default_value = 3.2
+    cm.inputs['To Min'].default_value = 0.25; cm.inputs['To Max'].default_value = 2.2
     sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(cal.outputs['Color'], sep.inputs['Color'])
     nt.links.new(sep.outputs[0], cm.inputs['Value'])
     es = nt.nodes.new('ShaderNodeMath'); es.operation = 'MULTIPLY'
     pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.0
-    nt.links.new(crack.outputs['Result'], pw.inputs[0])
+    nt.links.new(big.outputs['Result'], pw.inputs[0])
     nt.links.new(pw.outputs[0], es.inputs[0]); nt.links.new(cm.outputs['Result'], es.inputs[1])
     nt.links.new(es.outputs[0], b.inputs['Emission Strength'])
     bn = nt.nodes.new('ShaderNodeBump'); bn.inputs['Strength'].default_value = 0.6; bn.inputs['Distance'].default_value = 0.01
@@ -98,8 +103,8 @@ def build_cinder():
     ground = terrain('Basalt', h, c, m)
     calm_attr(ground)
     # basalt hex-column outcrops at the edges
-    m_col = mat('column', hexlin('#2a2326'), rough=0.7, ao=True, bump=(80, 0.3))
-    m_top = mat('coltop', hexlin('#3e3437'), rough=0.6, ao=True, bump=(120, 0.2))
+    m_col = mat('column', hexlin('#3a3034'), rough=0.7, ao=True, bump=(80, 0.3))
+    m_top = mat('coltop', hexlin('#6a5c5c'), rough=0.6, ao=True, bump=(120, 0.2))
     bmc, bmt = bmesh.new(), bmesh.new()
     for (cx, cy, n) in [(-0.62, 1.1, 7), (0.6, -1.12, 8), (0.66, 0.55, 4), (-0.66, -0.5, 4), (-0.15, 1.3, 3), (0.2, -1.32, 3)]:
         pts = []
@@ -120,7 +125,7 @@ def build_cinder():
     obj_from_bm(bmc, 'Columns', m_col)
     obj_from_bm(bmt, 'ColTops', m_top)
     # small lava pools near the edges
-    m_lava = mat('lava', hexlin('#ff7a20'), rough=0.3, emit=hexlin('#ff6010'), es=3.5)
+    m_lava = mat('lava', hexlin('#ff6a18'), rough=0.3, emit=hexlin('#ff4a08'), es=1.4)
     bml = bmesh.new()
     for (cx, cy, r) in [(0.62, 1.15, 0.11), (-0.6, -1.12, 0.12), (-0.68, 0.25, 0.07)]:
         vs = []
@@ -129,7 +134,7 @@ def build_cinder():
             rr = r * (1 + fbm((math.cos(a) * 2 + cx * 5, math.sin(a) * 2, 3), 2) * 0.35)
             vs.append(bml.verts.new((cx + math.cos(a) * rr, cy + math.sin(a) * rr * 1.2, h(cx, cy) + 0.004)))
         bml.faces.new(vs)
-        point_light((cx, cy, 0.18), '#ff6a20', 2.5, 0.06)
+        point_light((cx, cy, 0.18), '#ff6a20', 1.0, 0.06)
     obj_from_bm(bml, 'LavaPools', m_lava)
     # obsidian shards
     m_obs = mat('obsidian', hexlin('#14101a'), rough=0.12, coat=1.0)
@@ -171,10 +176,10 @@ def build_gloom():
         return lerp3(mo, soil, dirt * 0.7)
     terrain('Floor', h, c, mat('floor', vc=True, rough=0.9, bump=(110, 0.35), ao=True))
     # roots snaking in from the frame
-    m_root = mat('root', hexlin('#4a3a2c'), rough=0.75, ao=True, bump=(60, 0.4))
+    m_root = mat('root', hexlin('#6e5642'), rough=0.75, ao=True, bump=(60, 0.4))
     curves = bpy.data.curves.new('roots', 'CURVE')
     curves.dimensions = '3D'
-    curves.bevel_depth = 0.02
+    curves.bevel_depth = 0.03
     curves.bevel_resolution = 3
     starts = [(-IX, 0.9, 1, -0.3), (-IX, -0.7, 1, 0.25), (IX, 0.3, -1, 0.2), (IX, -1.0, -1, -0.15), (0.3, IY, -0.2, -1),
               (-0.4, -IY, 0.3, 1), (IX, 1.15, -1, -0.5)]
@@ -227,7 +232,7 @@ def build_gloom():
     m_stem = mat('stem', hexlin('#e6dcc4'), rough=0.6, ao=True)
     m_cap1 = mat('cap_red', hexlin('#a8402a'), rough=0.45, ao=True)
     m_cap2 = mat('cap_violet', hexlin('#8a6ab0'), rough=0.45, ao=True)
-    m_capg = mat('cap_glow', hexlin('#b8f070'), rough=0.4, emit=hexlin('#8fd14f'), es=2.2)
+    m_capg = mat('cap_glow', hexlin('#8fd14f'), rough=0.4, emit=hexlin('#7ac040'), es=0.7)
     bst, bc1, bc2, bcg = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
     clusters = [(-0.66, 0.6, 'g'), (0.64, -0.5, 'g'), (0.6, 1.2, 'r'), (-0.62, -0.95, 'v'), (0.66, 0.05, 'r'),
                 (-0.2, 1.28, 'g'), (0.25, -1.28, 'v'), (-0.68, 1.25, 'r')]
@@ -243,7 +248,7 @@ def build_gloom():
             bmesh.ops.transform(tgt, verts=[q for q in r['verts']], matrix=Matrix.Translation((x, y, z + s * 1.55)) @
                                 Matrix.Diagonal((s * 1.1, s * 1.1, s * 0.55, 1)))
         if kind == 'g':
-            point_light((cx, cy, 0.15), '#9aff50', 1.2, 0.05)
+            point_light((cx, cy, 0.15), '#9aff50', 0.6, 0.05)
     for b_ in (bc1, bc2, bcg):
         recalc_normals(b_)
     obj_from_bm(bst, 'Stems', m_stem, smooth=True)
