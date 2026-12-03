@@ -73,6 +73,18 @@ The test bot picks stances at random. A person who reads the CPU's habits wins f
   - A "New duel unlocked" notice after a first win.
   - The battle log and banners use the current opponent's name, not always "Wraith".
 - **CPU:** skips floops that would do nothing (no target opposite, already at full health, no adjacent allies).
+- **Opponent heroes:** every opponent now has its own original rigged, animated hero model (Idle, Attack, Hit, Death):
+  - Fizzwater Shade: a soda-water swamp spirit
+  - Cinder Tyrant: a lava-rock brute with a hammer
+  - Gloom Warden: an antlered, moss-cloaked guardian with a lantern
+  - Tide Siren: a coral-crowned sea witch with a trident
+  - The Ember Wraith stays as the final boss.
+  - Models load per duel, are scaled to match each other, and get a soft front key light.
+- **Collection:**
+  - 20 rare and epic cards start locked in the deck builder.
+  - Chests won in a duel can reveal one (shown with a rarity glow), or give coins.
+  - Coins are saved and buy locked cards (rare 120, epic 260).
+  - Premade and opponent decks are unaffected.
 
 ## The original vs Lane Rumble
 
@@ -87,7 +99,7 @@ The test bot picks stances at random. A person who reads the CPU's habits wins f
 | Combat | Lane by lane; empty lane hits the hero | Same, with a camera close-up on each lane | ✅ same, more cinematic |
 | Timing wheel | Tap timing: hit, critical or miss; defend wheel: block or counter; the CPU never crits | **Stance Clash + Momentum**: rock-paper-scissors mind game; the CPU learns your habits | Our twist (keeps the "player skill" feel without a reflex test) |
 | Hero power | Charges over N turns, then "READY!" | Same (Soul Harvest / Ember Surge) | ✅ same |
-| Loot | Chests drop on kills, kept only if you win | Same | ✅ same |
+| Loot | Chests drop on kills, kept only if you win | Same, and chests unlock rare/epic cards for the deck builder | ✅ same, with a purpose |
 | Showing CPU actions | Banner with the card text | Card pop-up with art and text, plus the battle log | ✅ better |
 | Unspent magic | "You have not spent all of your Magic Points, Battle anyway?" | Same idea (BATTLE button asks again) | ✅ same |
 | Quest map / opponents | Map of levels, stars, hearts | Opponent ladder with star difficulty and remembered wins | Simplified for now |
@@ -101,8 +113,9 @@ The test bot picks stances at random. A person who reads the CPU's habits wins f
 - ✅ Synthesized sound effects and ambient music.
 - ✅ Board-aware CPU stances. Next step: smarter floop timing and replacements.
 - ✅ First-duel coaching tips.
+- ✅ Card rarity and chest unlocks; ✅ unique hero models per opponent.
 - New:
-  - card rarity and chest unlocks
+  - per-hero signature powers (each opponent gets its own hero power)
   - daily challenge (seeded deck)
   - a "ghost" PvP mode against your saved decks
   - creature attack animations: hop, slash VFX
