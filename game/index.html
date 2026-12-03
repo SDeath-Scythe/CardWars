@@ -264,11 +264,11 @@ const C = {
   geyser:   { name: "Soda Geyser", realm: "fizz", type: "spell", cost: 3, target: "enemy", text: "Deal 5 damage to an enemy creature", fn: (s, t) => damage(foe(s), t.lane, 5, s) },
   tower:    { name: "Fizz Tower", realm: "fizz", type: "building", cost: 2, text: "Creature in this lane +2 attack", atkBonus: 2 },
   // ---- Cinder Wastes: burn and pressure
-  emberling: { name: "Emberling", realm: "cinder", type: "creature", cost: 1, atk: 2, hp: 2, trait: "Reckless", text: "When played, 1 damage to the creature opposite", onPlay: (u, s) => damage(foe(s), u.lane, 1, s) },
-  magmaw:   { name: "Magma Maw", realm: "cinder", type: "creature", cost: 3, atk: 4, hp: 5, floop: { cost: 2, text: "Deal 2 damage to the creature opposite", fn: (u, s) => damage(foe(s), u.lane, 2, s) } },
-  ashhound: { name: "Ash Hound", realm: "cinder", type: "creature", cost: 2, atk: 3, hp: 4, trait: "Sneaky", text: "When it kills a creature, 2 damage to the enemy hero", onKill: (u, s) => hitHero(foe(s), 2) },
+  emberling: { name: "Emberling", realm: "cinder", type: "creature", cost: 1, atk: 2, hp: 3, trait: "Reckless", text: "When played, 1 damage to the creature opposite", onPlay: (u, s) => damage(foe(s), u.lane, 1, s) },
+  magmaw:   { name: "Magma Maw", realm: "cinder", type: "creature", cost: 3, atk: 4, hp: 6, floop: { cost: 2, text: "Deal 2 damage to the creature opposite", fn: (u, s) => damage(foe(s), u.lane, 2, s) } },
+  ashhound: { name: "Ash Hound", realm: "cinder", type: "creature", cost: 2, atk: 3, hp: 5, trait: "Sneaky", text: "When it kills a creature, 2 damage to the enemy hero", onKill: (u, s) => hitHero(foe(s), 2) },
   pyre:     { name: "Pyre Giant", realm: "cinder", type: "creature", cost: 6, atk: 7, hp: 9, trait: "Reckless", floop: { cost: 2, text: "1 damage to every enemy creature", fn: (u, s) => { for (let i = 0; i < 4; i++) damage(foe(s), i, 1, s); } } },
-  hag:      { name: "Cinder Hag", realm: "cinder", type: "creature", cost: 4, atk: 3, hp: 6, floop: { cost: 3, text: "Deal 3 damage to the enemy hero", fn: (u, s) => hitHero(foe(s), 3) } },
+  hag:      { name: "Cinder Hag", realm: "cinder", type: "creature", cost: 4, atk: 3, hp: 7, floop: { cost: 3, text: "Deal 3 damage to the enemy hero", fn: (u, s) => hitHero(foe(s), 3) } },
   forge:    { name: "Brimstone Forge", realm: "cinder", type: "building", cost: 3, text: "Creature in this lane +3 attack", atkBonus: 3 },
   firestorm:{ name: "Firestorm", realm: "cinder", type: "spell", cost: 4, target: "none", text: "Deal 2 damage to every enemy creature", fn: (s) => { for (let i = 0; i < 4; i++) damage(foe(s), i, 2, s); } },
   // ---- Gloomwood: drain, death and endurance
