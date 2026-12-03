@@ -325,13 +325,13 @@ const PLAYER_DECKS = [
     cards: ["jelly", "jelly", "crab", "crab", "eel", "eel", "octo", "tortoise", "kraken", "golem", "golem", "shield", "drake", "titan", "lighthouse", "pile", "riptide", "riptide", "lash", "nap"] },
 ];
 const OPPONENTS = [
-  { id: "o1", name: "Fizzwater Shade", stars: 1, hp: 28, glow: 0x2fd6c0, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
+  { id: "o1", name: "Fizzwater Shade", model: "shade", stars: 1, hp: 28, glow: 0x2fd6c0, blurb: "A warm-up: soda and stone.", lands: ["fizz", "grumble", "fizz", "grumble"],
     cards: ["imp", "imp", "imp", "witch", "witch", "brute", "brute", "golem", "golem", "golem", "shield", "shield", "titan", "geyser", "geyser", "muncher", "tower", "pile", "lash", "nap"] },
-  { id: "o2", name: "Cinder Tyrant", stars: 2, hp: 30, glow: 0xff7a1a, blurb: "Burns fast. Keep your lanes filled.", lands: ["cinder", "cinder", "cinder", "fizz"],
+  { id: "o2", name: "Cinder Tyrant", model: "tyrant", stars: 2, hp: 30, glow: 0xff7a1a, blurb: "Burns fast. Keep your lanes filled.", lands: ["cinder", "cinder", "cinder", "fizz"],
     cards: ["emberling", "emberling", "ashhound", "ashhound", "magmaw", "magmaw", "hag", "pyre", "pyre", "rocket", "imp", "imp", "brute", "brute", "witch", "forge", "firestorm", "geyser", "rally", "nap"] },
-  { id: "o3", name: "Gloom Warden", stars: 2, hp: 32, glow: 0x8fd14f, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
+  { id: "o3", name: "Gloom Warden", model: "warden", stars: 2, hp: 32, glow: 0x8fd14f, blurb: "Heals, drains and refuses to die.", lands: ["gloom", "gloom", "grumble", "gloom"],
     cards: ["wisp", "wisp", "leech", "leech", "leech", "stag", "stag", "mourner", "mourner", "thornback", "golem", "drake", "shield", "titan", "shrine", "drake", "gravecall", "nap", "lash", "volcano"] },
-  { id: "o5", name: "Tide Siren", stars: 2, hp: 32, glow: 0xff7fa0, blurb: "Washes your creatures away. Don't overcommit.", lands: ["coral", "coral", "snow", "coral"],
+  { id: "o5", name: "Tide Siren", model: "siren", stars: 2, hp: 32, glow: 0xff7fa0, blurb: "Washes your creatures away. Don't overcommit.", lands: ["coral", "coral", "snow", "coral"],
     cards: ["jelly", "jelly", "crab", "crab", "eel", "eel", "octo", "octo", "tortoise", "kraken", "pup", "pup", "sentry", "yeti", "scholar", "lighthouse", "riptide", "riptide", "frostsnap", "nap"] },
   { id: "o4", name: "The Ember Wraith", stars: 3, hp: 36, glow: 0xff3a1a, magicBonus: 1, momentum: 2, blurb: "The final duel. Cinder and gloom; from turn 5 it gains one extra magic every turn.", lands: ["cinder", "gloom", "cinder", "gloom"],
     cards: ["emberling", "ashhound", "ashhound", "magmaw", "pyre", "wisp", "hag", "leech", "leech", "stag", "mourner", "thornback", "thornback", "bard", "mimic", "mimic", "muncher", "firestorm", "gravecall", "rally", "forge", "shrine", "lash", "volcano"] },
@@ -657,16 +657,35 @@ function setupHeroes(gltf, wraith) {
     root.traverse(o => { if (o.isMesh) o.castShadow = true; });
     if (side === "cpu") { root.position.set(0, -.95, -4.0); root.scale.setScalar(wraith ? 1.6 : 1.75); root.rotation.y = 0; }
     else { root.position.set(-5.0, -.95, 1.2); root.scale.setScalar(1.45); root.rotation.y = Math.PI * .62; }
-    scene.add(root);
-    const mixer = new THREE.AnimationMixer(root), actions = {};
-    src.animations.forEach(c => actions[c.name] = mixer.clipAction(c));
-    for (const n of ["Idle", "Attack", "Hit", "Death"]) if (!actions[n]) actions[n] = actions.Idle || mixer.clipAction(new THREE.AnimationClip(n, 1, []));
-    actions.Death.setLoop(THREE.LoopOnce); actions.Death.clampWhenFinished = true;
-    ["Attack", "Hit"].forEach(n => actions[n].setLoop(THREE.LoopOnce));
-    actions.Idle.play();
-    mixer.addEventListener("finished", e => { if (e.action !== actions.Death) heroAnim(side, "Idle"); });
-    heroes[side] = { root, mixer, actions, current: actions.Idle, head: root.getObjectByName("head"), auras: makeAura(side), scale: root.scale.x };
+    if (side === "cpu" && wraith) { heroCache.ember_wraith = Promise.resolve(wraith); const sc = root.scale.x; root.scale.setScalar(1); wraithH = heroHeight(root); root.scale.setScalar(sc); }
+    rigHero(side, root, src, makeAura(side));
   }
+}
+function rigHero(side, root, src, auras) {
+  scene.add(root);
+  const mixer = new THREE.AnimationMixer(root), actions = {};
+  src.animations.forEach(c => actions[c.name] = mixer.clipAction(c));
+  for (const n of ["Idle", "Attack", "Hit", "Death"]) if (!actions[n]) actions[n] = actions.Idle || mixer.clipAction(new THREE.AnimationClip(n, 1, []));
+  actions.Death.setLoop(THREE.LoopOnce); actions.Death.clampWhenFinished = true;
+  ["Attack", "Hit"].forEach(n => actions[n].setLoop(THREE.LoopOnce));
+  actions.Idle.play();
+  mixer.addEventListener("finished", e => { if (e.action !== actions.Death) heroAnim(side, "Idle"); });
+  heroes[side] = { root, mixer, actions, current: actions.Idle, head: root.getObjectByName("head"), auras, scale: root.scale.x, src };
+}
+// each opponent can bring its own hero model (falls back to the Ember Wraith)
+const heroCache = {}; let wraithH = 2.1;
+function heroHeight(root) { root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(root); return (b.max.y - b.min.y) || 2.1; }
+async function loadEnemyFor(o) {
+  const key = o.model || "ember_wraith";
+  if (!heroCache[key]) heroCache[key] = loadGLB(key + ".glb").catch(() => null);
+  const g = (await heroCache[key]) || (await heroCache.ember_wraith); const old = heroes.cpu;
+  if (!g || !old || old.src === g) return;
+  scene.remove(old.root); old.mixer.stopAllAction();
+  const root = g.scene; root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.scale.setScalar(1);
+  const sc = g === (await heroCache.ember_wraith) ? 1.6 : 1.6 * wraithH / heroHeight(root);
+  root.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  root.position.set(0, -.95, -4.0); root.scale.setScalar(sc);
+  rigHero("cpu", root, g, old.auras);
 }
 // recolour the enemy hero's glow to match the opponent you picked
 function themeEnemy(hex) {
@@ -810,8 +829,8 @@ async function laneFight(s, i) {
     G.history.push({ role, st: mine });
     const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
     const r = resolveClash(as, ds, A, D, u, t);
-    if (fig) { const home = fig.position.clone(); await hopTo(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 260, .45); if (r.a > 0) recoil(G[foe(s)].lanes[i].fig, Math.sign(Z[foe(s)]) * .35); banner(r.txt, 700); if (r.a > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[foe(s)]), new THREE.Color(REALM[C[u.id].realm].col), r.a >= A * 2 && A > 0); if (r.d > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[s]), new THREE.Color(REALM[C[t.id].realm].col), false); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
     logEv(`${s === "me" ? "You" : oppShort()}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
+    if (fig) { const home = fig.position.clone(); await hopTo(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 260, .45); if (r.a > 0) recoil(G[foe(s)].lanes[i].fig, Math.sign(Z[foe(s)]) * .35); banner(r.txt, 700); if (r.a > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[foe(s)]), new THREE.Color(REALM[C[u.id].realm].col), r.a >= A * 2 && A > 0); if (r.d > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[s]), new THREE.Color(REALM[C[t.id].realm].col), false); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
     { G.stats.clashes++; if (r.win === (s === "me" ? "att" : "def")) G.stats.won++; const myHit = s === "me" ? r.a : r.d; if (myHit > G.stats.big) G.stats.big = myHit; if (s === "me" && r.a >= A * 2 && A > 0) G.stats.crits++; }
     if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
     if (r.stagger) u.staggered = true;
@@ -835,7 +854,7 @@ async function newGame() {
   for (const s in heroes) heroAnim(s, "Idle");
   $("over").hidden = true; $("clash").hidden = true; sel = null;
   await tweenCam(OVERVIEW.pos, OVERVIEW.look, 300);
-  document.querySelector(".port.cpu .pname").textContent = OPP.name; document.querySelector(".port.cpu .face").textContent = OPP.name.replace(/^The /, "").split(" ").map(w => w[0]).join("").slice(0, 2); themeEnemy(OPP.glow); $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
+  document.querySelector(".port.cpu .pname").textContent = OPP.name; document.querySelector(".port.cpu .face").textContent = OPP.name.replace(/^The /, "").split(" ").map(w => w[0]).join("").slice(0, 2); await loadEnemyFor(OPP); themeEnemy(OPP.glow); $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
   if (SPEED > .2) { const v = document.createElement("div"); v.className = "vs"; v.innerHTML = `<div class="sd"><div class="nm" style="color:#9fd2ff">Grave Reaper</div><div class="dk">${MY_DECK.name}</div></div><b>VS</b><div class="sd"><div class="nm" style="color:#ffb09f">${OPP.name}</div><div class="dk">${"★".repeat(OPP.stars)} · ${OPP.hp} health</div></div>`; document.body.appendChild(v); await sleep(1700); v.remove(); }
   phase = "lands"; G.me.hand = [...MY_DECK.lands]; hud();
   hint("Place your landscapes: drag (or tap) each land card onto one of your four lanes.");
