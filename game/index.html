@@ -80,6 +80,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .clash .role{text-align:center;font-weight:800;margin:6px 0}
 .st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .st3 button{min-height:62px;border-radius:12px;border:2px solid #4a7d8c;background:#173039;color:var(--ink);font:400 22px/1 "Pirata One",serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.st3 button .ico{font-size:20px;line-height:1}.st3 button{position:relative}.st3 kbd{position:absolute;top:4px;right:6px;font:800 10px Nunito,sans-serif;color:#6f97a3;border:1px solid #31525c;border-radius:4px;padding:0 4px}.tell{display:inline-block;margin-top:2px;font:700 12.5px Nunito,sans-serif;color:#bfe3ff;background:#173a52;border:1px solid #2f6a8f;border-radius:8px;padding:3px 8px}
+@media (hover:none){.st3 kbd{display:none}}
 .st3 button small{font:700 10.5px/1.1 Nunito,sans-serif;color:var(--sub)}
 .st3 button:disabled{opacity:.35}
 .st3 button.pick{border-color:var(--gold);opacity:1}
@@ -138,9 +140,9 @@ body:has(#start:not([hidden])) .hud,body:has(#builder:not([hidden])) .hud{visibi
 .howto{font-size:12.5px;color:var(--sub);background:#0d1d23;border:1px solid #23414b;border-radius:12px;padding:10px 12px;line-height:1.5}
 .howto b{color:var(--ink)}
 .battle.confirm{background:linear-gradient(#e0a42a,#a8700f);border-color:#ffe08a;box-shadow:0 4px 0 #6a4300;font-size:22px}
-.vs{position:fixed;inset:0;z-index:11;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:16px;background:linear-gradient(100deg,rgba(14,40,90,.9) 0 49.6%,rgba(90,20,12,.9) 50.4% 100%);pointer-events:none;animation:vsin .35s ease-out}
-.vs .sd{text-align:center}.vs .nm{font:400 clamp(28px,5.5vw,56px)/1 "Pirata One",serif}.vs .dk{font-weight:800;color:var(--sub);margin-top:6px}
-.vs b{font:400 clamp(50px,10vw,110px)/1 "Pirata One",serif;color:var(--gold);text-shadow:0 4px 0 #4a3000}
+.vsplash{position:fixed;inset:0;z-index:11;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:16px;background:linear-gradient(100deg,rgba(14,40,90,.9) 0 49.6%,rgba(90,20,12,.9) 50.4% 100%);pointer-events:none;animation:vsin .35s ease-out}
+.vsplash .sd{text-align:center}.vsplash .nm{font:400 clamp(28px,5.5vw,56px)/1 "Pirata One",serif}.vsplash .dk{font-weight:800;color:var(--sub);margin-top:6px}
+.vsplash b{font:400 clamp(50px,10vw,110px)/1 "Pirata One",serif;color:var(--gold);text-shadow:0 4px 0 #4a3000}
 @keyframes vsin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
 .builder{position:fixed;inset:0;z-index:13;background:rgba(3,8,10,.97);overflow:auto;padding:max(14px,env(safe-area-inset-top,0px)) 16px 24px}
 .builder .in{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
@@ -814,6 +816,7 @@ function hitHero(s, n) {
 function gainMom(s, n) { G[s].momentum = Math.max(0, Math.min(10, G[s].momentum + n)); }
 
 // ---- Stance Clash (replaces the wheel)
+const ICON = { Strike: "⚔️", Smash: "🔨", Feint: "🎭", Guard: "🛡️", Dodge: "💨", Brace: "🪨" };
 const ATK = { Strike: "Steady hit", Smash: "×2 · risky", Feint: "Breaks guards" }, DEF = { Guard: "Half · stops Smash", Dodge: "Evade · baits Feint", Brace: "Hit back +2" };
 function resolveClash(as, ds, A, D, att, def) {
   const half = (x) => Math.ceil(x / 2);
@@ -845,11 +848,11 @@ function askStance(attSide, att, def) {
     $("kA").textContent = att.name; $("kAs").innerHTML = `<span class="atk">⚔ ${A}</span> · <span class="def">♥ ${att.hp}</span> ${att.trait ? "· " + att.trait : ""}`;
     $("kD").textContent = def.name; $("kDs").innerHTML = `<span class="atk">⚔ ${D}</span> · <span class="def">♥ ${def.hp}</span> ${def.trait ? "· " + def.trait : ""}`;
     $("kRole").textContent = role === "att" ? "Attack! Pick your stance" : "Defend! Pick your stance";
-    $("kRes").textContent = ""; $("kOk").hidden = true; $("kSwitch").hidden = true;
+    const last = [...G.history].reverse().find(h => h.cpu && h.cpuRole !== role); $("kRes").innerHTML = last ? `<span class="tell">👁 Last time they ${role === "att" ? "defended" : "attacked"} with <b>${ICON[last.cpu]} ${last.cpu}</b></span>` : ""; $("kOk").hidden = true; $("kSwitch").hidden = true;
     let mine = null, pump = 0, read = false;
     const mom = () => { const m = G.me.momentum; $("kMom").innerHTML = `<button id="mR" ${m < 2 || read ? "disabled" : ""}>Read (2)</button><button id="mP" ${m < 3 || pump ? "disabled" : ""}>Pump +3 (3)</button>`; $("mR").onclick = () => { G.me.momentum -= 2; read = true; $("kRes").textContent = `They chose ${cpuSt}.`; mom(); hud(); }; $("mP").onclick = () => { G.me.momentum -= 3; pump = 3; mom(); hud(); }; };
     mom();
-    $("kSt").innerHTML = Object.entries(role === "att" ? ATK : DEF).map(([k, v]) => `<button data-s="${k}">${k}<small>${v}</small></button>`).join("");
+    $("kSt").innerHTML = Object.entries(role === "att" ? ATK : DEF).map(([k, v], n) => `<button data-s="${k}"><span class="ico">${ICON[k]}</span>${k}<small>${v}</small><kbd>${n + 1}</kbd></button>`).join("");
     $("kSt").onclick = (e) => {
       const b = e.target.closest("[data-s]"); if (!b || mine) return; mine = b.dataset.s; snd.clash();
       [...$("kSt").children].forEach(x => { x.disabled = x !== b; x.classList.toggle("pick", x === b); });
@@ -858,7 +861,9 @@ function askStance(attSide, att, def) {
       $("kRes").innerHTML = `<div class="reveal"><span class="chip me">You: ${mine}</span><span class="chip them">They: ${cpuSt}</span></div><div style="color:${col};font-size:16px;margin-top:6px">${rr.txt}</div><div style="font-size:12px;color:var(--sub);font-weight:700">${role === "att" ? `You deal ${rr.a}, take ${rr.d}` : `You take ${rr.a}, deal ${rr.d}`}</div>`;
       $("kMom").innerHTML = ""; $("kOk").hidden = false; $("kSwitch").hidden = G.me.momentum < 4;
       $("kSwitch").onclick = () => { G.me.momentum -= 4; mine = null; [...$("kSt").children].forEach(x => { x.disabled = false; x.classList.remove("pick"); }); $("kRes").textContent = `Switch-up! They're locked on ${cpuSt}.`; $("kOk").hidden = true; $("kSwitch").hidden = true; hud(); };
-      $("kOk").onclick = () => { $("clash").hidden = true; res({ mine, cpuSt, pump }); };
+      let done = false; const finish = () => { if (done) return; done = true; clearTimeout(autoT); $("clash").hidden = true; res({ mine, cpuSt, pump }); };
+      $("kOk").onclick = finish; const autoT = G.me.momentum < 4 ? setTimeout(() => { if (mine) finish(); }, 1700 * Math.max(SPEED, .5)) : 0;
+      $("kSwitch").addEventListener("click", () => clearTimeout(autoT), { once: true });
     };
     $("clash").hidden = false; if (TUT && !TUT.clash) { TUT.clash = 1; $("kRes").innerHTML = `<span style="color:var(--sub);font-weight:700">Secret pick! Smash beats Dodge, Feint beats Guard, Strike is safe. Brace punishes Strike.</span>`; }
   });
@@ -874,12 +879,12 @@ async function laneFight(s, i) {
   if (t) {
     const { mine, cpuSt, pump } = await askStance(s, u, t);
     const role = s === "me" ? "att" : "def", as = role === "att" ? mine : cpuSt, ds = role === "att" ? cpuSt : mine;
-    G.history.push({ role, st: mine });
+    G.history.push({ role, st: mine, cpu: cpuSt, cpuRole: role === "att" ? "def" : "att" });
     const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
     const r = resolveClash(as, ds, A, D, u, t);
     logEv(`${s === "me" ? "You" : oppShort()}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
     if (fig) { const home = fig.position.clone(); await hopTo(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 260, .45); if (r.a > 0) recoil(G[foe(s)].lanes[i].fig, Math.sign(Z[foe(s)]) * .35); banner(r.txt, 700); if (r.a > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[foe(s)]), new THREE.Color(REALM[C[u.id].realm].col), r.a >= A * 2 && A > 0); if (r.d > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[s]), new THREE.Color(REALM[C[t.id].realm].col), false); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
-    { G.stats.clashes++; if (r.win === (s === "me" ? "att" : "def")) G.stats.won++; const myHit = s === "me" ? r.a : r.d; if (myHit > G.stats.big) G.stats.big = myHit; if (s === "me" && r.a >= A * 2 && A > 0) G.stats.crits++; }
+    { G.stats.clashes++; const iWon = r.win === (s === "me" ? "att" : "def"); if (iWon) G.stats.won++; G.streak = iWon ? (G.streak || 0) + 1 : 0; if (G.streak === 3 || G.streak === 5) { G.me.momentum = Math.min(10, G.me.momentum + 2); setTimeout(() => banner(G.streak >= 5 ? "UNSTOPPABLE! +2 Momentum" : "HOT STREAK! +2 Momentum", 900), 750 * SPEED); snd.crit(); hud(); } const myHit = s === "me" ? r.a : r.d; if (myHit > G.stats.big) G.stats.big = myHit; if (s === "me" && r.a >= A * 2 && A > 0) G.stats.crits++; }
     if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
     if (r.stagger) u.staggered = true;
     if (r.steal) { G[s].stolen++; G[foe(s)].stolenFrom++; }
@@ -904,7 +909,7 @@ async function newGame() {
   $("over").hidden = true; $("clash").hidden = true; sel = null;
   await tweenCam(OVERVIEW.pos, OVERVIEW.look, 300);
   document.querySelector(".port.cpu .pname").textContent = OPP.name; document.querySelector(".port.cpu .face").textContent = OPP.name.replace(/^The /, "").split(" ").map(w => w[0]).join("").slice(0, 2); await loadEnemyFor(OPP); themeEnemy(OPP.glow); $("cpuPw").textContent = oppPower().name; $("cpuPw").parentElement.title = oppPower().name + ": " + oppPower().text; $("log").innerHTML = ""; logEv(`${MY_DECK.name} vs ${OPP.name}`);
-  if (SPEED > .2) { const v = document.createElement("div"); v.className = "vs"; v.innerHTML = `<div class="sd"><div class="nm" style="color:#9fd2ff">Grave Reaper</div><div class="dk">${MY_DECK.name}</div></div><b>VS</b><div class="sd"><div class="nm" style="color:#ffb09f">${OPP.name}</div><div class="dk">${"★".repeat(OPP.stars)} · ${OPP.hp} health</div></div>`; document.body.appendChild(v); await sleep(1700); v.remove(); }
+  if (SPEED > .2) { const v = document.createElement("div"); v.className = "vsplash"; v.innerHTML = `<div class="sd"><div class="nm" style="color:#9fd2ff">Grave Reaper</div><div class="dk">${MY_DECK.name}</div></div><b>VS</b><div class="sd"><div class="nm" style="color:#ffb09f">${OPP.name}</div><div class="dk">${"★".repeat(OPP.stars)} · ${OPP.hp} health</div></div>`; document.body.appendChild(v); await sleep(1700); v.remove(); }
   phase = "lands"; G.me.hand = [...MY_DECK.lands]; hud();
   hint("Place your landscapes: drag (or tap) each land card onto one of your four lanes.");
 }
@@ -1190,6 +1195,11 @@ $("bClear").onclick = () => { B.cards = {}; renderBuilder(); };
 $("bAuto").onclick = () => { if (B.realms.length < 2) return; const pool = shuffle(Object.keys(C).filter(id => isOwned(id) && (C[id].realm === "prism" || B.realms.includes(C[id].realm)))); let guard = 0; while (bCount() < 20 && guard++ < 400) { const id = pool[rnd(pool.length)]; const c = C[id]; if ((B.cards[id] || 0) >= 2) continue; if (c.type === "creature" ? false : Object.keys(B.cards).filter(k => C[k].type !== "creature").reduce((a, k) => a + B.cards[k], 0) >= 7) continue; B.cards[id] = (B.cards[id] || 0) + 1; } renderBuilder(); };
 $("bCancel").onclick = () => { $("builder").hidden = true; };
 $("bSave").onclick = () => { if (bCount() !== 20) return; const cards = Object.entries(B.cards).flatMap(([id, n]) => Array(n).fill(id)); try { localStorage.setItem("lr_deck", JSON.stringify({ realms: B.realms, cards })); } catch (e) {} MY_DECK = customDeck() || MY_DECK; $("builder").hidden = true; openStart(); };
+addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (!$("clash").hidden) { const n = +e.key; if (n >= 1 && n <= 3) { const b = $("kSt").children[n - 1]; if (b && !b.disabled) b.click(); } else if ((e.key === "Enter" || e.key === " ") && !$("kOk").hidden) { e.preventDefault(); $("kOk").click(); } return; }
+  if ((e.key === "b" || e.key === "B") && phase === "play" && $("start").hidden && $("builder").hidden) $("btnBattle").click();
+});
 $("goBtn").onclick = () => { $("start").hidden = true; newGame(); };
 $("pDaily").onclick = e => { if (!e.target.closest("#dailyGo")) return; const D = dailySetup(); MY_DECK = D.deck; OPP = D.opp; $("start").hidden = true; newGame(); };
 $("loot").addEventListener("click", e => { const ch = e.target.closest(".chest:not(.open)"); if (!ch) return; const r = rollChest(); ch.classList.add("open"); snd.heal();
