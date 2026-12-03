@@ -4,3 +4,4 @@ assets/characters/reaper/rig_log.txt
 game/reaper.glb.b64.txt
 __pycache__/
 build_log.txt
+game/.netlify/
