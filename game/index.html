@@ -550,6 +550,7 @@ function loadGraveyard() {
     hemi.color.set(0x7f9fb4); hemi.groundColor.set(0x1a1712); hemi.intensity = .55;
     sun.color.set(0x8fb4e6); sun.intensity = 1.6; sun.position.set(-6, 10, -9);
     const fill = new THREE.DirectionalLight(0xc8dbe6, .6); fill.position.set(-4, 9, 6); scene.add(fill);
+    const heroKey = new THREE.SpotLight(0xd8e6ff, 12, 9, .5, .6, 1.4); heroKey.position.set(0.6, 3.2, -0.6); heroKey.target.position.set(0, 1.3, -4.0); scene.add(heroKey, heroKey.target);   // soft front light so each opponent hero reads against the moonlit door
     redL.color.set(0x5cc8ff); redL.intensity = 6; redL.distance = 8; redL.decay = 2; redL.position.set(0, .78, -6.25);
     g.scene.traverse(o => {
       const ms = o.isMesh ? [].concat(o.material) : [];
