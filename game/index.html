@@ -94,6 +94,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 @keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
 .dmg{position:absolute;font:400 34px/1 "Pirata One",serif;pointer-events:none;text-shadow:0 2px 0 #000;animation:up 1.1s ease-out forwards}
 @keyframes up{0%{transform:translate(-50%,0) scale(1.3)}100%{transform:translate(-50%,-60px) scale(1);opacity:0}}
+.handWrap .card{touch-action:pan-x;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ghost{position:fixed;pointer-events:none;opacity:.9;transform:translate(-50%,-60%) rotate(-4deg);z-index:9}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:10}
 .modal .box{background:#0f2128;border:2px solid #3e6b79;border-radius:18px;padding:20px;width:min(420px,92vw);text-align:center}
@@ -1024,6 +1025,7 @@ function cardHTML(id, i, ok) {
   const c = C[id]; return `<div class="card ${sel === i ? "sel" : ""} ${ok ? "" : "no"}" data-i="${i}"><span class="cost">${c.cost}</span><img src="${artURL(id)}" alt=""><div class="nm">${c.name}</div><div class="tx">${c.floop ? "FLOOP (" + c.floop.cost + "): " + c.floop.text : c.text || c.type}</div>${c.type === "creature" ? `<div class="st"><span class="atk">${c.atk}</span><span class="def">${c.hp}</span></div>` : ""}</div>`;
 }
 function hud() {
+  if (!drag) document.querySelectorAll("body > .card.ghost").forEach(g => g.remove());
   if (!G) return;
   const myTurn = phase === "play";
   $("myHp").textContent = Math.max(0, G.me.hp); $("cpuHp").textContent = Math.max(0, G.cpu.hp);
@@ -1109,17 +1111,22 @@ function tryDrop(hi, tl) {
   sel = null; hud(); return true;
 }
 let drag = null;
+// a drag can end without pointerup (the browser takes the touch for scrolling, the tab loses focus...): always clean up
+function endDrag() { if (drag && drag.ghost) drag.ghost.remove(); drag = null; document.querySelectorAll("body > .card.ghost").forEach(g => g.remove()); $("preview").hidden = true; }
+addEventListener("pointercancel", () => { if (drag) { endDrag(); sel = null; hud(); } });
+addEventListener("blur", () => { if (drag) { endDrag(); sel = null; hud(); } });
+document.addEventListener("visibilitychange", () => { if (document.hidden && drag) { endDrag(); sel = null; hud(); } });
 $("hand").addEventListener("pointerdown", e => {
   const el = e.target.closest(".card"); if (!el || !(phase === "play" || phase === "lands")) return;
   const i = +el.dataset.i; drag = { i, x: e.clientX, y: e.clientY, ghost: null, moved: false }; showPreview(G.me.hand[i]);
-  el.setPointerCapture(e.pointerId);
+  try { el.setPointerCapture(e.pointerId); } catch (err) {}
 });
 addEventListener("pointermove", e => {
   if (!drag) return; if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12) { drag.moved = true; sel = drag.i; hud(); const src = $("hand").children[drag.i]; drag.ghost = src.cloneNode(true); drag.ghost.classList.add("ghost"); document.body.appendChild(drag.ghost); }
   if (drag.ghost) { drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px"; }
 });
 addEventListener("pointerup", e => {
-  if (drag) { const d = drag; drag = null; if (d.ghost) d.ghost.remove(); $("preview").hidden = true;
+  if (drag) { const d = drag; endDrag();
     if (d.moved) { if (!tryDrop(d.i, tileAt(e.clientX, e.clientY))) { sel = null; hud(); } } else { sel = sel === d.i ? null : d.i; hud(); } return; }
   if (e.target === canvas && sel != null) { if (!tryDrop(sel, tileAt(e.clientX, e.clientY))) { sel = null; hud(); } return; }
   if (e.target === canvas && G && phase !== "lands") { const tl = tileAt(e.clientX, e.clientY); const u = tl && unitAt(tl.side, tl.lane); if (u) { showPreview(u.id, u, tl.side); clearTimeout(inspT); inspT = setTimeout(() => $("preview").hidden = true, 3500); } else $("preview").hidden = true; }
