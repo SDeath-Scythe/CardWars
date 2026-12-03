@@ -1144,5 +1144,5 @@ Promise.all([fetchModel().then(buf => new Promise((res, rej) => new GLTFLoader()
   .then(([gltf, wraith]) => { setupHeroes(gltf, wraith); })
   .catch(err => console.warn("model:", err.message))
   .finally(() => { $("loading").remove(); if (/[?&]fast/.test(location.search) || /[?&]skip/.test(location.search)) newGame(); else openStart(); });
-window.__lr = { pick(d, o) { MY_DECK = PLAYER_DECKS[d]; OPP = OPPONENTS[o]; }, newGame: () => newGame(), get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle, C, canPlace, floop, heroPower, unitAt };
+window.__lr = { endGame: w => endGame(w), pick(d, o) { MY_DECK = PLAYER_DECKS[d]; OPP = OPPONENTS[o]; }, newGame: () => newGame(), get G() { return G; }, get phase() { return phase; }, opts, tryDrop, battle, C, canPlace, floop, heroPower, unitAt };
 </script>
