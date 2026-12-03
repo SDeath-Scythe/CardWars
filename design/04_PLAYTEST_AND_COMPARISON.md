@@ -111,6 +111,28 @@ Duels now usually go 6–8 turns and end within a few health points. That is the
   - the tip box moves to the top so it doesn't cover the lanes
   - the end-of-duel box scrolls and lays its stats out in one row
 
+## Loop 5 findings (Reef & Stone vs every opponent)
+
+| Duel | Opponent | Result |
+|---|---|---|
+| 1 | Fizzwater Shade | Won turn 6, 26/35 left |
+| 2 | Cinder Tyrant | Lost turn 8, CPU on 10 |
+| 3 | Gloom Warden | Won turn 7, 27/35 left |
+| 4 | Tide Siren (with Undertow) | Won turn 7, 17/35 left |
+| 5 | Ember Wraith | Lost turn 9, CPU on 8 |
+
+Reef & Stone is about as strong as the other decks. It wins 3 of 5 against random-stance play, and its losses are long duels.
+
+**Changes made:**
+- **Signature hero powers:** each opponent has its own, used when it would actually do something.
+  - Shade, Soda Spray: heals its creatures 3.
+  - Tyrant, Magma Slam: 3 damage to your strongest creature.
+  - Warden, Grove Mend: heals its hero 4 and its creatures 2.
+  - Siren, Undertow: washes one of your creatures (cost 4 or less) back to your hand.
+  - Wraith, Ember Surge: its creatures +2 attack this turn.
+  - The power's name and rules show on the opponent's panel.
+- **Bug fix:** input was not blocked while the next opponent's hero model loaded, so a quick tap could act on the previous duel. Input is now blocked during loading, with a "Summoning…" hint.
+
 ## The original vs Lane Rumble
 
 | Area | Original app (2014) | Lane Rumble now | Verdict |
@@ -138,9 +160,8 @@ Duels now usually go 6–8 turns and end within a few health points. That is the
 - ✅ Synthesized sound effects and ambient music.
 - ✅ Board-aware CPU stances. Next step: smarter floop timing and replacements.
 - ✅ First-duel coaching tips.
-- ✅ Card rarity and chest unlocks; ✅ unique hero models per opponent.
+- ✅ Card rarity and chest unlocks; ✅ unique hero models per opponent; ✅ signature hero powers; ✅ mobile layouts.
 - New:
-  - per-hero signature powers (each opponent gets its own hero power)
   - daily challenge (seeded deck)
   - a "ghost" PvP mode against your saved decks
   - creature attack animations: hop, slash VFX
