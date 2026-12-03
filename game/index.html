@@ -116,7 +116,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:#071014;color:var(--in
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .pick{background:#10232a;border:2px solid #2f5462;border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font:inherit}
 .pick:hover{border-color:#5b95a8}.pick.on{border-color:var(--gold);box-shadow:0 0 16px rgba(255,209,102,.35)}
-.pick .t{font:400 24px/1 "Pirata One",serif}.pick .b{font-size:12.5px;color:var(--sub)}
+.pick .t{font:400 24px/1 "Pirata One",serif}.pick .step{font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.pick.lockd{opacity:.5;cursor:default;filter:grayscale(.6)}
+#pOpps{position:relative}#pOpps .pick:not(:last-child)::after{content:"➜";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px}#pOpps .pick{position:relative}
+@media (max-width:700px){#pOpps .pick::after{display:none}}.pick .b{font-size:12.5px;color:var(--sub)}
 .lands{display:flex;gap:4px}.lands img{width:38px;height:56px;border-radius:5px;object-fit:cover;border:1px solid #000}
 .stars{color:var(--gold);font-size:15px;letter-spacing:2px}.stars .off{color:#34505a}
 .won{font-size:11px;font-weight:900;color:#7fe0a6}
@@ -1012,7 +1015,9 @@ function openStart() {
   const wins = loadWins();
   const cd = customDeck(); const decks = cd ? [...PLAYER_DECKS, cd] : PLAYER_DECKS; if (MY_DECK.id === "custom" && cd) MY_DECK = cd;
   $("pDecks").innerHTML = decks.map(d => `<button class="pick ${d === MY_DECK ? "on" : ""}" data-d="${d.id}"><div class="t">${d.name}</div><div class="lands">${d.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${d.blurb}</div></button>`).join("") + `<button class="pick" id="openB"><div class="t">${cd ? "Edit My Deck" : "+ Build a deck"}</div><div class="b">Choose 2 realms and 20 cards from all ${Object.keys(C).length} cards.</div></button>`;
-  $("pOpps").innerHTML = OPPONENTS.map((o, k) => `<button class="pick ${o === OPP ? "on" : ""}" data-o="${o.id}"><div class="t">${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="lands">${o.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${o.blurb} · ${o.hp} health</div>${wins[o.id] ? `<div class="won">Beaten ${wins[o.id]}×</div>` : ""}</button>`).join("");
+  const locked = (k) => k > 0 && !wins[OPPONENTS[k - 1].id] && !/[?&]unlock/.test(location.search);
+  if (locked(OPPONENTS.indexOf(OPP))) OPP = OPPONENTS[0];
+  $("pOpps").innerHTML = OPPONENTS.map((o, k) => locked(k) ? `<button class="pick lockd" disabled><div class="t">🔒 ${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="b">Beat ${OPPONENTS[k - 1].name} to unlock.</div></button>` : `<button class="pick ${o === OPP ? "on" : ""}" data-o="${o.id}"><div class="step">Duel ${k + 1}</div><div class="t">${o.name}</div><div class="stars">${"★".repeat(o.stars)}<span class="off">${"★".repeat(3 - o.stars)}</span></div><div class="lands">${o.lands.map(k => `<img src="${landSrc(k)}" alt="${REALM[k].name}">`).join("")}</div><div class="b">${o.blurb} · ${o.hp} health</div>${wins[o.id] ? `<div class="won">Beaten ${wins[o.id]}×</div>` : ""}</button>`).join("");
   $("start").hidden = false;
 }
 $("pDecks").onclick = e => { if (e.target.closest("#openB")) return openBuilder(); const b = e.target.closest("[data-d]"); if (!b) return; MY_DECK = b.dataset.d === "custom" ? customDeck() : PLAYER_DECKS.find(d => d.id === b.dataset.d); openStart(); };
