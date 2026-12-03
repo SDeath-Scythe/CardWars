@@ -575,6 +575,19 @@ function makeBuilding(s, i, id) {
   g.children.forEach(c => c.castShadow = true);
   g.scale.setScalar(.75); g.position.set(LANE_X[i] + .5, .08, Z[s] + (s === "me" ? -.8 : -.75)); scene.add(g); return g;   // behind the creature, seen from your seat
 }
+// ---- hit VFX: a bright slash arc + spark burst at the impact point
+const slashTex = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d"); x.translate(128, 128);
+  for (let k = 0; k < 3; k++) { x.beginPath(); x.arc(0, 30, 96 - k * 14, Math.PI * 1.08, Math.PI * 1.92); x.lineWidth = 18 - k * 5; x.strokeStyle = `rgba(255,255,255,${.95 - k * .25})`; x.shadowColor = "#fff"; x.shadowBlur = 18; x.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+function slashFx(pos, col, big) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ map: slashTex, color: col, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+  m.position.copy(pos); m.quaternion.copy(cam.quaternion); m.rotateZ((Math.random() - .5) * 1.4); m.renderOrder = 9; scene.add(m);
+  const n = big ? 22 : 12, g = new THREE.BufferGeometry(), pp = new Float32Array(n * 3), vv = []; for (let i = 0; i < n; i++) { pp.set([pos.x, pos.y, pos.z], i * 3); vv.push(new THREE.Vector3(Math.random() - .5, Math.random() * .8, Math.random() - .5).multiplyScalar(big ? 5 : 3.2)); }
+  g.setAttribute("position", new THREE.BufferAttribute(pp, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: col, size: big ? .14 : .1, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(pts);
+  const t0 = performance.now(), dur = 380 * Math.max(SPEED, .4); const s0 = big ? 1.5 : 1;
+  const step = () => { const k = Math.min(1, (performance.now() - t0) / dur); m.scale.setScalar(s0 * (.6 + k * .7)); m.material.opacity = 1 - k; pts.material.opacity = 1 - k;
+    const a = g.attributes.position.array; for (let i = 0; i < n; i++) { a[i * 3] += vv[i].x * .016; a[i * 3 + 1] += vv[i].y * .016 - k * .02; a[i * 3 + 2] += vv[i].z * .016; } g.attributes.position.needsUpdate = true;
+    if (k < 1) requestAnimationFrame(step); else { scene.remove(m, pts); m.geometry.dispose(); g.dispose(); } }; step(); }
 function tweenScale(o, to, ms) { ms *= SPEED; const from = o.scale.x, t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = 1 - Math.pow(1 - k, 3); o.scale.setScalar(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; step(); }
 function tweenPos(o, to, ms) { ms *= SPEED; return new Promise(res => { const from = o.position.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; o.position.lerpVectors(from, to, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
 function tweenCam(pos, look, ms = 600) { ms *= SPEED; return new Promise(res => { const p0 = camState.pos.clone(), l0 = camState.look.clone(), t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; camState.pos.lerpVectors(p0, pos, e); camState.look.lerpVectors(l0, look, e); if (k < 1) requestAnimationFrame(step); else res(); }; step(); }); }
@@ -767,7 +780,7 @@ async function laneFight(s, i) {
     G.history.push({ role, st: mine });
     const A = atkOf(s, u) + (role === "att" ? pump : 0), D = atkOf(foe(s), t) + (role === "def" ? pump : 0);
     const r = resolveClash(as, ds, A, D, u, t);
-    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
+    if (fig) { const home = fig.position.clone(); await tweenPos(fig, new THREE.Vector3(home.x, home.y, home.z * .25), 220); banner(r.txt, 700); if (r.a > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[foe(s)]), new THREE.Color(REALM[C[u.id].realm].col), r.a >= A * 2 && A > 0); if (r.d > 0) slashFx(new THREE.Vector3(LANE_X[i], 1.0, Z[s]), new THREE.Color(REALM[C[t.id].realm].col), false); (r.a === 0 && r.d === 0 ? snd.block : r.a >= A * 2 && A > 0 ? snd.crit : r.a === 0 ? snd.block : snd.hit)(); if (r.d > 0) { u.hp -= r.d; floatText(new THREE.Vector3(LANE_X[i], 1.5, Z[s]), "-" + r.d, "#ff8a6a"); if (C[t.id].drain && t.hp > 0) heal(foe(s), t, r.d); } if (C[u.id].drain && u.hp > 0) heal(s, u, Math.min(r.a, t.hp)); damage(foe(s), i, r.a, s, u); await tweenPos(fig, home, 260); }
     logEv(`${s === "me" ? "You" : "Wraith"}: ${u.name} ${as} vs ${t.name} ${ds}: ${r.txt}`, r.win === (s === "me" ? "att" : "def") ? "good" : r.win === "draw" ? "" : "bad");
     if (r.win === "att") gainMom(s, 1); else if (r.win === "def") gainMom(foe(s), 1);
     if (r.stagger) u.staggered = true;
@@ -777,7 +790,7 @@ async function laneFight(s, i) {
     const home = fig.position.clone();
     await tweenCam(s === "me" ? new THREE.Vector3(LANE_X[i] * .6 + 1.8, 2.6, 3.0) : new THREE.Vector3(LANE_X[i] * .6 + 2.4, 2.6, -1.0), s === "me" ? new THREE.Vector3(0, 1.4, -3.2) : new THREE.Vector3(-4.0, 1.0, 1.4), 380);
     await tweenPos(fig, new THREE.Vector3(home.x * .7, home.y + .3, s === "me" ? -2.6 : 2.6), 260);
-    const n = atkOf(s, u); if (C[u.id].drain) heal(s, u, n); hitHero(foe(s), n); banner(`${n} damage!`, 600);
+    const n = atkOf(s, u); slashFx(s === "me" ? new THREE.Vector3(0, 2.4, -3.8) : new THREE.Vector3(-4.8, 2.0, 1.2), new THREE.Color(REALM[C[u.id].realm].col), n >= 6); if (C[u.id].drain) heal(s, u, n); hitHero(foe(s), n); banner(`${n} damage!`, 600);
     await tweenPos(fig, home, 320);
   }
   fightLane = null; hud(); await sleep(350);
